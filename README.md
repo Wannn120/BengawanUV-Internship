@@ -4,7 +4,7 @@ Repository ini berisi materi pembelajaran harian (**Day 1, Day 2, dst.**) dalam 
 
 ## Portal Web
 
-Buka [index.html](index.html) di browser untuk portal utama. Dari portal ini, kamu bisa memilih **Day 1**, **Day 2**, dan Day berikutnya.
+Buka [index.html](index.html) di browser untuk portal utama. Dari portal ini, kamu bisa memilih **Day 1**, **Day 2**, **Day 3**, dan Day berikutnya.
 
 ## Struktur Repo
 
@@ -14,13 +14,14 @@ Rencana struktur repo ini menggunakan **satu repository** dengan **satu branch p
 |---|---|---|---|
 | `day-1` | `Day1/` | Tersedia | Git & GitHub CLI: konsep version control, workflow Git, remote, GitHub, dan GitHub CLI |
 | `day-2` | `Day2/` | Tersedia | Python Dasar: sintaks, tipe data, kontrol alur, fungsi, stack/queue, modularitas |
+| `day-3` | `Day3/` | Tersedia | Image Processing & Object Detection: OpenCV, HSV, mask, contour, ROI, YOLO webcam |
 
 > Tambahkan baris baru di tabel ini setiap kali ada materi Day berikutnya.
 
 ## Konvensi Branch
 
 - **Nama branch:** `day-1`, `day-2`, `day-3`, dst.
-- **Isi branch:** materi untuk Day terkait (folder `DayX/` beserta `materi/`, `web/`, `README.md`, dan `.gitignore`).
+- **Isi branch:** materi untuk Day terkait (folder `DayX/` beserta `materi/`, `web/`, `README.md`, dan praktik terkait).
 - **Branch utama (`main`/`master`):** dapat digunakan sebagai indeks/root repo yang menjelaskan daftar Day dan branch terkait.
 
 ## Struktur Folder per Day
@@ -40,20 +41,30 @@ BengawanUV/
 │       ├── index.html
 │       ├── assets/
 │       └── *.html
-└── Day2/
+├── Day2/
+│   ├── README.md
+│   ├── materi/
+│   │   └── *.md
+│   └── web/
+│       ├── index.html
+│       ├── assets/
+│       └── *.html
+└── Day3/
     ├── README.md
     ├── materi/
     │   └── *.md
-    └── web/
-        ├── index.html
-        ├── assets/
-        └── *.html
+    ├── web/
+    │   ├── index.html
+    │   ├── assets/
+    │   └── *.html
+    ├── Repo1/
+    └── Practice/
 ```
 
 ## Cara Menambah Day Baru
 
-1. Buat branch baru, misalnya `day-3`.
-2. Tambahkan folder `Day3/` dengan struktur `materi/` dan `web/`.
+1. Buat branch baru, misalnya `day-4`.
+2. Tambahkan folder `Day4/` dengan struktur `materi/` dan `web/`.
 3. Salin pola `.gitignore` dan `README.md` dari Day sebelumnya, lalu sesuaikan isinya.
 4. Perbarui tabel daftar Day di README root (branch utama).
 5. Commit perubahan di branch Day yang sesuai.
@@ -61,6 +72,5 @@ BengawanUV/
 ## Catatan
 
 - Saat ini penataan ini hanya **pengaturan file**, belum termasuk aksi Git (init/branch/commit/push).
-- Folder [Day1](Day1/) sudah memiliki `.git` internal dari riwayat sebelumnya; saat menjadikan `BengawanUV` sebagai satu repo, pastikan folder `.git` internal tersebut ditangani sesuai kebutuhan agar tidak menjadi nested repository yang tidak diinginkan.
-- Buka [index.html](index.html) untuk portal utama, atau `web/index.html` di masing-masing Day untuk melihat materi Day secara langsung.
-
+- Folder Day menyimpan materi dan praktik; web statis tiap Day tetap berada di folder Day masing-masing.
+- Buka [index.html](index.html) untuk portal utama, atau `DayX/web/index.html` untuk melihat web materi Day secara langsung.

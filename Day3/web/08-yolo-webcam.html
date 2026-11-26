@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ultralytics, COCO, YOLO-World, praktik webcam"><title>Bab 8 - YOLO dengan Webcam - Day 3 Image Processing</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="logo">CV</div><div><h1>Image Processing</h1><p>Materi Day 3</p></div></div><nav class="nav">
+<a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+<a href="index.html"><strong>Beranda</strong><small>Ringkasan dan daftar materi</small></a>
+<a href="01-peta-proyek.html"><strong>Bab 1</strong> Peta Proyek &amp; Alur Image Processing<small>Pipeline, file Repo1, threshold warna dan YOLO</small></a>
+<a href="02-kamera-frame-koordinat.html"><strong>Bab 2</strong> Kamera, Frame, &amp; Koordinat<small>VideoCapture, frame BGR, ukuran, koordinat</small></a>
+<a href="03-warna-hsv.html"><strong>Bab 3</strong> Warna HSV &amp; Kalibrasi<small>Threshold warna dan trackbar kalibrasi</small></a>
+<a href="04-mask-morfologi.html"><strong>Bab 4</strong> Mask, Blur, Erode, &amp; Dilate<small>Noise, kernel, morphology, mask biner</small></a>
+<a href="05-kontur-deteksi-bola.html"><strong>Bab 5</strong> Kontur &amp; Deteksi Bola<small>Contour, kandidat terbesar, pusat dan radius</small></a>
+<a href="06-roi-keputusan-jarak.html"><strong>Bab 6</strong> ROI, Keputusan, &amp; Jarak<small>Region of interest, garis batas, jarak piksel/nyata</small></a>
+<a href="07-pipeline-opencv.html"><strong>Bab 7</strong> Pipeline OpenCV<small>Gabungkan tahap deteksi dan aturan aksi</small></a>
+<a href="08-yolo-webcam.html" class="active"><strong>Bab 8</strong> YOLO dengan Webcam<small>Ultralytics, COCO, YOLO-World, praktik webcam</small></a>
+<a href="09-akurasi-blur-deployment.html"><strong>Bab 9</strong> Akurasi, Blur, &amp; Format Model<small>Tuning deteksi, deployment ONNX/TensorRT</small></a></nav></aside><main class="main"><article class="chapter"><section class="hero"><h2>Bab 8: YOLO dengan Webcam</h2><p>Ultralytics, COCO, YOLO-World, praktik webcam.</p></section><h2 id="threshold-warna-dibanding-yolo">Threshold warna dibanding YOLO</h2>
+<p>Di <code>Repo1</code>, threshold HSV mencari piksel berdasarkan warna dan pipeline menduga bola dari contour. Di <code>Practice/detect_camera.py</code>, Ultralytics YOLO memproses frame dan memprediksi kotak, nama kelas, serta confidence.</p>
+<p>Model standar pretrained hanya mengenali kelas yang tercakup dalam data latihnya (contoh umum: kelas COCO). Mengganti model nano ke model lebih besar dapat mengubah kemampuan/biaya komputasi, tetapi tidak otomatis menambahkan kategori baru.</p>
+<p><img src="assets/img/yolo-flow.svg" alt="Diagram alur deteksi YOLO" loading="lazy"></p>
+<h2 id="persiapan-praktik">Persiapan praktik</h2>
+<p>Folder <a href="../Practice/README.md">Practice</a> memiliki script webcam dan daftar dependency. Dari folder <code>Day3/Practice</code>:</p>
+<pre><code class="lang-powershell">python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python detect_camera.py</code></pre>
+<p>Program default membuka kamera indeks 0, meminta resolusi 1280×720, memakai <code>yolo11n.pt</code>, input inference ukuran 960, dan confidence 0.2. Kamera dapat mengabaikan resolusi yang diminta. Tekan <code>q</code> pada window untuk keluar.</p>
+<p>Jika perangkat lain memakai kamera, coba indeks lain:</p>
+<pre><code class="lang-powershell">python detect_camera.py --camera 1</code></pre>
+<p>Pada penggunaan pertama, model dapat diunduh oleh Ultralytics jika file belum tersedia. Model lokal <code>yolo11n.pt</code> dan <code>yolo11s.pt</code> mungkin sudah ada di folder Practice.</p>
+<h2 id="parameter-yang-dapat-dicoba">Parameter yang dapat dicoba</h2>
+<pre><code class="lang-powershell"># Model nano lebih ringan
+python detect_camera.py --model yolo11n.pt --imgsz 640
+
+# Input lebih besar dapat membantu objek kecil, dengan biaya proses lebih tinggi
+python detect_camera.py --imgsz 1280
+
+# Kurangi confidence untuk menampilkan lebih banyak kandidat (false positive bisa naik)
+python detect_camera.py --confidence 0.15
+
+# Peningkatan kontras/penajaman ringan, bandingkan dengan hasil asli
+python detect_camera.py --enhance</code></pre>
+<h2 id="label-yang-lebih-fleksibel-dengan-yolo-world">Label yang lebih fleksibel dengan YOLO-World</h2>
+<p>Script juga menyediakan mode <code>--world-classes</code>:</p>
+<pre><code class="lang-powershell">python detect_camera.py --world-classes person laptop &quot;coffee mug&quot;</code></pre>
+<p>YOLO-World mendukung label teks yang lebih fleksibel, tetapi hasilnya tetap bergantung pada model, prompt, dan gambar, dan biasanya lebih berat daripada model nano standar. Beri prompt nama objek yang jelas. Ini bukan jaminan semua benda akan selalu dikenali.</p>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Bandingkan <code>yolo11n.pt</code> dan <code>yolo11s.pt</code> pada perangkat yang sama.</li>
+<li>Catat latency dan deteksi benar/salah pada kondisi kamera yang sama.</li>
+<li>Ubah satu parameter setiap pengujian: model, <code>imgsz</code>, atau confidence.</li>
+<li>Coba label YOLO-World yang relevan dan perhatikan false positive.</li>
+</ol>
+<p><strong>Sebelumnya:</strong> <a href="07-pipeline-opencv.html">Bab 7 - Pipeline OpenCV</a> | <strong>Selanjutnya:</strong> <a href="09-akurasi-blur-deployment.html">Bab 9 - Akurasi, Blur, dan Format Model</a></p></article><footer>Day 3 &bull; Image Processing &amp; Object Detection &bull; OpenCV + Ultralytics YOLO</footer></main>
+</div><script src="assets/js/app.js"></script></body></html>

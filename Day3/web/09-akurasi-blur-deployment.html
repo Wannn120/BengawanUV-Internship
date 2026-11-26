@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tuning deteksi, deployment ONNX/TensorRT"><title>Bab 9 - Akurasi, Blur, &amp; Format Model - Day 3 Image Processing</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="logo">CV</div><div><h1>Image Processing</h1><p>Materi Day 3</p></div></div><nav class="nav">
+<a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+<a href="index.html"><strong>Beranda</strong><small>Ringkasan dan daftar materi</small></a>
+<a href="01-peta-proyek.html"><strong>Bab 1</strong> Peta Proyek &amp; Alur Image Processing<small>Pipeline, file Repo1, threshold warna dan YOLO</small></a>
+<a href="02-kamera-frame-koordinat.html"><strong>Bab 2</strong> Kamera, Frame, &amp; Koordinat<small>VideoCapture, frame BGR, ukuran, koordinat</small></a>
+<a href="03-warna-hsv.html"><strong>Bab 3</strong> Warna HSV &amp; Kalibrasi<small>Threshold warna dan trackbar kalibrasi</small></a>
+<a href="04-mask-morfologi.html"><strong>Bab 4</strong> Mask, Blur, Erode, &amp; Dilate<small>Noise, kernel, morphology, mask biner</small></a>
+<a href="05-kontur-deteksi-bola.html"><strong>Bab 5</strong> Kontur &amp; Deteksi Bola<small>Contour, kandidat terbesar, pusat dan radius</small></a>
+<a href="06-roi-keputusan-jarak.html"><strong>Bab 6</strong> ROI, Keputusan, &amp; Jarak<small>Region of interest, garis batas, jarak piksel/nyata</small></a>
+<a href="07-pipeline-opencv.html"><strong>Bab 7</strong> Pipeline OpenCV<small>Gabungkan tahap deteksi dan aturan aksi</small></a>
+<a href="08-yolo-webcam.html"><strong>Bab 8</strong> YOLO dengan Webcam<small>Ultralytics, COCO, YOLO-World, praktik webcam</small></a>
+<a href="09-akurasi-blur-deployment.html" class="active"><strong>Bab 9</strong> Akurasi, Blur, &amp; Format Model<small>Tuning deteksi, deployment ONNX/TensorRT</small></a></nav></aside><main class="main"><article class="chapter"><section class="hero"><h2>Bab 9: Akurasi, Blur, &amp; Format Model</h2><p>Tuning deteksi, deployment ONNX/TensorRT.</p></section><h2 id="mengapa-deteksi-bisa-miss">Mengapa deteksi bisa miss?</h2>
+<p>Deteksi dipengaruhi ukuran objek pada frame, fokus, gerakan kamera/objek, pencahayaan, oklusi, sudut pandang, resolusi, kelas model, serta confidence threshold. Model lebih besar atau input lebih besar dapat membantu pada sebagian kasus, tetapi tidak menjamin hasil selalu lebih baik dan memerlukan lebih banyak komputasi.</p>
+<h2 id="kamera-blur">Kamera blur</h2>
+<p>Opsi <code>--enhance</code> di Practice mencoba CLAHE untuk kontras lokal dan unsharp masking ringan. Ini eksperimen preprocessing, bukan pemulihan detail yang hilang:</p>
+<ul>
+<li>jika fokus kamera benar-benar meleset, software tidak bisa mengembalikan detail asli;</li>
+<li>penajaman dapat memperkuat noise/ringing;</li>
+<li>preprocessing bisa membantu satu kondisi tetapi memperburuk kondisi lain.</li>
+</ul>
+<p>Perbaikan yang biasanya lebih mendasar: bersihkan lensa, tambah cahaya, kurangi gerakan, dekatkan kamera/objek, dan pastikan fokus. Uji hasil dengan dan tanpa enhancement.</p>
+<h2 id="tuning-yang-tertib">Tuning yang tertib</h2>
+<ol>
+<li>Simpan kondisi uji yang sama: objek, jarak, cahaya, kamera.</li>
+<li>Pastikan model mendukung kategori objek.</li>
+<li>Coba confidence lebih rendah untuk mencari objek yang terlewat; cek apakah false positive bertambah.</li>
+<li>Coba <code>imgsz</code> lebih besar untuk objek kecil bila komputer sanggup.</li>
+<li>Bandingkan model nano dan small dengan ukuran gambar sama.</li>
+<li>Catat kecepatan serta hasil deteksi; jangan hanya memilih berdasarkan satu frame.</li>
+</ol>
+<p><code>--augment</code> melakukan test-time augmentation dan menambah waktu inferensi; ini juga bukan jaminan peningkatan.</p>
+<h2 id="memahami-varian-model">Memahami varian model</h2>
+<p><code>yolo11n.pt</code> adalah varian nano yang lebih ringan; <code>yolo11s.pt</code> lebih besar dan biasanya membutuhkan lebih banyak sumber daya. Ukuran aktual file pada praktik lokal dapat dilihat di folder Practice. Varian lebih besar masih memiliki cakupan kelas yang sama jika memakai keluarga model/data latih yang sama.</p>
+<h2 id="format-deployment-selain-pt">Format deployment selain <code>.pt</code></h2>
+<p><code>.pt</code> adalah format bobot PyTorch yang nyaman untuk eksperimen Ultralytics. Untuk deployment, model dapat diekspor ke runtime lain, tetapi format baru tidak otomatis mengurangi ukuran atau meningkatkan akurasi:</p>
+<div class="table-wrap"><table><thead><tr><th>Format</th><th>Kapan dipertimbangkan</th></tr></thead>
+<tbody>
+<tr><td>ONNX (<code>.onnx</code>)</td><td>Pilihan portabel untuk berbagai runtime/provider, termasuk ONNX Runtime</td></tr>
+<tr><td>TensorRT (<code>.engine</code>)</td><td>Perangkat NVIDIA yang sesuai; cepat tetapi sangat bergantung perangkat dan versi runtime</td></tr>
+<tr><td>OpenVINO</td><td>CPU/iGPU Intel dan lingkungan deployment Intel</td></tr>
+<tr><td>NCNN</td><td>Perangkat ARM/mobile tertentu</td></tr>
+<tr><td>TFLite</td><td>Aplikasi/edge Android atau runtime yang mendukungnya</td></tr>
+</tbody>
+</table></div>
+<p>Untuk mengurangi ukuran atau meningkatkan kecepatan, pertimbangkan model lebih kecil dan quantization (FP16/INT8). Quantization dapat menurunkan akurasi, jadi ukur sebelum dipakai. Pilih format setelah mengetahui hardware target.</p>
+<h2 id="rencana-uji-yang-disarankan">Rencana uji yang disarankan</h2>
+<pre><code class="lang-text">Baseline: yolo11n, imgsz 640, tanpa enhance
+Uji A:    yolo11n, imgsz 960
+Uji B:    yolo11n, imgsz 640, enhance
+Uji C:    yolo11s, imgsz 640</code></pre>
+<p>Bandingkan dengan klip/frame yang sama: objek terdeteksi, deteksi salah, waktu per frame, dan kestabilan. Untuk kebutuhan objek khusus, gunakan dataset berlabel yang sesuai dan latih/fine-tune model, bukan hanya mengganti ekstensi file.</p>
+<h2 id="ringkasan-day-3">Ringkasan Day 3</h2>
+<p>Day 3 menghubungkan dasar pemrosesan frame dengan dua strategi deteksi: aturan warna/contour OpenCV dan model object detection YOLO. Posisi hasil berbasis satu kamera hanya memberi koordinat gambar kecuali bidang dikalibrasi. Performa nyata perlu diuji dengan kamera, objek, dan perangkat sasaran.</p>
+<p><strong>Sebelumnya:</strong> <a href="08-yolo-webcam.html">Bab 8 - YOLO dengan Webcam</a> | <strong>Kembali ke Index:</strong> <a href="../README.md">README Day 3</a></p></article><footer>Day 3 &bull; Image Processing &amp; Object Detection &bull; OpenCV + Ultralytics YOLO</footer></main>
+</div><script src="assets/js/app.js"></script></body></html>

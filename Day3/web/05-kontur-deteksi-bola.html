@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contour, kandidat terbesar, pusat dan radius"><title>Bab 5 - Kontur &amp; Deteksi Bola - Day 3 Image Processing</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="logo">CV</div><div><h1>Image Processing</h1><p>Materi Day 3</p></div></div><nav class="nav">
+<a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+<a href="index.html"><strong>Beranda</strong><small>Ringkasan dan daftar materi</small></a>
+<a href="01-peta-proyek.html"><strong>Bab 1</strong> Peta Proyek &amp; Alur Image Processing<small>Pipeline, file Repo1, threshold warna dan YOLO</small></a>
+<a href="02-kamera-frame-koordinat.html"><strong>Bab 2</strong> Kamera, Frame, &amp; Koordinat<small>VideoCapture, frame BGR, ukuran, koordinat</small></a>
+<a href="03-warna-hsv.html"><strong>Bab 3</strong> Warna HSV &amp; Kalibrasi<small>Threshold warna dan trackbar kalibrasi</small></a>
+<a href="04-mask-morfologi.html"><strong>Bab 4</strong> Mask, Blur, Erode, &amp; Dilate<small>Noise, kernel, morphology, mask biner</small></a>
+<a href="05-kontur-deteksi-bola.html" class="active"><strong>Bab 5</strong> Kontur &amp; Deteksi Bola<small>Contour, kandidat terbesar, pusat dan radius</small></a>
+<a href="06-roi-keputusan-jarak.html"><strong>Bab 6</strong> ROI, Keputusan, &amp; Jarak<small>Region of interest, garis batas, jarak piksel/nyata</small></a>
+<a href="07-pipeline-opencv.html"><strong>Bab 7</strong> Pipeline OpenCV<small>Gabungkan tahap deteksi dan aturan aksi</small></a>
+<a href="08-yolo-webcam.html"><strong>Bab 8</strong> YOLO dengan Webcam<small>Ultralytics, COCO, YOLO-World, praktik webcam</small></a>
+<a href="09-akurasi-blur-deployment.html"><strong>Bab 9</strong> Akurasi, Blur, &amp; Format Model<small>Tuning deteksi, deployment ONNX/TensorRT</small></a></nav></aside><main class="main"><article class="chapter"><section class="hero"><h2>Bab 5: Kontur &amp; Deteksi Bola</h2><p>Contour, kandidat terbesar, pusat dan radius.</p></section><h2 id="apa-itu-contour">Apa itu contour?</h2>
+<p>Contour adalah kurva batas yang mengelilingi area foreground pada gambar, biasanya mask biner. OpenCV dapat menemukannya dengan <code>cv2.findContours()</code>:</p>
+<pre><code class="lang-python">contours, hierarchy = cv2.findContours(
+    mask,
+    cv2.RETR_EXTERNAL,
+    cv2.CHAIN_APPROX_SIMPLE,
+)</code></pre>
+<p><code>RETR_EXTERNAL</code> mengambil contour terluar. <code>CHAIN_APPROX_SIMPLE</code> mengurangi titik-titik berulang pada garis batas.</p>
+<h2 id="memilih-kandidat-terbesar">Memilih kandidat terbesar</h2>
+<p>Di <code>kontur.py</code> dan <code>pipeline.py</code>, kode memilih contour dengan luas terbesar:</p>
+<pre><code class="lang-python">largest = max(contours, key=cv2.contourArea)</code></pre>
+<p>Ini sederhana bila hanya ada satu bola yang terlihat. Tetapi objek lain dengan warna yang sama dapat menjadi contour terbesar dan salah dianggap bola.</p>
+<h2 id="menghitung-pusat-dan-radius">Menghitung pusat dan radius</h2>
+<p><code>cv2.minEnclosingCircle()</code> mencari lingkaran terkecil yang membungkus contour:</p>
+<pre><code class="lang-python">(x, y), radius = cv2.minEnclosingCircle(largest)
+if radius &gt;= MIN_RADIUS:
+    ball = (int(x), int(y), int(radius))</code></pre>
+<p>Program Repo1 memakai radius minimum <code>10</code> piksel untuk menolak kandidat kecil yang mungkin noise. Ambang ini harus disesuaikan dengan resolusi kamera dan ukuran objek di gambar.</p>
+<p>Hasil <code>(x, y, radius)</code> adalah estimasi posisi dan ukuran dalam piksel. Ini belum mengidentifikasi objek dengan pemahaman kelas seperti “bola”; aturan warna dan bentuklah yang membuat kandidat dianggap bola.</p>
+<h2 id="tidak-ada-kandidat">Tidak ada kandidat</h2>
+<p>Jika daftar contour kosong, fungsi mengembalikan <code>None</code>. Memeriksa kondisi ini penting agar kode tidak memanggil <code>max()</code> pada daftar kosong.</p>
+<h2 id="menampilkan-hasil">Menampilkan hasil</h2>
+<pre><code class="lang-python">cv2.drawContours(frame, contours, -1, (0, 255, 0), 2)
+cv2.circle(frame, (x, y), radius, (0, 255, 255), 3)
+cv2.circle(frame, (x, y), 5, (0, 0, 255), -1)</code></pre>
+<h2 id="keterbatasan">Keterbatasan</h2>
+<ul>
+<li>Memilih satu contour terbesar berarti script saat ini hanya mengembalikan satu kandidat.</li>
+<li>Warna latar yang cocok dapat memunculkan false positive.</li>
+<li>Pantulan, bayangan, oklusi, dan mask yang buruk memengaruhi bentuk contour.</li>
+<li>Lingkaran pembungkus bukan pengukuran geometri bola yang presisi.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Gambar luas setiap contour dan bandingkan ukurannya.</li>
+<li>Ubah pemilihan kandidat agar mengabaikan radius di bawah nilai tertentu.</li>
+<li>Coba beberapa benda berwarna sama dan amati dampak memilih contour terbesar.</li>
+</ol>
+<p><strong>Sebelumnya:</strong> <a href="04-mask-morfologi.html">Bab 4 - Mask dan Morfologi</a> | <strong>Selanjutnya:</strong> <a href="06-roi-keputusan-jarak.html">Bab 6 - ROI, Keputusan, dan Jarak</a></p></article><footer>Day 3 &bull; Image Processing &amp; Object Detection &bull; OpenCV + Ultralytics YOLO</footer></main>
+</div><script src="assets/js/app.js"></script></body></html>

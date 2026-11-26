@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Noise, kernel, morphology, mask biner"><title>Bab 4 - Mask, Blur, Erode, &amp; Dilate - Day 3 Image Processing</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="logo">CV</div><div><h1>Image Processing</h1><p>Materi Day 3</p></div></div><nav class="nav">
+<a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+<a href="index.html"><strong>Beranda</strong><small>Ringkasan dan daftar materi</small></a>
+<a href="01-peta-proyek.html"><strong>Bab 1</strong> Peta Proyek &amp; Alur Image Processing<small>Pipeline, file Repo1, threshold warna dan YOLO</small></a>
+<a href="02-kamera-frame-koordinat.html"><strong>Bab 2</strong> Kamera, Frame, &amp; Koordinat<small>VideoCapture, frame BGR, ukuran, koordinat</small></a>
+<a href="03-warna-hsv.html"><strong>Bab 3</strong> Warna HSV &amp; Kalibrasi<small>Threshold warna dan trackbar kalibrasi</small></a>
+<a href="04-mask-morfologi.html" class="active"><strong>Bab 4</strong> Mask, Blur, Erode, &amp; Dilate<small>Noise, kernel, morphology, mask biner</small></a>
+<a href="05-kontur-deteksi-bola.html"><strong>Bab 5</strong> Kontur &amp; Deteksi Bola<small>Contour, kandidat terbesar, pusat dan radius</small></a>
+<a href="06-roi-keputusan-jarak.html"><strong>Bab 6</strong> ROI, Keputusan, &amp; Jarak<small>Region of interest, garis batas, jarak piksel/nyata</small></a>
+<a href="07-pipeline-opencv.html"><strong>Bab 7</strong> Pipeline OpenCV<small>Gabungkan tahap deteksi dan aturan aksi</small></a>
+<a href="08-yolo-webcam.html"><strong>Bab 8</strong> YOLO dengan Webcam<small>Ultralytics, COCO, YOLO-World, praktik webcam</small></a>
+<a href="09-akurasi-blur-deployment.html"><strong>Bab 9</strong> Akurasi, Blur, &amp; Format Model<small>Tuning deteksi, deployment ONNX/TensorRT</small></a></nav></aside><main class="main"><article class="chapter"><section class="hero"><h2>Bab 4: Mask, Blur, Erode, &amp; Dilate</h2><p>Noise, kernel, morphology, mask biner.</p></section><h2 id="mask-adalah-peta-area-kandidat">Mask adalah peta area kandidat</h2>
+<p>Hasil threshold HSV biasanya berupa gambar satu kanal: putih menandai piksel yang cocok dengan rentang warna dan hitam menandai piksel lain. Mask yang ideal berisi objek sebagai area putih yang utuh, tetapi noise, pantulan, dan warna latar dapat menghasilkan bintik atau lubang.</p>
+<h2 id="blur">Blur</h2>
+<p>Repo1 memakai Gaussian blur sebelum threshold untuk meredam variasi/noise kecil:</p>
+<pre><code class="lang-python">blurred = cv2.GaussianBlur(frame, (11, 11), 0)</code></pre>
+<p>Ukuran kernel Gaussian harus ganjil. Blur dapat membantu menstabilkan threshold, tetapi terlalu besar dapat mengaburkan batas objek dan detail.</p>
+<h2 id="erode">Erode</h2>
+<p><code>cv2.erode()</code> mengikis atau mengecilkan area putih pada mask. Ini dapat menghapus bintik putih kecil dan memisahkan area yang tersambung tipis. Jika terlalu kuat, objek kecil juga ikut hilang.</p>
+<h2 id="dilate">Dilate</h2>
+<p><code>cv2.dilate()</code> memperbesar area putih. Ini dapat mengisi celah kecil atau mengembalikan ukuran area setelah erode, tetapi dapat menyambungkan objek yang seharusnya terpisah.</p>
+<p>Repo1 menjalankan erode lalu dilate:</p>
+<pre><code class="lang-python">kernel = np.ones((5, 5), np.uint8)
+mask = cv2.erode(mask, kernel, iterations=2)
+mask = cv2.dilate(mask, kernel, iterations=2)</code></pre>
+<p>Urutan ini mirip operasi <strong>opening</strong>: membantu menyingkirkan noise putih kecil, lalu memperbesar kembali area yang tersisa. Hasilnya bergantung pada ukuran kernel, jumlah iterasi, ukuran objek, serta kualitas mask awal.</p>
+<h2 id="kernel-dan-iterasi">Kernel dan iterasi</h2>
+<ul>
+<li><strong>Kernel</strong> menentukan lingkungan piksel yang dipakai dalam operasi morfologi.</li>
+<li><strong>Iterasi</strong> menentukan berapa kali operasi diterapkan.</li>
+<li>Kernel/iterasi lebih besar memberi efek lebih kuat dan dapat menghapus atau menggabungkan objek.</li>
+</ul>
+<p>Jangan berasumsi bahwa erode/dilate selalu harus digunakan. Jika threshold sudah bersih, operasinya bisa tidak diperlukan. Bandingkan mask sebelum dan sesudah.</p>
+<h2 id="bedakan-dari-blur">Bedakan dari blur</h2>
+<p>Blur meratakan nilai piksel pada gambar. Erode dan dilate mengubah bentuk area foreground di mask biner berdasarkan kernel.</p>
+<h2 id="pola-lengkap-repo1">Pola lengkap Repo1</h2>
+<pre><code class="lang-python">blurred = cv2.GaussianBlur(frame, (11, 11), 0)
+hsv = cv2.cvtColor(blurred, cv2.COLOR_BGR2HSV)
+mask = cv2.inRange(hsv, lower, upper)
+mask = cv2.erode(mask, kernel, iterations=2)
+mask = cv2.dilate(mask, kernel, iterations=2)</code></pre>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Tampilkan mask mentah dan mask setelah morphology berdampingan.</li>
+<li>Coba kernel <code>3×3</code>, <code>5×5</code>, dan jumlah iterasi berbeda.</li>
+<li>Catat kapan bintik hilang, kapan bola mulai mengecil/hilang, atau kapan dua benda menyatu.</li>
+</ol>
+<p><strong>Sebelumnya:</strong> <a href="03-warna-hsv.html">Bab 3 - Warna HSV</a> | <strong>Selanjutnya:</strong> <a href="05-kontur-deteksi-bola.html">Bab 5 - Kontur dan Deteksi Bola</a></p></article><footer>Day 3 &bull; Image Processing &amp; Object Detection &bull; OpenCV + Ultralytics YOLO</footer></main>
+</div><script src="assets/js/app.js"></script></body></html>

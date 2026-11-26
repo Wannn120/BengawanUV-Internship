@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Region of interest, garis batas, jarak piksel/nyata"><title>Bab 6 - ROI, Keputusan, &amp; Jarak - Day 3 Image Processing</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="logo">CV</div><div><h1>Image Processing</h1><p>Materi Day 3</p></div></div><nav class="nav">
+<a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+<a href="index.html"><strong>Beranda</strong><small>Ringkasan dan daftar materi</small></a>
+<a href="01-peta-proyek.html"><strong>Bab 1</strong> Peta Proyek &amp; Alur Image Processing<small>Pipeline, file Repo1, threshold warna dan YOLO</small></a>
+<a href="02-kamera-frame-koordinat.html"><strong>Bab 2</strong> Kamera, Frame, &amp; Koordinat<small>VideoCapture, frame BGR, ukuran, koordinat</small></a>
+<a href="03-warna-hsv.html"><strong>Bab 3</strong> Warna HSV &amp; Kalibrasi<small>Threshold warna dan trackbar kalibrasi</small></a>
+<a href="04-mask-morfologi.html"><strong>Bab 4</strong> Mask, Blur, Erode, &amp; Dilate<small>Noise, kernel, morphology, mask biner</small></a>
+<a href="05-kontur-deteksi-bola.html"><strong>Bab 5</strong> Kontur &amp; Deteksi Bola<small>Contour, kandidat terbesar, pusat dan radius</small></a>
+<a href="06-roi-keputusan-jarak.html" class="active"><strong>Bab 6</strong> ROI, Keputusan, &amp; Jarak<small>Region of interest, garis batas, jarak piksel/nyata</small></a>
+<a href="07-pipeline-opencv.html"><strong>Bab 7</strong> Pipeline OpenCV<small>Gabungkan tahap deteksi dan aturan aksi</small></a>
+<a href="08-yolo-webcam.html"><strong>Bab 8</strong> YOLO dengan Webcam<small>Ultralytics, COCO, YOLO-World, praktik webcam</small></a>
+<a href="09-akurasi-blur-deployment.html"><strong>Bab 9</strong> Akurasi, Blur, &amp; Format Model<small>Tuning deteksi, deployment ONNX/TensorRT</small></a></nav></aside><main class="main"><article class="chapter"><section class="hero"><h2>Bab 6: ROI, Keputusan, &amp; Jarak</h2><p>Region of interest, garis batas, jarak piksel/nyata.</p></section><h2 id="region-of-interest-roi">Region of Interest (ROI)</h2>
+<p>ROI adalah bagian gambar yang ingin diproses atau ditampilkan. Di <code>roi.py</code>, program mengambil area di bawah garis pada 50% tinggi frame:</p>
+<pre><code class="lang-python">line_y = int(frame.shape[0] * 0.5)
+area_below = frame[line_y:, :].copy()</code></pre>
+<p>Slicing <code>frame[y:, :]</code> mengambil baris mulai dari <code>y</code> sampai bawah dan seluruh kolom. <code>.copy()</code> membuat salinan agar hasil ROI tidak menjadi view yang berbagi buffer dengan frame asal.</p>
+<p>ROI demonstrasi di <code>roi.py</code> belum digunakan dalam pipeline utama. Memotong ROI dapat mengurangi area yang dianalisis, tetapi koordinat deteksi di ROI perlu dikonversi kembali dengan offset jika ingin dibandingkan dengan koordinat frame penuh.</p>
+<h2 id="keputusan-lurus-stop">Keputusan Lurus/Stop</h2>
+<p><code>keputusan.py</code> dan <code>pipeline.py</code> membandingkan koordinat vertikal pusat bola dengan garis:</p>
+<pre><code class="lang-python">return &quot;Stop&quot; if center_y &gt; line_y else &quot;Lurus&quot;</code></pre>
+<p>Karena sumbu <code>y</code> gambar bertambah ke bawah, <code>center_y &gt; line_y</code> berarti pusat bola sudah berada di bawah garis. Ini adalah aturan demo, bukan sistem keselamatan. Saat bola tidak terdeteksi (<code>None</code>), contoh saat ini mengembalikan <code>&quot;Lurus&quot;</code>.</p>
+<h2 id="jarak-dua-bola-dalam-piksel">Jarak dua bola dalam piksel</h2>
+<p>Jika sudah memiliki titik tengah dua bola <code>(x1, y1)</code> dan <code>(x2, y2)</code>, jarak proyeksi pada frame:</p>
+<pre><code class="lang-python">import math
+
+distance_px = math.hypot(x2 - x1, y2 - y1)</code></pre>
+<p>Rumusnya adalah <code>sqrt((x2-x1)^2 + (y2-y1)^2)</code>. Namun kode Repo1 memilih contour terbesar saja; untuk menghitung jarak dua bola, detektor harus mengembalikan setidaknya dua kandidat yang benar.</p>
+<h2 id="mengubah-piksel-ke-satuan-nyata">Mengubah piksel ke satuan nyata</h2>
+<p>Satu kamera biasa tidak dapat menentukan jarak nyata/depth dengan pasti dari satu gambar tanpa informasi tambahan. Jika kedua bola berada pada <strong>bidang datar yang sama</strong>, ukur atau pasang marker dengan ukuran diketahui, kalibrasikan bidang (misalnya homography), lalu petakan titik gambar ke koordinat bidang. Setelah itu jarak dapat dihitung dalam cm atau meter.</p>
+<p>Jika objek berada pada kedalaman berbeda, skala piksel tidak sama; diperlukan informasi/model depth tambahan seperti kamera stereo, sensor depth, atau asumsi ukuran objek yang diketahui. Jangan menyebut jarak piksel sebagai jarak nyata.</p>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Gambar garis batas di posisi 30%, 50%, dan 70% frame.</li>
+<li>Buat fungsi jarak Euclidean dan uji dengan titik sederhana.</li>
+<li>Jelaskan mengapa dua titik berjarak 100 piksel tidak selalu memiliki jarak nyata yang sama.</li>
+</ol>
+<p><strong>Sebelumnya:</strong> <a href="05-kontur-deteksi-bola.html">Bab 5 - Kontur dan Deteksi Bola</a> | <strong>Selanjutnya:</strong> <a href="07-pipeline-opencv.html">Bab 7 - Pipeline OpenCV</a></p></article><footer>Day 3 &bull; Image Processing &amp; Object Detection &bull; OpenCV + Ultralytics YOLO</footer></main>
+</div><script src="assets/js/app.js"></script></body></html>

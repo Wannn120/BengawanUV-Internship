@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Gabungkan tahap deteksi dan aturan aksi"><title>Bab 7 - Pipeline OpenCV - Day 3 Image Processing</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="logo">CV</div><div><h1>Image Processing</h1><p>Materi Day 3</p></div></div><nav class="nav">
+<a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+<a href="index.html"><strong>Beranda</strong><small>Ringkasan dan daftar materi</small></a>
+<a href="01-peta-proyek.html"><strong>Bab 1</strong> Peta Proyek &amp; Alur Image Processing<small>Pipeline, file Repo1, threshold warna dan YOLO</small></a>
+<a href="02-kamera-frame-koordinat.html"><strong>Bab 2</strong> Kamera, Frame, &amp; Koordinat<small>VideoCapture, frame BGR, ukuran, koordinat</small></a>
+<a href="03-warna-hsv.html"><strong>Bab 3</strong> Warna HSV &amp; Kalibrasi<small>Threshold warna dan trackbar kalibrasi</small></a>
+<a href="04-mask-morfologi.html"><strong>Bab 4</strong> Mask, Blur, Erode, &amp; Dilate<small>Noise, kernel, morphology, mask biner</small></a>
+<a href="05-kontur-deteksi-bola.html"><strong>Bab 5</strong> Kontur &amp; Deteksi Bola<small>Contour, kandidat terbesar, pusat dan radius</small></a>
+<a href="06-roi-keputusan-jarak.html"><strong>Bab 6</strong> ROI, Keputusan, &amp; Jarak<small>Region of interest, garis batas, jarak piksel/nyata</small></a>
+<a href="07-pipeline-opencv.html" class="active"><strong>Bab 7</strong> Pipeline OpenCV<small>Gabungkan tahap deteksi dan aturan aksi</small></a>
+<a href="08-yolo-webcam.html"><strong>Bab 8</strong> YOLO dengan Webcam<small>Ultralytics, COCO, YOLO-World, praktik webcam</small></a>
+<a href="09-akurasi-blur-deployment.html"><strong>Bab 9</strong> Akurasi, Blur, &amp; Format Model<small>Tuning deteksi, deployment ONNX/TensorRT</small></a></nav></aside><main class="main"><article class="chapter"><section class="hero"><h2>Bab 7: Pipeline OpenCV</h2><p>Gabungkan tahap deteksi dan aturan aksi.</p></section><h2 id="dari-langkah-terpisah-menjadi-alur">Dari langkah terpisah menjadi alur</h2>
+<p><code>pipeline.py</code> menggabungkan threshold HSV, morphology, pencarian contour, estimasi bola, aturan garis batas, dan visualisasi dalam satu loop video.</p>
+<pre><code class="lang-text">capture.read()
+  → blur + BGR ke HSV
+  → inRange
+  → erode + dilate
+  → findContours
+  → pilih contour terbesar
+  → minEnclosingCircle
+  → decide_action
+  → gambar hasil + tampilkan</code></pre>
+<h2 id="antarmuka-antar-tahap">Antarmuka antar tahap</h2>
+<p>Dalam pipeline ini:</p>
+<ul>
+<li><code>find_ball(frame)</code> mengembalikan <code>(x, y, radius)</code> atau <code>None</code>.</li>
+<li><code>decide_action(ball, line_y)</code> mengembalikan string <code>&quot;Lurus&quot;</code> atau <code>&quot;Stop&quot;</code>.</li>
+<li><code>draw_result(...)</code> mengubah frame untuk menampilkan garis, lingkaran, dan teks.</li>
+</ul>
+<p>Pemisahan fungsi membantu setiap tahap diuji atau diganti tanpa menulis ulang seluruh loop kamera.</p>
+<h2 id="status-hanya-dicetak-saat-berubah">Status hanya dicetak saat berubah</h2>
+<p><code>last_action</code> menyimpan aksi frame sebelumnya. Program mencetak hanya saat status berubah agar terminal tidak dipenuhi baris yang sama:</p>
+<pre><code class="lang-python">if action != last_action:
+    print(f&quot;Aksi: {action}&quot;)
+    last_action = action</code></pre>
+<h2 id="hal-yang-perlu-disadari">Hal yang perlu disadari</h2>
+<ul>
+<li><code>pipeline.py</code> mengulang implementasi dari contoh mask/kontur agar menjadi satu demo mandiri.</li>
+<li>Nilai HSV, ukuran blur, kernel, iterasi, radius minimum, dan posisi garis merupakan parameter contoh.</li>
+<li>Deteksi hanya memilih contour terbesar; beberapa bola tidak otomatis dilacak terpisah.</li>
+<li>Tidak ada pengendalian motor. Output <code>Stop</code> adalah teks dan visualisasi.</li>
+<li>Aturan <code>None → Lurus</code> dapat tidak sesuai untuk perangkat nyata. Sistem keselamatan harus mendefinisikan perilaku gagal secara sengaja dan diuji.</li>
+</ul>
+<h2 id="jalankan">Jalankan</h2>
+<p>Dari root Repo1:</p>
+<pre><code class="lang-powershell">python src/pipeline.py</code></pre>
+<p>Keluar dengan tombol <code>q</code>. Pastikan video dapat ditemukan relatif terhadap root proyek.</p>
+<h2 id="latihan-pengembangan">Latihan pengembangan</h2>
+<ol>
+<li>Ekstrak <code>make_mask()</code> dan <code>find_ball()</code> menjadi modul agar tidak terjadi duplikasi.</li>
+<li>Kembalikan semua contour yang lolos filter untuk mendeteksi beberapa bola.</li>
+<li>Tambahkan validasi nilai parameter dan visualisasi mask debug.</li>
+<li>Bandingkan hasil saat satu parameter diubah saja.</li>
+</ol>
+<p><strong>Sebelumnya:</strong> <a href="06-roi-keputusan-jarak.html">Bab 6 - ROI, Keputusan, dan Jarak</a> | <strong>Selanjutnya:</strong> <a href="08-yolo-webcam.html">Bab 8 - YOLO dengan Webcam</a></p></article><footer>Day 3 &bull; Image Processing &amp; Object Detection &bull; OpenCV + Ultralytics YOLO</footer></main>
+</div><script src="assets/js/app.js"></script></body></html>

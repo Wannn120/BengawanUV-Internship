@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+
+.venv/
+venv/
+
+# Model weights and prediction outputs
+*.pt
+runs/
+
+# IDE
+.vscode/
+.idea/

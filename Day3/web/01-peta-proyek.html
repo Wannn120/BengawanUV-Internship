@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pipeline, file Repo1, threshold warna dan YOLO"><title>Bab 1 - Peta Proyek &amp; Alur Image Processing - Day 3 Image Processing</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="logo">CV</div><div><h1>Image Processing</h1><p>Materi Day 3</p></div></div><nav class="nav">
+<a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+<a href="index.html"><strong>Beranda</strong><small>Ringkasan dan daftar materi</small></a>
+<a href="01-peta-proyek.html" class="active"><strong>Bab 1</strong> Peta Proyek &amp; Alur Image Processing<small>Pipeline, file Repo1, threshold warna dan YOLO</small></a>
+<a href="02-kamera-frame-koordinat.html"><strong>Bab 2</strong> Kamera, Frame, &amp; Koordinat<small>VideoCapture, frame BGR, ukuran, koordinat</small></a>
+<a href="03-warna-hsv.html"><strong>Bab 3</strong> Warna HSV &amp; Kalibrasi<small>Threshold warna dan trackbar kalibrasi</small></a>
+<a href="04-mask-morfologi.html"><strong>Bab 4</strong> Mask, Blur, Erode, &amp; Dilate<small>Noise, kernel, morphology, mask biner</small></a>
+<a href="05-kontur-deteksi-bola.html"><strong>Bab 5</strong> Kontur &amp; Deteksi Bola<small>Contour, kandidat terbesar, pusat dan radius</small></a>
+<a href="06-roi-keputusan-jarak.html"><strong>Bab 6</strong> ROI, Keputusan, &amp; Jarak<small>Region of interest, garis batas, jarak piksel/nyata</small></a>
+<a href="07-pipeline-opencv.html"><strong>Bab 7</strong> Pipeline OpenCV<small>Gabungkan tahap deteksi dan aturan aksi</small></a>
+<a href="08-yolo-webcam.html"><strong>Bab 8</strong> YOLO dengan Webcam<small>Ultralytics, COCO, YOLO-World, praktik webcam</small></a>
+<a href="09-akurasi-blur-deployment.html"><strong>Bab 9</strong> Akurasi, Blur, &amp; Format Model<small>Tuning deteksi, deployment ONNX/TensorRT</small></a></nav></aside><main class="main"><article class="chapter"><section class="hero"><h2>Bab 1: Peta Proyek &amp; Alur Image Processing</h2><p>Pipeline, file Repo1, threshold warna dan YOLO.</p></section><h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Memahami perbedaan pendekatan berbasis warna dan object detection.</li>
+<li>Menjelaskan tahapan pemrosesan gambar dari input sampai hasil.</li>
+<li>Mengetahui file praktik yang mewakili tiap tahap.</li>
+</ul>
+<h2 id="dua-pendekatan-di-day-3">Dua pendekatan di Day 3</h2>
+<h3 id="1-opencv-dengan-threshold-warna">1. OpenCV dengan threshold warna</h3>
+<p>Proyek <a href="../Repo1/magang-image-processing/README.md">magang-image-processing</a> mendeteksi bola berdasarkan rentang warna HSV. Alurnya dibuat bertahap agar konsepnya mudah dipelajari:</p>
+<pre><code class="lang-text">Video/webcam
+  → baca frame
+  → blur opsional
+  → BGR ke HSV
+  → threshold HSV menjadi mask
+  → bersihkan mask dengan erode/dilate
+  → cari contour dan pilih contour terbesar
+  → estimasi pusat dan radius
+  → bandingkan posisi dengan garis batas
+  → tampilkan hasil</code></pre>
+<p><img src="assets/img/opencv-flow.svg" alt="Diagram alur pipeline OpenCV" loading="lazy"></p>
+<h3 id="2-yolo-untuk-objek-umum">2. YOLO untuk objek umum</h3>
+<p>Di <a href="../Practice/README.md">Practice</a>, Ultralytics YOLO menerima frame webcam dan menghasilkan kotak deteksi, label kelas, dan confidence. Model standar mengenali kelas-kelas yang dilatihkan (contoh model COCO); ini berbeda dari threshold warna yang hanya mencari piksel dalam rentang warna tertentu.</p>
+<h2 id="peta-file-repo1">Peta file Repo1</h2>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>Fokus</th></tr></thead>
+<tbody>
+<tr><td><code>src/kamera.py</code></td><td>Membuka video/kamera dan menampilkan frame</td></tr>
+<tr><td><code>src/hsv.py</code></td><td>Kalibrasi rentang HSV dengan trackbar</td></tr>
+<tr><td><code>src/mask.py</code></td><td>Threshold, blur, erode, dilate, visualisasi mask</td></tr>
+<tr><td><code>src/kontur.py</code></td><td>Menemukan contour dan memperkirakan bola</td></tr>
+<tr><td><code>src/roi.py</code></td><td>Memotong region di bawah garis</td></tr>
+<tr><td><code>src/keputusan.py</code></td><td>Mengubah posisi bola menjadi aksi demo</td></tr>
+<tr><td><code>src/pipeline.py</code></td><td>Menggabungkan deteksi bola dan keputusan</td></tr>
+</tbody>
+</table></div>
+<p>File-file ini adalah contoh/tahap pembelajaran yang berdiri sendiri; <code>pipeline.py</code> menggabungkan logikanya, bukan mengimpor semua file lainnya.</p>
+<h2 id="kapan-memakai-pendekatan-yang-mana">Kapan memakai pendekatan yang mana?</h2>
+<ul>
+<li><strong>Threshold warna:</strong> cocok bila objek punya warna yang konsisten, latar cukup terkendali, dan ingin memahami langkah pemrosesan gambar.</li>
+<li><strong>YOLO:</strong> cocok bila ingin mengenali banyak kategori umum berdasarkan bentuk/konteks; perlu model terlatih dan komputasi lebih besar.</li>
+<li><strong>Keduanya punya batas:</strong> threshold mudah terganggu warna latar/cahaya; YOLO dapat gagal pada objek kecil, blur, tertutup, atau kelas yang tidak dikenali model.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Telusuri satu frame dari <code>kamera.py</code> sampai menjadi status aksi di <code>pipeline.py</code>.</li>
+<li>Sebutkan bagian mana yang menentukan “warna bola” dan bagian mana yang menentukan “Stop”.</li>
+<li>Bandingkan kapan threshold warna lebih sederhana daripada YOLO.</li>
+</ol>
+<p><strong>Selanjutnya:</strong> <a href="02-kamera-frame-koordinat.html">Bab 2 - Kamera, Frame, dan Koordinat</a></p></article><footer>Day 3 &bull; Image Processing &amp; Object Detection &bull; OpenCV + Ultralytics YOLO</footer></main>
+</div><script src="assets/js/app.js"></script></body></html>

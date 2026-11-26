@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="VideoCapture, frame BGR, ukuran, koordinat"><title>Bab 2 - Kamera, Frame, &amp; Koordinat - Day 3 Image Processing</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="logo">CV</div><div><h1>Image Processing</h1><p>Materi Day 3</p></div></div><nav class="nav">
+<a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+<a href="index.html"><strong>Beranda</strong><small>Ringkasan dan daftar materi</small></a>
+<a href="01-peta-proyek.html"><strong>Bab 1</strong> Peta Proyek &amp; Alur Image Processing<small>Pipeline, file Repo1, threshold warna dan YOLO</small></a>
+<a href="02-kamera-frame-koordinat.html" class="active"><strong>Bab 2</strong> Kamera, Frame, &amp; Koordinat<small>VideoCapture, frame BGR, ukuran, koordinat</small></a>
+<a href="03-warna-hsv.html"><strong>Bab 3</strong> Warna HSV &amp; Kalibrasi<small>Threshold warna dan trackbar kalibrasi</small></a>
+<a href="04-mask-morfologi.html"><strong>Bab 4</strong> Mask, Blur, Erode, &amp; Dilate<small>Noise, kernel, morphology, mask biner</small></a>
+<a href="05-kontur-deteksi-bola.html"><strong>Bab 5</strong> Kontur &amp; Deteksi Bola<small>Contour, kandidat terbesar, pusat dan radius</small></a>
+<a href="06-roi-keputusan-jarak.html"><strong>Bab 6</strong> ROI, Keputusan, &amp; Jarak<small>Region of interest, garis batas, jarak piksel/nyata</small></a>
+<a href="07-pipeline-opencv.html"><strong>Bab 7</strong> Pipeline OpenCV<small>Gabungkan tahap deteksi dan aturan aksi</small></a>
+<a href="08-yolo-webcam.html"><strong>Bab 8</strong> YOLO dengan Webcam<small>Ultralytics, COCO, YOLO-World, praktik webcam</small></a>
+<a href="09-akurasi-blur-deployment.html"><strong>Bab 9</strong> Akurasi, Blur, &amp; Format Model<small>Tuning deteksi, deployment ONNX/TensorRT</small></a></nav></aside><main class="main"><article class="chapter"><section class="hero"><h2>Bab 2: Kamera, Frame, &amp; Koordinat</h2><p>VideoCapture, frame BGR, ukuran, koordinat.</p></section><h2 id="membuka-sumber-video">Membuka sumber video</h2>
+<p>OpenCV menyediakan <code>cv2.VideoCapture</code> untuk membaca video atau kamera. Di Repo1, variabel <code>SOURCE</code> menunjuk file MP4:</p>
+<pre><code class="lang-python">SOURCE = &quot;assets/video_20260905_163428.mp4&quot;
+cap = cv2.VideoCapture(SOURCE)</code></pre>
+<p>Untuk mencoba webcam, sumber dapat diganti dengan indeks kamera, misalnya <code>0</code>. Periksa <code>cap.isOpened()</code> sebelum membaca frame. Setiap panggilan <code>cap.read()</code> mengembalikan status berhasil dan frame:</p>
+<pre><code class="lang-python">ok, frame = cap.read()
+if not ok:
+    break</code></pre>
+<p>Video biasanya berhenti saat frame habis. Webcam berjalan terus sampai tombol keluar ditekan atau pembacaan gagal. Script <code>hsv.py</code> mengulang video dengan mengatur posisi frame kembali ke awal.</p>
+<h2 id="apa-itu-frame">Apa itu frame?</h2>
+<p>Frame adalah satu gambar dari video. OpenCV umumnya menyimpan gambar warna dalam urutan kanal <strong>BGR</strong>, bukan RGB. NumPy array frame memiliki bentuk:</p>
+<pre><code class="lang-text">(tinggi, lebar, kanal)</code></pre>
+<p>Dalam <code>kamera.py</code>, <code>frame.shape</code> dipakai untuk mencetak tinggi, lebar, dan jumlah kanal. Untuk gambar warna, jumlah kanal biasanya 3.</p>
+<h2 id="sistem-koordinat-gambar">Sistem koordinat gambar</h2>
+<ul>
+<li>Titik <code>(0, 0)</code> berada di pojok kiri atas.</li>
+<li>Nilai <code>x</code> bertambah ke arah kanan.</li>
+<li>Nilai <code>y</code> bertambah ke arah bawah.</li>
+<li><code>frame.shape[0]</code> adalah tinggi dan <code>frame.shape[1]</code> adalah lebar.</li>
+</ul>
+<p>Contoh mengambil ukuran:</p>
+<pre><code class="lang-python">height, width = frame.shape[:2]
+center_x = width // 2
+center_y = height // 2</code></pre>
+<p>Koordinat ini adalah koordinat piksel di gambar, bukan koordinat dunia nyata.</p>
+<h2 id="menampilkan-dan-membersihkan-sumber">Menampilkan dan membersihkan sumber</h2>
+<p><code>cv2.imshow()</code> menampilkan frame, sementara <code>cv2.waitKey()</code> memberi waktu bagi jendela GUI untuk memproses input keyboard. Pola Repo1 keluar saat tombol <code>q</code> ditekan:</p>
+<pre><code class="lang-python">cv2.imshow(&quot;Kamera&quot;, frame)
+if cv2.waitKey(1) &amp; 0xFF == ord(&quot;q&quot;):
+    break
+
+cap.release()
+cv2.destroyAllWindows()</code></pre>
+<p>Selalu lepaskan sumber kamera dan tutup jendela saat selesai.</p>
+<h2 id="jalankan-praktik">Jalankan praktik</h2>
+<p>Dari folder root proyek <code>Day3/Repo1/magang-image-processing</code>, jalankan:</p>
+<pre><code class="lang-powershell">python src/kamera.py</code></pre>
+<p>Path <code>assets/video_20260905_163428.mp4</code> bersifat relatif terhadap working directory. Jika script dijalankan dari folder lain, file video mungkin tidak ditemukan.</p>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Cetak <code>frame.shape</code> dan jelaskan arti setiap dimensinya.</li>
+<li>Gambar titik pada koordinat tengah frame menggunakan <code>cv2.circle</code>.</li>
+<li>Ubah input dari file video ke kamera indeks <code>0</code>.</li>
+</ol>
+<p><strong>Sebelumnya:</strong> <a href="01-peta-proyek.html">Bab 1 - Peta Proyek</a> | <strong>Selanjutnya:</strong> <a href="03-warna-hsv.html">Bab 3 - Warna HSV</a></p></article><footer>Day 3 &bull; Image Processing &amp; Object Detection &bull; OpenCV + Ultralytics YOLO</footer></main>
+</div><script src="assets/js/app.js"></script></body></html>

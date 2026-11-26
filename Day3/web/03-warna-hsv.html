@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Threshold warna dan trackbar kalibrasi"><title>Bab 3 - Warna HSV &amp; Kalibrasi - Day 3 Image Processing</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="logo">CV</div><div><h1>Image Processing</h1><p>Materi Day 3</p></div></div><nav class="nav">
+<a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+<a href="index.html"><strong>Beranda</strong><small>Ringkasan dan daftar materi</small></a>
+<a href="01-peta-proyek.html"><strong>Bab 1</strong> Peta Proyek &amp; Alur Image Processing<small>Pipeline, file Repo1, threshold warna dan YOLO</small></a>
+<a href="02-kamera-frame-koordinat.html"><strong>Bab 2</strong> Kamera, Frame, &amp; Koordinat<small>VideoCapture, frame BGR, ukuran, koordinat</small></a>
+<a href="03-warna-hsv.html" class="active"><strong>Bab 3</strong> Warna HSV &amp; Kalibrasi<small>Threshold warna dan trackbar kalibrasi</small></a>
+<a href="04-mask-morfologi.html"><strong>Bab 4</strong> Mask, Blur, Erode, &amp; Dilate<small>Noise, kernel, morphology, mask biner</small></a>
+<a href="05-kontur-deteksi-bola.html"><strong>Bab 5</strong> Kontur &amp; Deteksi Bola<small>Contour, kandidat terbesar, pusat dan radius</small></a>
+<a href="06-roi-keputusan-jarak.html"><strong>Bab 6</strong> ROI, Keputusan, &amp; Jarak<small>Region of interest, garis batas, jarak piksel/nyata</small></a>
+<a href="07-pipeline-opencv.html"><strong>Bab 7</strong> Pipeline OpenCV<small>Gabungkan tahap deteksi dan aturan aksi</small></a>
+<a href="08-yolo-webcam.html"><strong>Bab 8</strong> YOLO dengan Webcam<small>Ultralytics, COCO, YOLO-World, praktik webcam</small></a>
+<a href="09-akurasi-blur-deployment.html"><strong>Bab 9</strong> Akurasi, Blur, &amp; Format Model<small>Tuning deteksi, deployment ONNX/TensorRT</small></a></nav></aside><main class="main"><article class="chapter"><section class="hero"><h2>Bab 3: Warna HSV &amp; Kalibrasi</h2><p>Threshold warna dan trackbar kalibrasi.</p></section><h2 id="mengapa-memakai-hsv">Mengapa memakai HSV?</h2>
+<p>HSV memisahkan informasi warna dan intensitas:</p>
+<ul>
+<li><strong>H (Hue):</strong> jenis warna.</li>
+<li><strong>S (Saturation):</strong> tingkat kejenuhan warna.</li>
+<li><strong>V (Value):</strong> tingkat terang.</li>
+</ul>
+<p>Pada OpenCV, Hue umumnya berada pada rentang <code>0–179</code>, sedangkan Saturation dan Value <code>0–255</code>. Pemisahan ini sering memudahkan threshold warna dibanding menebak nilai BGR langsung. Namun perubahan pencahayaan tetap dapat memengaruhi hasil.</p>
+<h2 id="mengubah-bgr-ke-hsv">Mengubah BGR ke HSV</h2>
+<p>Frame kamera OpenCV adalah BGR. Konversi dilakukan sebelum threshold:</p>
+<pre><code class="lang-python">hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)</code></pre>
+<h2 id="membuat-mask-warna">Membuat mask warna</h2>
+<p><code>cv2.inRange()</code> membuat mask biner. Piksel di antara batas bawah dan atas menjadi putih (255), sisanya hitam (0):</p>
+<pre><code class="lang-python">lower = np.array((90, 90, 80))
+upper = np.array((120, 255, 255))
+mask = cv2.inRange(hsv, lower, upper)</code></pre>
+<p>Rentang di atas adalah nilai contoh dari Repo1 untuk mencari bola berwarna tertentu; nilainya tidak universal dan perlu dikalibrasi pada kamera, objek, serta pencahayaan yang digunakan.</p>
+<h2 id="kalibrasi-interaktif-di-hsv-py">Kalibrasi interaktif di <code>hsv.py</code></h2>
+<p>Script <code>src/hsv.py</code> menyediakan trackbar H min/max, S min/max, dan V min/max. Ubah trackbar sambil melihat tiga jendela:</p>
+<ol>
+<li>frame kamera/video;</li>
+<li>mask hitam-putih;</li>
+<li>bagian frame yang lolos mask.</li>
+</ol>
+<p>Cari rentang yang mempertahankan bola sebagai area putih dan menekan area latar. Saat keluar, script mencetak nilai batas untuk disalin ke script lain.</p>
+<h2 id="tips-menyetel-rentang">Tips menyetel rentang</h2>
+<ul>
+<li>Mulai dari rentang sempit yang benar-benar menangkap warna bola, lalu perluas seperlunya.</li>
+<li>Periksa mask, bukan hanya tampilan warna asli.</li>
+<li>Uji dalam kondisi cahaya yang akan dipakai.</li>
+<li>Jika Hue melintasi titik awal/akhir skala merah, satu interval sederhana mungkin tidak cukup; gunakan dua mask lalu gabungkan.</li>
+<li>Hindari rentang terlalu lebar karena benda lain dengan warna serupa ikut terdeteksi.</li>
+</ul>
+<h2 id="visualisasi-piksel-yang-lolos">Visualisasi piksel yang lolos</h2>
+<pre><code class="lang-python">ball_only = cv2.bitwise_and(frame, frame, mask=mask)
+cv2.imshow(&quot;Mask&quot;, mask)
+cv2.imshow(&quot;Hanya warna terpilih&quot;, ball_only)</code></pre>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Jalankan <code>python src/hsv.py</code> dari root Repo1.</li>
+<li>Cari rentang HSV objek dan catat nilai akhirnya.</li>
+<li>Uji perubahan cahaya dan amati bagian mask yang berubah.</li>
+</ol>
+<p><strong>Sebelumnya:</strong> <a href="02-kamera-frame-koordinat.html">Bab 2 - Kamera, Frame, dan Koordinat</a> | <strong>Selanjutnya:</strong> <a href="04-mask-morfologi.html">Bab 4 - Mask dan Morfologi</a></p></article><footer>Day 3 &bull; Image Processing &amp; Object Detection &bull; OpenCV + Ultralytics YOLO</footer></main>
+</div><script src="assets/js/app.js"></script></body></html>

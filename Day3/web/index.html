@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Materi Day 3 OpenCV dan YOLO"><title>Beranda - Day 3 Image Processing</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="logo">CV</div><div><h1>Image Processing</h1><p>Materi Day 3</p></div></div><nav class="nav">
+<a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+<a href="index.html" class="active"><strong>Beranda</strong><small>Ringkasan dan daftar materi</small></a>
+<a href="01-peta-proyek.html"><strong>Bab 1</strong> Peta Proyek &amp; Alur Image Processing<small>Pipeline, file Repo1, threshold warna dan YOLO</small></a>
+<a href="02-kamera-frame-koordinat.html"><strong>Bab 2</strong> Kamera, Frame, &amp; Koordinat<small>VideoCapture, frame BGR, ukuran, koordinat</small></a>
+<a href="03-warna-hsv.html"><strong>Bab 3</strong> Warna HSV &amp; Kalibrasi<small>Threshold warna dan trackbar kalibrasi</small></a>
+<a href="04-mask-morfologi.html"><strong>Bab 4</strong> Mask, Blur, Erode, &amp; Dilate<small>Noise, kernel, morphology, mask biner</small></a>
+<a href="05-kontur-deteksi-bola.html"><strong>Bab 5</strong> Kontur &amp; Deteksi Bola<small>Contour, kandidat terbesar, pusat dan radius</small></a>
+<a href="06-roi-keputusan-jarak.html"><strong>Bab 6</strong> ROI, Keputusan, &amp; Jarak<small>Region of interest, garis batas, jarak piksel/nyata</small></a>
+<a href="07-pipeline-opencv.html"><strong>Bab 7</strong> Pipeline OpenCV<small>Gabungkan tahap deteksi dan aturan aksi</small></a>
+<a href="08-yolo-webcam.html"><strong>Bab 8</strong> YOLO dengan Webcam<small>Ultralytics, COCO, YOLO-World, praktik webcam</small></a>
+<a href="09-akurasi-blur-deployment.html"><strong>Bab 9</strong> Akurasi, Blur, &amp; Format Model<small>Tuning deteksi, deployment ONNX/TensorRT</small></a></nav></aside><main class="main"><section class="hero"><h2>Day 3: Image Processing &amp; Object Detection</h2><p>Materi praktik dari eksperimen OpenCV hingga object detection YOLO melalui webcam. Pelajari bagaimana frame diproses menjadi mask, contour, koordinat, dan prediksi objek.</p><div class="badges"><span class="badge">9 Bab</span><span class="badge">OpenCV + NumPy</span><span class="badge">Ultralytics YOLO</span><span class="badge">Praktik webcam/video</span></div></section>
+<section class="chapter"><h2>Peta Alur</h2><figure class="img-figure"><img src="assets/img/opencv-flow.svg" alt="Alur pemrosesan OpenCV"><figcaption>Pipeline berbasis warna dari frame hingga hasil keputusan.</figcaption></figure><figure class="img-figure"><img src="assets/img/yolo-flow.svg" alt="Alur YOLO webcam"><figcaption>YOLO menerima frame dan menghasilkan kotak, label kelas, dan confidence.</figcaption></figure><h3>Pilih jalur praktik</h3><div class="grid"><a class="card" href="../Repo1/magang-image-processing/README.md"><h3>Repo1: OpenCV</h3><p>Eksperimen kamera, HSV, mask, kontur, ROI, keputusan, dan pipeline.</p></a><a class="card" href="../Practice/README.md"><h3>Practice: YOLO Webcam</h3><p>Menjalankan object detection umum menggunakan Ultralytics dari kamera.</p></a></div></section>
+<section class="chapter"><h2>Daftar Bab</h2><div class="grid"><a class="card" href="01-peta-proyek.html"><h3>Bab 1: Peta Proyek &amp; Alur Image Processing</h3><p>Pipeline, file Repo1, threshold warna dan YOLO</p></a>
+<a class="card" href="02-kamera-frame-koordinat.html"><h3>Bab 2: Kamera, Frame, &amp; Koordinat</h3><p>VideoCapture, frame BGR, ukuran, koordinat</p></a>
+<a class="card" href="03-warna-hsv.html"><h3>Bab 3: Warna HSV &amp; Kalibrasi</h3><p>Threshold warna dan trackbar kalibrasi</p></a>
+<a class="card" href="04-mask-morfologi.html"><h3>Bab 4: Mask, Blur, Erode, &amp; Dilate</h3><p>Noise, kernel, morphology, mask biner</p></a>
+<a class="card" href="05-kontur-deteksi-bola.html"><h3>Bab 5: Kontur &amp; Deteksi Bola</h3><p>Contour, kandidat terbesar, pusat dan radius</p></a>
+<a class="card" href="06-roi-keputusan-jarak.html"><h3>Bab 6: ROI, Keputusan, &amp; Jarak</h3><p>Region of interest, garis batas, jarak piksel/nyata</p></a>
+<a class="card" href="07-pipeline-opencv.html"><h3>Bab 7: Pipeline OpenCV</h3><p>Gabungkan tahap deteksi dan aturan aksi</p></a>
+<a class="card" href="08-yolo-webcam.html"><h3>Bab 8: YOLO dengan Webcam</h3><p>Ultralytics, COCO, YOLO-World, praktik webcam</p></a>
+<a class="card" href="09-akurasi-blur-deployment.html"><h3>Bab 9: Akurasi, Blur, &amp; Format Model</h3><p>Tuning deteksi, deployment ONNX/TensorRT</p></a></div><h3>Catatan</h3><p>Jalankan script Repo1 dari root proyeknya agar path video relatif benar. YOLO membutuhkan dependency terpasang dan akses kamera; bobot model mungkin perlu diunduh pada penggunaan pertama.</p></section><footer>Day 3 &bull; Image Processing &amp; Object Detection &bull; OpenCV + Ultralytics YOLO</footer></main>
+</div><script src="assets/js/app.js"></script></body></html>

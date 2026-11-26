@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 310" role="img" aria-labelledby="title desc">
+  <title id="title">Alur pemrosesan video OpenCV</title>
+  <desc id="desc">Frame diproses menjadi mask, contour, deteksi bola, lalu keputusan.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#111936"/>
+      <stop offset="1" stop-color="#0b1020"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5cc8ff"/>
+    </marker>
+  </defs>
+  <rect width="980" height="310" rx="20" fill="url(#bg)"/>
+  <text x="490" y="42" fill="#e8edf7" font-size="24" font-family="Arial" text-anchor="middle" font-weight="700">Pipeline OpenCV berbasis warna</text>
+  <g font-family="Arial" text-anchor="middle">
+    <g>
+      <rect x="28" y="104" width="172" height="116" rx="16" fill="#16233d" stroke="#5cc8ff" stroke-width="2"/>
+      <text x="114" y="148" fill="#fff" font-size="19" font-weight="700">Frame</text>
+      <text x="114" y="178" fill="#a9b4cc" font-size="14">Video / webcam</text>
+    </g>
+    <g>
+      <rect x="273" y="104" width="172" height="116" rx="16" fill="#16233d" stroke="#7ee787" stroke-width="2"/>
+      <text x="359" y="148" fill="#fff" font-size="19" font-weight="700">Mask HSV</text>
+      <text x="359" y="178" fill="#a9b4cc" font-size="14">Threshold + bersihkan</text>
+    </g>
+    <g>
+      <rect x="518" y="104" width="172" height="116" rx="16" fill="#16233d" stroke="#ffd43b" stroke-width="2"/>
+      <text x="604" y="148" fill="#fff" font-size="19" font-weight="700">Contour</text>
+      <text x="604" y="178" fill="#a9b4cc" font-size="14">Pusat dan radius</text>
+    </g>
+    <g>
+      <rect x="763" y="104" width="188" height="116" rx="16" fill="#16233d" stroke="#ff7b72" stroke-width="2"/>
+      <text x="857" y="148" fill="#fff" font-size="19" font-weight="700">Hasil</text>
+      <text x="857" y="178" fill="#a9b4cc" font-size="14">Visual + aksi demo</text>
+    </g>
+  </g>
+  <g stroke="#5cc8ff" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M204 162h58"/>
+    <path d="M449 162h58"/>
+    <path d="M694 162h58"/>
+  </g>
+  <text x="490" y="270" fill="#a9b4cc" font-size="14" font-family="Arial" text-anchor="middle">Setiap tahap menghasilkan data untuk tahap berikutnya; kualitas mask memengaruhi hasil contour.</text>
+</svg>
