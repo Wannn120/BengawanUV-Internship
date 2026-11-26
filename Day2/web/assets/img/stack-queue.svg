@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260">
+<rect width="900" height="260" fill="#0e1731"/>
+<text x="450" y="34" font-size="22" fill="#e8edf7" text-anchor="middle" font-family="Arial">Stack (LIFO) vs Queue (FIFO)</text>
+<text x="220" y="62" font-size="16" fill="#5cc8ff" text-anchor="middle" font-family="Arial">STACK - Last In, First Out</text>
+<rect x="150" y="80" width="140" height="34" rx="6" fill="#2a3f66" stroke="#5cc8ff"/><text x="220" y="102" fill="#fff" font-size="14" text-anchor="middle" font-family="Arial">D (top)</text>
+<rect x="150" y="118" width="140" height="34" rx="6" fill="#223555" stroke="#4a6fa5"/><text x="220" y="140" fill="#fff" font-size="14" text-anchor="middle" font-family="Arial">C</text>
+<rect x="150" y="156" width="140" height="34" rx="6" fill="#223555" stroke="#4a6fa5"/><text x="220" y="178" fill="#fff" font-size="14" text-anchor="middle" font-family="Arial">B</text>
+<rect x="150" y="194" width="140" height="34" rx="6" fill="#223555" stroke="#4a6fa5"/><text x="220" y="216" fill="#fff" font-size="14" text-anchor="middle" font-family="Arial">A (bottom)</text>
+<text x="90" y="102" fill="#7ee787" font-size="13" font-family="Arial">push/pop →</text>
+
+<text x="680" y="62" font-size="16" fill="#ffd43b" text-anchor="middle" font-family="Arial">QUEUE - First In, First Out</text>
+<rect x="500" y="130" width="80" height="50" rx="6" fill="#223555" stroke="#4a6fa5"/><text x="540" y="160" fill="#fff" font-size="14" text-anchor="middle" font-family="Arial">A</text>
+<rect x="585" y="130" width="80" height="50" rx="6" fill="#223555" stroke="#4a6fa5"/><text x="625" y="160" fill="#fff" font-size="14" text-anchor="middle" font-family="Arial">B</text>
+<rect x="670" y="130" width="80" height="50" rx="6" fill="#223555" stroke="#4a6fa5"/><text x="710" y="160" fill="#fff" font-size="14" text-anchor="middle" font-family="Arial">C</text>
+<rect x="755" y="130" width="80" height="50" rx="6" fill="#2a3f66" stroke="#ffd43b"/><text x="795" y="160" fill="#fff" font-size="14" text-anchor="middle" font-family="Arial">D</text>
+<text x="540" y="205" fill="#7ee787" font-size="13" text-anchor="middle" font-family="Arial">front / keluar</text>
+<text x="795" y="205" fill="#7ee787" font-size="13" text-anchor="middle" font-family="Arial">rear / masuk</text>
+<text x="460" y="160" fill="#7ee787" font-size="20" font-family="Arial">←</text>
+<text x="845" y="160" fill="#7ee787" font-size="20" font-family="Arial">←</text>
+</svg>

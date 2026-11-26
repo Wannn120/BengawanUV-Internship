@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Memahami VCS, sejarah Git, dan cara kerjanya">
+<title>Bab 1 - Pengenalan Git &amp; Version Control - Git & GitHub CLI</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">G</div><div><h1>Git & GitHub CLI</h1><p>Materi Day 1</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-git.html" class="active"><strong>Bab 1</strong> Pengenalan Git &amp; Version Control<small>Memahami VCS, sejarah Git, dan cara kerjanya</small></a>
+<a href="02-instalasi-konfigurasi.html"><strong>Bab 2</strong> Instalasi &amp; Konfigurasi Awal<small>Install Git/GH CLI dan konfigurasi awal</small></a>
+<a href="03-dasar-git.html"><strong>Bab 3</strong> Dasar-dasar Git<small>Init, add, commit, status, log, diff</small></a>
+<a href="04-branching-merging.html"><strong>Bab 4</strong> Branching &amp; Merging<small>Branch, merge, conflict, rebase, stash</small></a>
+<a href="05-remote-repository.html"><strong>Bab 5</strong> Remote Repository<small>Remote, clone, fetch, pull, push, tag</small></a>
+<a href="06-github-workflow.html"><strong>Bab 6</strong> GitHub Workflow<small>Issue, Pull Request, review, kolaborasi</small></a>
+<a href="07-github-cli.html"><strong>Bab 7</strong> GitHub CLI (gh)<small>Perintah gh untuk repo, issue, PR, Actions</small></a>
+<a href="08-best-practices-cheatsheet.html"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>Praktik baik dan referensi cepat</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p>﻿# Bab 1: Pengenalan Git & Version Control</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Memahami apa itu Version Control System (VCS)</li>
+<li>Mengetahui sejarah dan keunggulan Git</li>
+<li>Memahami cara kerja Git (snapshot, three states, workflow)</li>
+</ul>
+<hr>
+<h2 id="1-apa-itu-version-control">1. Apa itu Version Control?</h2>
+<p><strong>Version Control System (VCS)</strong> adalah sistem yang mencatat perubahan pada file dari waktu ke waktu sehingga kita bisa melihat riwayat, kembali ke versi tertentu, dan berkolaborasi dengan aman.</p>
+<figure class="img-figure"><img src="https://git-scm.com/book/en/v2/images/local.png" alt="Version Control Lokal" loading="lazy"><figcaption>Version Control Lokal</figcaption></figure>
+<h3 id="jenis-version-control">Jenis Version Control</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Jenis</th><th>Deskripsi</th><th>Contoh</th><th>Kelebihan</th><th>Kekurangan</th></tr></thead>
+<tbody>
+<tr><td><strong>Local VCS</strong></td><td>Database versi di komputer lokal</td><td>RCS</td><td>Sederhana</td><td>Risiko kehilangan data, tidak kolaboratif</td></tr>
+<tr><td><strong>Centralized VCS (CVCS)</strong></td><td>Satu server pusat menyimpan semua versi</td><td>SVN, CVS, Perforce</td><td>Kolaborasi mudah, kontrol terpusat</td><td>Single point of failure</td></tr>
+<tr><td><strong>Distributed VCS (DVCS)</strong></td><td>Setiap klien memiliki salinan penuh repository</td><td>Git, Mercurial</td><td>Cepat, aman, bisa offline</td><td>Kurva belajar awal</td></tr>
+</tbody>
+</table></div>
+<figure class="img-figure"><img src="https://git-scm.com/book/en/v2/images/centralized.png" alt="Centralized VCS" loading="lazy"><figcaption>Centralized VCS</figcaption></figure>
+<figure class="img-figure"><img src="https://git-scm.com/book/en/v2/images/distributed.png" alt="Distributed VCS" loading="lazy"><figcaption>Distributed VCS</figcaption></figure>
+<hr>
+<h2 id="2-sejarah-singkat-git">2. Sejarah Singkat Git</h2>
+<ul>
+<li><strong>2002-2005</strong>: Kernel Linux menggunakan DVCS proprietary bernama BitKeeper.</li>
+<li><strong>2005</strong>: Hubungan Linux community dengan BitKeeper berakhir.</li>
+<li><strong>2005</strong>: Linus Torvalds mengembangkan Git dengan tujuan:</li>
+<li>Kecepatan tinggi</li>
+<li>Desain sederhana</li>
+<li>Dukungan kuat untuk branching non-linear</li>
+<li>Terdistribusi penuh</li>
+<li>Mampu menangani proyek besar seperti Linux kernel secara efisien</li>
+</ul>
+<blockquote>Git bukan singkatan. Linus pernah bercanda menyebutnya "the stupid content tracker".</blockquote>
+<hr>
+<h2 id="3-keunggulan-git">3. Keunggulan Git</h2>
+<ul>
+<li><strong>Cepat</strong>: Hampir semua operasi lokal, tanpa latensi jaringan.</li>
+<li><strong>Distributed</strong>: Setiap clone adalah backup penuh repository.</li>
+<li><strong>Integrity</strong>: Semua objek diidentifikasi dengan hash SHA-1/SHA-256 (checksum).</li>
+<li><strong>Branching ringan</strong>: Membuat dan berpindah branch sangat murah.</li>
+<li><strong>Staging area</strong>: Kontrol presisi atas apa yang masuk ke commit.</li>
+</ul>
+<hr>
+<h2 id="4-cara-kerja-git-snapshot-bukan-delta">4. Cara Kerja Git: Snapshot, Bukan Delta</h2>
+<p>VCS lain menyimpan perubahan sebagai daftar delta (perubahan file). Git menyimpan data sebagai <strong>snapshot</strong> dari seluruh file pada setiap commit. Jika file tidak berubah, Git hanya menyimpan referensi ke file sebelumnya.</p>
+<figure class="img-figure"><img src="https://git-scm.com/book/en/v2/images/snapshots.png" alt="Snapshots" loading="lazy"><figcaption>Snapshots</figcaption></figure>
+<hr>
+<h2 id="5-three-states-di-git">5. Three States di Git</h2>
+<p>File dalam Git berada di salah satu dari tiga keadaan utama:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>State</th><th>Lokasi</th><th>Deskripsi</th></tr></thead>
+<tbody>
+<tr><td><strong>Modified</strong></td><td>Working Directory</td><td>File diubah tapi belum ditandai untuk commit</td></tr>
+<tr><td><strong>Staged</strong></td><td>Staging Area (Index)</td><td>Perubahan ditandai akan masuk ke commit berikutnya</td></tr>
+<tr><td><strong>Committed</strong></td><td>Repository (.git)</td><td>Data tersimpan aman di database Git</td></tr>
+</tbody>
+</table></div>
+<figure class="img-figure"><img src="https://git-scm.com/book/en/v2/images/areas.png" alt="Three Areas" loading="lazy"><figcaption>Three Areas</figcaption></figure>
+<h3 id="alur-kerja-dasar">Alur Kerja Dasar</h3>
+<ol>
+<li><strong>Modify</strong> - ubah file di working directory.</li>
+<li><strong>Stage</strong> - pilih perubahan dengan <code>git add</code>.</li>
+<li><strong>Commit</strong> - simpan snapshot ke repository dengan <code>git commit</code>.</li>
+</ol>
+<pre><code class="lang-text">Working Directory  --git add--&gt;  Staging Area  --git commit--&gt;  Repository
+       ^                                                            |
+       |------------------------ git checkout ----------------------|</code></pre>
+<hr>
+<h2 id="6-git-vs-github">6. Git vs GitHub</h2>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Git</th><th>GitHub</th></tr></thead>
+<tbody>
+<tr><td><strong>Apa</strong></td><td>Software VCS terdistribusi</td><td>Platform hosting repository Git berbasis web</td></tr>
+<tr><td><strong>Dijalankan di</strong></td><td>Lokal (CLI/GUI)</td><td>Cloud (website + API)</td></tr>
+<tr><td><strong>Fungsi utama</strong></td><td>Tracking perubahan, branching, merging</td><td>Kolaborasi, PR, Issues, Actions, hosting</td></tr>
+<tr><td><strong>Butuh internet?</strong></td><td>Tidak untuk operasi lokal</td><td>Ya</td></tr>
+<tr><td><strong>Alternatif</strong></td><td>-</td><td>GitLab, Bitbucket, Gitea</td></tr>
+</tbody>
+</table></div>
+<blockquote>Git bisa digunakan tanpa GitHub. GitHub membutuhkan Git (atau kompatibel) untuk mengelola repository.</blockquote>
+<hr>
+<h2 id="7-istilah-penting">7. Istilah Penting</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Istilah</th><th>Arti</th></tr></thead>
+<tbody>
+<tr><td><strong>Repository (repo)</strong></td><td>Folder proyek yang dilacak Git, berisi folder <code>.git</code></td></tr>
+<tr><td><strong>Commit</strong></td><td>Snapshot perubahan yang disimpan dengan pesan</td></tr>
+<tr><td><strong>Branch</strong></td><td>Pointer bergerak ke commit; jalur pengembangan terpisah</td></tr>
+<tr><td><strong>HEAD</strong></td><td>Pointer ke commit/branch yang sedang aktif</td></tr>
+<tr><td><strong>Remote</strong></td><td>Repository Git yang berada di server/lokasi lain</td></tr>
+<tr><td><strong>Clone</strong></td><td>Salinan penuh repository remote ke lokal</td></tr>
+<tr><td><strong>Merge</strong></td><td>Menggabungkan perubahan dari branch lain</td></tr>
+<tr><td><strong>Pull Request</strong></td><td>Permintaan untuk menggabungkan perubahan di platform seperti GitHub</td></tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li>VCS membantu melacak perubahan dan kolaborasi.</li>
+<li>Git adalah DVCS: cepat, terdistribusi, aman, dan mendukung branching kuat.</li>
+<li>Tiga area Git: Working Directory, Staging Area, Repository.</li>
+<li>Git adalah tool-nya; GitHub adalah platform kolaborasinya.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Jelaskan perbedaan CVCS dan DVCS dengan contoh.</li>
+<li>Sebutkan tiga state file di Git dan perintah yang memindahkan antar state.</li>
+<li>Apa bedanya Git dan GitHub?</li>
+</ol>
+<hr>
+<p><strong>Selanjutnya:</strong> <a href="02-instalasi-konfigurasi.html" target="_blank" rel="noopener">Bab 2 - Instalasi & Konfigurasi Awal</a></p></article>
+<footer>Materi Day 1 &bull; Git & GitHub CLI &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

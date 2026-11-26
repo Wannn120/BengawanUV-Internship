@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Install Git/GH CLI dan konfigurasi awal">
+<title>Bab 2 - Instalasi &amp; Konfigurasi Awal - Git & GitHub CLI</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">G</div><div><h1>Git & GitHub CLI</h1><p>Materi Day 1</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-git.html"><strong>Bab 1</strong> Pengenalan Git &amp; Version Control<small>Memahami VCS, sejarah Git, dan cara kerjanya</small></a>
+<a href="02-instalasi-konfigurasi.html" class="active"><strong>Bab 2</strong> Instalasi &amp; Konfigurasi Awal<small>Install Git/GH CLI dan konfigurasi awal</small></a>
+<a href="03-dasar-git.html"><strong>Bab 3</strong> Dasar-dasar Git<small>Init, add, commit, status, log, diff</small></a>
+<a href="04-branching-merging.html"><strong>Bab 4</strong> Branching &amp; Merging<small>Branch, merge, conflict, rebase, stash</small></a>
+<a href="05-remote-repository.html"><strong>Bab 5</strong> Remote Repository<small>Remote, clone, fetch, pull, push, tag</small></a>
+<a href="06-github-workflow.html"><strong>Bab 6</strong> GitHub Workflow<small>Issue, Pull Request, review, kolaborasi</small></a>
+<a href="07-github-cli.html"><strong>Bab 7</strong> GitHub CLI (gh)<small>Perintah gh untuk repo, issue, PR, Actions</small></a>
+<a href="08-best-practices-cheatsheet.html"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>Praktik baik dan referensi cepat</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p>﻿# Bab 2: Instalasi & Konfigurasi Awal</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Menginstal Git dan GitHub CLI di Windows/macOS/Linux</li>
+<li>Melakukan konfigurasi awal Git (identitas, editor, default branch)</li>
+<li>Memverifikasi instalasi dan memahami level konfigurasi</li>
+</ul>
+<hr>
+<h2 id="1-instalasi-git">1. Instalasi Git</h2>
+<h3 id="windows">Windows</h3>
+<ol>
+<li>Unduh installer dari <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">git-scm.com/download/win</a>.</li>
+<li>Jalankan installer, opsi default biasanya sudah cukup.</li>
+<li>Rekomendasi opsi:</li>
+</ol>
+<ul>
+<li><strong>Default editor</strong>: Visual Studio Code (jika terpasang)</li>
+<li><strong>PATH environment</strong>: "Git from the command line and also from 3rd-party software"</li>
+<li><strong>Line ending</strong>: "Checkout Windows-style, commit Unix-style line endings"</li>
+</ul>
+<pre><code class="lang-powershell"># Verifikasi
+git --version</code></pre>
+<h3 id="macos">macOS</h3>
+<pre><code class="lang-bash"># Opsi 1: Homebrew
+brew install git
+
+# Opsi 2: Xcode Command Line Tools
+xcode-select --install
+
+git --version</code></pre>
+<h3 id="linux-debian-ubuntu">Linux (Debian/Ubuntu)</h3>
+<pre><code class="lang-bash">sudo apt update
+sudo apt install git -y
+git --version</code></pre>
+<h3 id="linux-fedora-rhel">Linux (Fedora/RHEL)</h3>
+<pre><code class="lang-bash">sudo dnf install git -y</code></pre>
+<hr>
+<h2 id="2-instalasi-github-cli-gh">2. Instalasi GitHub CLI (<code>gh</code>)</h2>
+<p>GitHub CLI memungkinkan interaksi dengan GitHub langsung dari terminal.</p>
+<h3 id="windows">Windows</h3>
+<pre><code class="lang-powershell">winget install --id GitHub.cli
+# atau
+choco install gh</code></pre>
+<h3 id="macos">macOS</h3>
+<pre><code class="lang-bash">brew install gh</code></pre>
+<h3 id="linux-debian-ubuntu">Linux (Debian/Ubuntu)</h3>
+<pre><code class="lang-bash">(type -p wget &gt;/dev/null || sudo apt install wget -y) \
+&amp;&amp; sudo mkdir -p -m 755 /etc/apt/keyrings \
+&amp;&amp; out=$(mktemp) &amp;&amp; wget -nv -O$out https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+&amp;&amp; cat $out | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg &gt; /dev/null \
+&amp;&amp; sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg \
+&amp;&amp; echo &quot;deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main&quot; | sudo tee /etc/apt/sources.list.d/github-cli.list &gt; /dev/null \
+&amp;&amp; sudo apt update \
+&amp;&amp; sudo apt install gh -y</code></pre>
+<h3 id="verifikasi">Verifikasi</h3>
+<pre><code class="lang-bash">gh --version</code></pre>
+<hr>
+<h2 id="3-konfigurasi-awal-git">3. Konfigurasi Awal Git</h2>
+<h3 id="identitas-wajib">Identitas (Wajib)</h3>
+<p>Git mencatat nama dan email pada setiap commit.</p>
+<pre><code class="lang-bash">git config --global user.name &quot;Nama Anda&quot;
+git config --global user.email &quot;email@contoh.com&quot;</code></pre>
+<blockquote>Gunakan email yang sama dengan akun GitHub agar commit terhubung ke profil Anda.</blockquote>
+<h3 id="editor-default">Editor Default</h3>
+<pre><code class="lang-bash"># VS Code
+git config --global core.editor &quot;code --wait&quot;
+
+# Vim
+git config --global core.editor &quot;vim&quot;
+
+# Notepad++ (Windows)
+git config --global core.editor &quot;&#x27;C:/Program Files/Notepad++/notepad++.exe&#x27; -multiInst -notabbar -nosession -noPlugin&quot;</code></pre>
+<h3 id="nama-branch-default">Nama Branch Default</h3>
+<pre><code class="lang-bash">git config --global init.defaultBranch main</code></pre>
+<h3 id="konfigurasi-line-ending">Konfigurasi Line Ending</h3>
+<pre><code class="lang-bash"># Windows
+git config --global core.autocrlf true
+
+# macOS/Linux
+git config --global core.autocrlf input</code></pre>
+<h3 id="konfigurasi-berguna-lainnya">Konfigurasi Berguna Lainnya</h3>
+<pre><code class="lang-bash"># Warna output
+git config --global color.ui auto
+
+# Simpan credential (Windows)
+git config --global credential.helper manager
+
+# Simpan credential (macOS)
+git config --global credential.helper osxkeychain
+
+# Alias praktis
+git config --global alias.st status
+git config --global alias.co checkout
+git config --global alias.br branch
+git config --global alias.cm &quot;commit -m&quot;
+git config --global alias.lg &quot;log --oneline --graph --decorate --all&quot;</code></pre>
+<hr>
+<h2 id="4-level-konfigurasi-git">4. Level Konfigurasi Git</h2>
+<p>Git memiliki 3 level konfigurasi. Level yang lebih spesifik menimpa level yang lebih umum.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Level</th><th>Flag</th><th>Lokasi</th><th>Cakupan</th></tr></thead>
+<tbody>
+<tr><td><strong>System</strong></td><td><code>--system</code></td><td><code>[path]/etc/gitconfig</code></td><td>Semua user di komputer</td></tr>
+<tr><td><strong>Global</strong></td><td><code>--global</code></td><td><code>~/.gitconfig</code> atau <code>~/.config/git/config</code></td><td>User saat ini</td></tr>
+<tr><td><strong>Local</strong></td><td><code>--local</code></td><td><code>.git/config</code> di repo</td><td>Repository tertentu</td></tr>
+</tbody>
+</table></div>
+<pre><code class="lang-bash"># Lihat semua konfigurasi dan asalnya
+git config --list --show-origin
+
+# Lihat satu nilai
+git config user.name
+
+# Hapus konfigurasi
+git config --global --unset user.name</code></pre>
+<hr>
+<h2 id="5-autentikasi-github-cli">5. Autentikasi GitHub CLI</h2>
+<pre><code class="lang-bash"># Login interaktif
+gh auth login
+
+# Cek status autentikasi
+gh auth status
+
+# Login dengan token
+gh auth login --with-token &lt; mytoken.txt</code></pre>
+<p>Saat <code>gh auth login</code>, Anda akan diminta memilih:</p>
+<ul>
+<li><strong>GitHub.com</strong> atau <strong>GitHub Enterprise Server</strong></li>
+<li>Protokol: <strong>HTTPS</strong> atau <strong>SSH</strong></li>
+<li>Metode autentikasi: <strong>browser</strong> atau <strong>token</strong></li>
+</ul>
+<hr>
+<h2 id="6-setup-ssh-key-opsional-tapi-direkomendasikan">6. Setup SSH Key (Opsional tapi Direkomendasikan)</h2>
+<pre><code class="lang-bash"># Generate SSH key
+ssh-keygen -t ed25519 -C &quot;email@contoh.com&quot;
+
+# Mulai ssh-agent (Windows PowerShell)
+Get-Service -Name ssh-agent | Set-Service -StartupType Manual
+Start-Service ssh-agent
+ssh-add ~/.ssh/id_ed25519
+
+# Tampilkan public key untuk ditambahkan ke GitHub
+Get-Content ~/.ssh/id_ed25519.pub</code></pre>
+<p>Tambahkan key di GitHub: <strong>Settings > SSH and GPG keys > New SSH key</strong>.</p>
+<pre><code class="lang-bash"># Tes koneksi
+ssh -T git@github.com</code></pre>
+<p>Dengan GitHub CLI:</p>
+<pre><code class="lang-bash">gh ssh-key add ~/.ssh/id_ed25519.pub --title &quot;Laptop Saya&quot;</code></pre>
+<hr>
+<h2 id="7-cek-kesehatan-setup">7. Cek Kesehatan Setup</h2>
+<pre><code class="lang-bash">git --version
+git config --list --show-origin
+gh --version
+gh auth status
+ssh -T git@github.com</code></pre>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li>Install Git dan <code>gh</code>, lalu verifikasi dengan <code>--version</code>.</li>
+<li>Set identitas <code>user.name</code> dan <code>user.email</code> sebelum commit pertama.</li>
+<li>Pahami level config: system < global < local.</li>
+<li>Autentikasi <code>gh</code> dengan <code>gh auth login</code>.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Install Git dan <code>gh</code>, tampilkan versinya.</li>
+<li>Set <code>user.name</code>, <code>user.email</code>, dan <code>init.defaultBranch</code>.</li>
+<li>Jalankan <code>git config --list --show-origin</code> dan identifikasi dari mana setiap nilai berasal.</li>
+</ol>
+<hr>
+<p><strong>Sebelumnya:</strong> <a href="01-pengenalan-git.html" target="_blank" rel="noopener">Bab 1 - Pengenalan Git</a> | <strong>Selanjutnya:</strong> <a href="03-dasar-git.html" target="_blank" rel="noopener">Bab 3 - Dasar-dasar Git</a></p></article>
+<footer>Materi Day 1 &bull; Git & GitHub CLI &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

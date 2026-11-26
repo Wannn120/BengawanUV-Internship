@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="def, parameter, return, scope, lambda">
+<title>Bab 7 - Fungsi &amp; Prosedur - Python Dasar</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">Py</div><div><h1>Python Dasar</h1><p>Materi Day 2</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-python.html"><strong>Bab 1</strong> Pengenalan Python &amp; Setup<small>Apa itu Python, instalasi, cara menjalankan</small></a>
+<a href="02-sintaks-variabel-tipe-data.html"><strong>Bab 2</strong> Sintaks, Variabel, &amp; Tipe Data<small>Sintaks dasar, variabel, tipe data, casting</small></a>
+<a href="03-operator-ekspresi.html"><strong>Bab 3</strong> Operator &amp; Ekspresi<small>Aritmatika, perbandingan, logika, precedence</small></a>
+<a href="04-input-output-string.html"><strong>Bab 4</strong> Input, Output, &amp; String<small>print, input, f-string, method string</small></a>
+<a href="05-struktur-data.html"><strong>Bab 5</strong> Struktur Data Dasar<small>List, tuple, set, dictionary</small></a>
+<a href="06-percabangan-perulangan.html"><strong>Bab 6</strong> Percabangan &amp; Perulangan<small>if/elif/else, for, while, break/continue</small></a>
+<a href="07-fungsi-prosedur.html" class="active"><strong>Bab 7</strong> Fungsi &amp; Prosedur<small>def, parameter, return, scope, lambda</small></a>
+<a href="08-best-practices-cheatsheet.html"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>PEP 8, error umum, referensi cepat</small></a>
+<a href="09-stack-queue.html"><strong>Bab 9</strong> Stack &amp; Queue<small>Stack LIFO, Queue FIFO, deque, Queue</small></a>
+<a href="10-modularitas.html"><strong>Bab 10</strong> Program Modular<small>Modul, import, package, struktur proyek</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p>﻿# Bab 7: Fungsi & Prosedur</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Memahami apa itu fungsi dan prosedur</li>
+<li>Mendefinisikan fungsi dengan <code>def</code></li>
+<li>Menggunakan parameter, argumen, dan <code>return</code></li>
+<li>Memahami scope, default value, <code>*args</code>, <code>**kwargs</code></li>
+<li>Mengenal lambda dan docstring</li>
+</ul>
+<hr>
+<h2 id="1-kenapa-fungsi">1. Kenapa Fungsi?</h2>
+<p>Fungsi membantu:</p>
+<ul>
+<li><strong>Reusability</strong>: tulis sekali, pakai berkali-kali.</li>
+<li><strong>Abstraksi</strong>: sembunyikan detail, panggil dengan nama jelas.</li>
+<li><strong>Organisasi</strong>: pecah program besar menjadi bagian kecil.</li>
+<li><strong>Testing</strong>: lebih mudah diuji per unit.</li>
+</ul>
+<p>Tanpa fungsi, kode sering terduplikasi dan sulit dirawat.</p>
+<hr>
+<figure class="img-figure"><img src="assets/img/function-flow.svg" alt="Alur fungsi def dan return"><figcaption>Alur fungsi: input argumen, proses, return nilai</figcaption></figure>
+<h2 id="2-mendefinisikan-fungsi-dengan-def">2. Mendefinisikan Fungsi dengan <code>def</code></h2>
+<p>Sintaks dasar:</p>
+<pre><code class="lang-python">def nama_fungsi(parameter):
+    # blok kode
+    return nilai</code></pre>
+<p>Contoh:</p>
+<pre><code class="lang-python">def sapa():
+    print(&quot;Halo!&quot;)
+
+sapa()  # memanggil fungsi
+sapa()</code></pre>
+<hr>
+<h2 id="3-fungsi-vs-prosedur">3. Fungsi vs Prosedur</h2>
+<p>Di Python, <strong>tidak ada kata kunci <code>procedure</code></strong> seperti Pascal. Keduanya dibuat dengan <code>def</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Istilah</th><th>Pengertian</th><th>Di Python</th></tr></thead>
+<tbody>
+<tr><td><strong>Fungsi</strong></td><td>Mengembalikan nilai</td><td><code>def ... return nilai</code></td></tr>
+<tr><td><strong>Prosedur</strong></td><td>Melakukan aksi, tidak mengembalikan nilai bermakna</td><td><code>def ...</code> tanpa <code>return</code>, atau <code>return None</code></td></tr>
+</tbody>
+</table></div>
+<h3 id="contoh-fungsi-mengembalikan-nilai">Contoh Fungsi (Mengembalikan Nilai)</h3>
+<pre><code class="lang-python">def tambah(a, b):
+    return a + b
+
+hasil = tambah(3, 4)
+print(hasil)      # 7
+print(tambah(10, 5))  # 15</code></pre>
+<h3 id="contoh-prosedur-aksi-saja">Contoh Prosedur (Aksi saja)</h3>
+<pre><code class="lang-python">def cetak_garis():
+    print(&quot;=&quot; * 30)
+
+def sapa_nama(nama):
+    print(f&quot;Halo, {nama}!&quot;)
+
+cetak_garis()
+sapa_nama(&quot;Alya&quot;)
+cetak_garis()</code></pre>
+<p>Fungsi tanpa <code>return</code> eksplisit akan mengembalikan <code>None</code>:</p>
+<pre><code class="lang-python">def halo():
+    print(&quot;Halo&quot;)
+
+nilai = halo()
+print(nilai)        # None
+print(type(nilai))  # &lt;class &#x27;NoneType&#x27;&gt;</code></pre>
+<hr>
+<h2 id="4-parameter-dan-argumen">4. Parameter dan Argumen</h2>
+<ul>
+<li><strong>Parameter</strong>: variabel di definisi fungsi.</li>
+<li><strong>Argumen</strong>: nilai yang dikirim saat memanggil fungsi.</li>
+</ul>
+<pre><code class="lang-python">def sapa(nama, waktu):   # nama, waktu = parameter
+    print(f&quot;Selamat {waktu}, {nama}!&quot;)
+
+sapa(&quot;Budi&quot;, &quot;pagi&quot;)     # &quot;Budi&quot;, &quot;pagi&quot; = argumen</code></pre>
+<h3 id="positional-arguments">Positional Arguments</h3>
+<p>Urutan penting.</p>
+<pre><code class="lang-python">def kurang(a, b):
+    return a - b
+
+print(kurang(10, 3))  # 7
+print(kurang(3, 10))  # -7</code></pre>
+<h3 id="keyword-arguments">Keyword Arguments</h3>
+<p>Memanggil dengan nama parameter, urutan bebas.</p>
+<pre><code class="lang-python">def profil(nama, umur, kota):
+    print(f&quot;{nama}, {umur} tahun, dari {kota}&quot;)
+
+profil(umur=20, nama=&quot;Alya&quot;, kota=&quot;Bandung&quot;)</code></pre>
+<h3 id="campuran">Campuran</h3>
+<p>Positional harus sebelum keyword.</p>
+<pre><code class="lang-python">profil(&quot;Alya&quot;, kota=&quot;Bandung&quot;, umur=20)  # OK
+# profil(nama=&quot;Alya&quot;, 20, &quot;Bandung&quot;)     # SyntaxError</code></pre>
+<hr>
+<h2 id="5-default-parameter-value">5. Default Parameter Value</h2>
+<p>Parameter bisa punya nilai default.</p>
+<pre><code class="lang-python">def sapa(nama, sapaan=&quot;Halo&quot;):
+    print(f&quot;{sapaan}, {nama}!&quot;)
+
+sapa(&quot;Alya&quot;)              # Halo, Alya!
+sapa(&quot;Budi&quot;, &quot;Selamat pagi&quot;)  # Selamat pagi, Budi!</code></pre>
+<blockquote>Parameter dengan default harus diletakkan setelah parameter tanpa default.</blockquote>
+<pre><code class="lang-python"># def salah(a=1, b):  # SyntaxError
+def benar(a, b=1):     # OK
+    return a + b</code></pre>
+<h3 id="hati-hati-default-mutable">Hati-hati: Default Mutable</h3>
+<p>Jangan gunakan list/dict sebagai default value secara langsung.</p>
+<pre><code class="lang-python"># Bermasalah
+def tambah_item(item, items=[]):
+    items.append(item)
+    return items
+
+print(tambah_item(&quot;a&quot;))  # [&#x27;a&#x27;]
+print(tambah_item(&quot;b&quot;))  # [&#x27;a&#x27;, &#x27;b&#x27;] - tidak terduga!
+
+# Benar
+def tambah_item_aman(item, items=None):
+    if items is None:
+        items = []
+    items.append(item)
+    return items</code></pre>
+<hr>
+<h2 id="6-return">6. <code>return</code></h2>
+<p><code>return</code> mengembalikan nilai ke pemanggil dan menghentikan fungsi.</p>
+<pre><code class="lang-python">def kuadrat(x):
+    return x * x
+
+print(kuadrat(5))  # 25</code></pre>
+<h3 id="return-banyak-nilai">Return Banyak Nilai</h3>
+<p>Python mengembalikan tuple.</p>
+<pre><code class="lang-python">def statistik(angka):
+    return min(angka), max(angka), sum(angka) / len(angka)
+
+mn, mx, avg = statistik([10, 20, 30, 40])
+print(mn, mx, avg)  # 10 40 25.0</code></pre>
+<h3 id="return-awal-guard-clause">Return Awal (Guard Clause)</h3>
+<pre><code class="lang-python">def bagi(a, b):
+    if b == 0:
+        return None
+    return a / b
+
+print(bagi(10, 2))  # 5.0
+print(bagi(10, 0))  # None</code></pre>
+<h3 id="tanpa-return">Tanpa Return</h3>
+<pre><code class="lang-python">def log_pesan(pesan):
+    print(f&quot;[LOG] {pesan}&quot;)
+    # return None implisit</code></pre>
+<hr>
+<h2 id="7-args-dan-kwargs">7. <code>*args</code> dan <code>**kwargs</code></h2>
+<h3 id="args-argumen-posisional-variabel"><code>*args</code> - Argumen Posisional Variabel</h3>
+<pre><code class="lang-python">def jumlahkan(*args):
+    total = 0
+    for n in args:
+        total += n
+    return total
+
+print(jumlahkan(1, 2, 3))       # 6
+print(jumlahkan(5, 10, 15, 20)) # 50</code></pre>
+<p><code>args</code> berupa tuple.</p>
+<h3 id="kwargs-argumen-keyword-variabel"><code>**kwargs</code> - Argumen Keyword Variabel</h3>
+<pre><code class="lang-python">def cetak_profil(**kwargs):
+    for k, v in kwargs.items():
+        print(f&quot;{k}: {v}&quot;)
+
+cetak_profil(nama=&quot;Alya&quot;, umur=20, kota=&quot;Bandung&quot;)</code></pre>
+<p><code>kwargs</code> berupa dict.</p>
+<h3 id="kombinasi">Kombinasi</h3>
+<p>Urutan: positional, <code>*args</code>, keyword-only, <code>**kwargs</code>.</p>
+<pre><code class="lang-python">def demo(a, b, *args, opsi=&quot;default&quot;, **kwargs):
+    print(a, b)
+    print(args)
+    print(opsi)
+    print(kwargs)
+
+demo(1, 2, 3, 4, opsi=&quot;X&quot;, mode=&quot;test&quot;)</code></pre>
+<hr>
+<h2 id="8-scope-variabel">8. Scope Variabel</h2>
+<p>Scope menentukan di mana variabel bisa diakses.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Scope</th><th>Keterangan</th></tr></thead>
+<tbody>
+<tr><td><strong>Local</strong></td><td>Di dalam fungsi</td></tr>
+<tr><td><strong>Enclosing</strong></td><td>Di fungsi luar (nested function)</td></tr>
+<tr><td><strong>Global</strong></td><td>Di level modul/file</td></tr>
+<tr><td><strong>Built-in</strong></td><td>Nama bawaan Python (<code>print</code>, <code>len</code>, dll)</td></tr>
+</tbody>
+</table></div>
+<pre><code class="lang-python">x = &quot;global&quot;  # global
+
+def fungsi():
+    x = &quot;local&quot;  # local, tidak mengubah global
+    print(&quot;di fungsi:&quot;, x)
+
+fungsi()
+print(&quot;di luar:&quot;, x)</code></pre>
+<p>Output:</p>
+<pre><code class="lang-text">di fungsi: local
+di luar: global</code></pre>
+<h3 id="global-dan-nonlocal"><code>global</code> dan <code>nonlocal</code></h3>
+<pre><code class="lang-python">counter = 0
+
+def tambah_counter():
+    global counter
+    counter += 1
+
+tambah_counter()
+print(counter)  # 1</code></pre>
+<blockquote>Gunakan <code>global</code> seperlunya. Terlalu banyak state global membuat kode sulit dilacak.</blockquote>
+<hr>
+<h2 id="9-docstring">9. Docstring</h2>
+<p>Docstring mendokumentasikan fungsi. Ditulis sebagai string di baris pertama fungsi.</p>
+<pre><code class="lang-python">def luas_persegi(sisi):
+    &quot;&quot;&quot;Menghitung luas persegi.
+
+    Args:
+        sisi: Panjang sisi persegi.
+
+    Returns:
+        Luas persegi (sisi * sisi).
+    &quot;&quot;&quot;
+    return sisi * sisi
+
+print(luas_persegi(4))  # 16
+print(luas_persegi.__doc__)
+help(luas_persegi)</code></pre>
+<hr>
+<h2 id="10-lambda-fungsi-anonim">10. Lambda (Fungsi Anonim)</h2>
+<p>Lambda adalah fungsi kecil satu ekspresi.</p>
+<pre><code class="lang-python">kuadrat = lambda x: x * x
+print(kuadrat(5))  # 25
+
+tambah = lambda a, b: a + b
+print(tambah(2, 3))  # 5</code></pre>
+<p>Sering dipakai dengan <code>sorted</code>, <code>map</code>, <code>filter</code>:</p>
+<pre><code class="lang-python">data = [&quot;apel&quot;, &quot;Jeruk&quot;, &quot;mangga&quot;]
+print(sorted(data, key=lambda s: s.lower()))
+
+angka = [1, 2, 3, 4, 5]
+genap = list(filter(lambda x: x % 2 == 0, angka))
+kuadrat = list(map(lambda x: x**2, angka))</code></pre>
+<blockquote>Gunakan lambda untuk fungsi sederhana. Jika logika kompleks, gunakan <code>def</code>.</blockquote>
+<hr>
+<h2 id="11-fungsi-sebagai-nilai-first-class-function">11. Fungsi sebagai Nilai (First-Class Function)</h2>
+<p>Fungsi bisa disimpan di variabel, dikirim sebagai argumen, dan dikembalikan.</p>
+<pre><code class="lang-python">def sapa(nama):
+    return f&quot;Halo, {nama}&quot;
+
+def jalankan(fungsi, nilai):
+    return fungsi(nilai)
+
+print(jalankan(sapa, &quot;Alya&quot;))</code></pre>
+<hr>
+<h2 id="12-contoh-program-lengkap">12. Contoh Program Lengkap</h2>
+<pre><code class="lang-python"># kalkulator_fungsi.py
+
+def tambah(a, b):
+    &quot;&quot;&quot;Mengembalikan hasil penjumlahan.&quot;&quot;&quot;
+    return a + b
+
+def kurang(a, b):
+    return a - b
+
+def kali(a, b):
+    return a * b
+
+def bagi(a, b):
+    &quot;&quot;&quot;Mengembalikan hasil bagi, atau None jika b == 0.&quot;&quot;&quot;
+    if b == 0:
+        return None
+    return a / b
+
+def tampilkan_menu():
+    &quot;&quot;&quot;Prosedur: menampilkan menu.&quot;&quot;&quot;
+    print(&quot;\n=== Kalkulator ===&quot;)
+    print(&quot;1. Tambah&quot;)
+    print(&quot;2. Kurang&quot;)
+    print(&quot;3. Kali&quot;)
+    print(&quot;4. Bagi&quot;)
+    print(&quot;5. Keluar&quot;)
+
+while True:
+    tampilkan_menu()
+    pilihan = input(&quot;Pilih: &quot;).strip()
+
+    if pilihan == &quot;5&quot;:
+        print(&quot;Sampai jumpa!&quot;)
+        break
+
+    if pilihan not in {&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;}:
+        print(&quot;Pilihan tidak valid&quot;)
+        continue
+
+    a = float(input(&quot;Angka pertama: &quot;))
+    b = float(input(&quot;Angka kedua: &quot;))
+
+    operasi = {
+        &quot;1&quot;: (&quot;+&quot;, tambah),
+        &quot;2&quot;: (&quot;-&quot;, kurang),
+        &quot;3&quot;: (&quot;*&quot;, kali),
+        &quot;4&quot;: (&quot;/&quot;, bagi),
+    }
+
+    simbol, fungsi = operasi[pilihan]
+    hasil = fungsi(a, b)
+
+    if hasil is None:
+        print(&quot;Error: tidak bisa membagi dengan nol&quot;)
+    else:
+        print(f&quot;Hasil: {a} {simbol} {b} = {hasil}&quot;)</code></pre>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li><code>def</code> mendefinisikan fungsi/prosedur. Prosedur di Python = fungsi yang tidak mengembalikan nilai bermakna (<code>None</code>).</li>
+<li><code>return</code> mengirim nilai kembali dan mengakhiri fungsi.</li>
+<li>Parameter bisa positional, keyword, default, <code>*args</code>, <code>**kwargs</code>.</li>
+<li>Pahami scope (local/global) dan hindari default mutable.</li>
+<li>Docstring mendokumentasikan fungsi; lambda untuk fungsi kecil satu ekspresi.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Buat fungsi <code>is_genap(n)</code> yang mengembalikan <code>True/False</code>.</li>
+<li>Buat fungsi <code>hitung_rata_rata(*angka)</code> yang mengembalikan rata-rata.</li>
+<li>Buat prosedur <code>cetak_tabel_perkalian(n)</code> yang mencetak tabel perkalian 1..n.</li>
+<li>Buat fungsi <code>konversi_suhu(nilai, dari, ke)</code> yang mendukung C/F/K.</li>
+</ol>
+<hr>
+<p><strong>Sebelumnya:</strong> <a href="06-percabangan-perulangan.html" target="_blank" rel="noopener">Bab 6 - Percabangan & Perulangan</a> | <strong>Selanjutnya:</strong> <a href="08-best-practices-cheatsheet.html" target="_blank" rel="noopener">Bab 8 - Best Practices & Cheatsheet</a></p></article>
+<footer>Materi Day 2 &bull; Python Dasar &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

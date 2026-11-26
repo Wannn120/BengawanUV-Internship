@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PEP 8, error umum, referensi cepat">
+<title>Bab 8 - Best Practices &amp; Cheatsheet - Python Dasar</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">Py</div><div><h1>Python Dasar</h1><p>Materi Day 2</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-python.html"><strong>Bab 1</strong> Pengenalan Python &amp; Setup<small>Apa itu Python, instalasi, cara menjalankan</small></a>
+<a href="02-sintaks-variabel-tipe-data.html"><strong>Bab 2</strong> Sintaks, Variabel, &amp; Tipe Data<small>Sintaks dasar, variabel, tipe data, casting</small></a>
+<a href="03-operator-ekspresi.html"><strong>Bab 3</strong> Operator &amp; Ekspresi<small>Aritmatika, perbandingan, logika, precedence</small></a>
+<a href="04-input-output-string.html"><strong>Bab 4</strong> Input, Output, &amp; String<small>print, input, f-string, method string</small></a>
+<a href="05-struktur-data.html"><strong>Bab 5</strong> Struktur Data Dasar<small>List, tuple, set, dictionary</small></a>
+<a href="06-percabangan-perulangan.html"><strong>Bab 6</strong> Percabangan &amp; Perulangan<small>if/elif/else, for, while, break/continue</small></a>
+<a href="07-fungsi-prosedur.html"><strong>Bab 7</strong> Fungsi &amp; Prosedur<small>def, parameter, return, scope, lambda</small></a>
+<a href="08-best-practices-cheatsheet.html" class="active"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>PEP 8, error umum, referensi cepat</small></a>
+<a href="09-stack-queue.html"><strong>Bab 9</strong> Stack &amp; Queue<small>Stack LIFO, Queue FIFO, deque, Queue</small></a>
+<a href="10-modularitas.html"><strong>Bab 10</strong> Program Modular<small>Modul, import, package, struktur proyek</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p>﻿# Bab 8: Best Practices & Cheatsheet Python Dasar</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Menerapkan praktik baik dalam menulis kode Python</li>
+<li>Menghindari error umum pemula</li>
+<li>Memiliki referensi cepat sintaks dan fungsi dasar</li>
+</ul>
+<hr>
+<h2 id="1-best-practices">1. Best Practices</h2>
+<h3 id="gaya-kode-pep-8">Gaya Kode (PEP 8)</h3>
+<ul>
+<li>Gunakan <strong>4 spasi</strong> untuk indentasi.</li>
+<li>Nama variabel/fungsi: <code>snake_case</code>. Nama class: <code>PascalCase</code>. Konstanta: <code>UPPER_CASE</code>.</li>
+<li>Satu baris idealnya <= 79-88 karakter.</li>
+<li>Beri spasi di sekitar operator: <code>x = a + b</code>.</li>
+<li>Tambahkan docstring untuk fungsi publik.</li>
+</ul>
+<pre><code class="lang-python"># Baik
+def hitung_luas(panjang, lebar):
+    &quot;&quot;&quot;Mengembalikan luas persegi panjang.&quot;&quot;&quot;
+    return panjang * lebar
+
+# Kurang baik
+def HitungLuas(p,l): return p*l</code></pre>
+<h3 id="penamaan">Penamaan</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Jenis</th><th>Konvensi</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td>Variabel</td><td><code>snake_case</code></td><td><code>total_harga</code></td></tr>
+<tr><td>Fungsi</td><td><code>snake_case</code></td><td><code>hitung_total()</code></td></tr>
+<tr><td>Konstanta</td><td><code>UPPER_CASE</code></td><td><code>MAX_RETRY = 3</code></td></tr>
+<tr><td>Class</td><td><code>PascalCase</code></td><td><code>UserAccount</code></td></tr>
+<tr><td>Private/internal</td><td><code>_prefix</code></td><td><code>_helper()</code></td></tr>
+</tbody>
+</table></div>
+<h3 id="praktik-umum">Praktik Umum</h3>
+<ul>
+<li><strong>DRY</strong>: Don't Repeat Yourself - ekstrak kode berulang ke fungsi.</li>
+<li><strong>KISS</strong>: Keep It Simple - jangan over-engineer.</li>
+<li><strong>Validasi input</strong>: jangan percaya input user mentah-mentah.</li>
+<li><strong>Gunakan fungsi bawaan</strong>: <code>sum()</code>, <code>len()</code>, <code>min()</code>, <code>max()</code>, <code>sorted()</code>, <code>enumerate()</code>.</li>
+<li><strong>Hindari mutable default argument</strong>: gunakan <code>None</code>.</li>
+<li><strong>Tangani error</strong>: gunakan <code>try/except</code> untuk operasi yang bisa gagal.</li>
+</ul>
+<pre><code class="lang-python">try:
+    angka = int(input(&quot;Angka: &quot;))
+except ValueError:
+    print(&quot;Input bukan angka valid&quot;)</code></pre>
+<hr>
+<h2 id="2-error-umum-pemula">2. Error Umum Pemula</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Error</th><th>Penyebab</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td><code>SyntaxError</code></td><td>Salah sintaks</td><td>lupa <code>:</code>, tanda kurung</td></tr>
+<tr><td><code>IndentationError</code></td><td>Indentasi tidak konsisten</td><td>campur tab/spasi</td></tr>
+<tr><td><code>NameError</code></td><td>Variabel belum didefinisikan</td><td>typo nama variabel</td></tr>
+<tr><td><code>TypeError</code></td><td>Operasi tipe tidak cocok</td><td><code>&quot;2&quot; + 2</code></td></tr>
+<tr><td><code>ValueError</code></td><td>Nilai tidak sesuai</td><td><code>int(&quot;abc&quot;)</code></td></tr>
+<tr><td><code>IndexError</code></td><td>Index list di luar range</td><td><code>a[10]</code> pada list 3 elemen</td></tr>
+<tr><td><code>KeyError</code></td><td>Key dict tidak ada</td><td><code>d[&quot;missing&quot;]</code></td></tr>
+<tr><td><code>ZeroDivisionError</code></td><td>Bagi dengan nol</td><td><code>10 / 0</code></td></tr>
+<tr><td><code>AttributeError</code></td><td>Atribut/method tidak ada</td><td><code>&quot;a&quot;.append(&quot;b&quot;)</code></td></tr>
+</tbody>
+</table></div>
+<h3 id="tips-debugging">Tips Debugging</h3>
+<pre><code class="lang-python"># 1. Baca traceback dari bawah ke atas
+# 2. Print nilai untuk cek state
+print(f&quot;DEBUG: x={x}, type={type(x)}&quot;)
+
+# 3. Cek asumsi
+assert isinstance(x, int), &quot;x harus int&quot;
+
+# 4. Gunakan repr untuk melihat bentuk asli
+print(repr(&quot; halo &quot;))  # &#x27; halo &#x27;</code></pre>
+<hr>
+<h2 id="3-cheatsheet-sintaks">3. Cheatsheet Sintaks</h2>
+<h3 id="variabel-tipe">Variabel & Tipe</h3>
+<pre><code class="lang-python">x = 10              # int
+pi = 3.14           # float
+nama = &quot;Alya&quot;       # str
+aktif = True        # bool
+kosong = None       # NoneType
+
+type(x)             # cek tipe
+int(&quot;5&quot;)            # casting
+isinstance(x, int)  # True</code></pre>
+<h3 id="string">String</h3>
+<pre><code class="lang-python">s = &quot;Python&quot;
+len(s)              # 6
+s[0], s[-1]         # &#x27;P&#x27;, &#x27;n&#x27;
+s[1:4]              # &#x27;yth&#x27;
+s.lower(), s.upper()
+s.strip(), s.split()
+f&quot;Halo {s}&quot;         # f-string</code></pre>
+<h3 id="list">List</h3>
+<pre><code class="lang-python">a = [1, 2, 3]
+a.append(4)
+a.insert(0, 0)
+a.remove(2)
+a.pop()
+a.sort()
+len(a), sum(a), min(a), max(a)
+[x*2 for x in a]</code></pre>
+<h3 id="tuple-set-dict">Tuple / Set / Dict</h3>
+<pre><code class="lang-python">t = (1, 2, 3)
+s = {1, 2, 3}; s.add(4)
+d = {&quot;k&quot;: &quot;v&quot;}; d[&quot;k2&quot;] = 2
+d.get(&quot;x&quot;, 0)
+d.keys(), d.values(), d.items()</code></pre>
+<h3 id="stack-queue">Stack &amp; Queue</h3>
+<pre><code class="lang-python"># Stack (LIFO) - list
+stack = []; stack.append(1); stack.pop()
+
+# Queue (FIFO) - deque (disarankan)
+from collections import deque
+q = deque(); q.append(1); q.popleft()
+
+# Thread-safe queue
+from queue import Queue
+qt = Queue(); qt.put(1); qt.get()</code></pre>
+<h3 id="operator">Operator</h3>
+<pre><code class="lang-python">+ - * / // % **          # aritmatika
+== != &gt; &lt; &gt;= &lt;=          # perbandingan
+and or not               # logika
+in, not in               # membership
+is, is not               # identity</code></pre>
+<h3 id="control-flow">Control Flow</h3>
+<pre><code class="lang-python">if cond:
+    ...
+elif other:
+    ...
+else:
+    ...
+
+for x in iterable:
+    ...
+while cond:
+    ...
+
+break       # keluar loop
+continue    # skip iterasi
+pass        # placeholder</code></pre>
+<h3 id="fungsi">Fungsi</h3>
+<pre><code class="lang-python">def nama(param, default=10):
+    &quot;&quot;&quot;Docstring.&quot;&quot;&quot;
+    return param + default
+
+def prosedur(msg):
+    print(msg)      # return None implisit
+
+def multi():
+    return 1, 2     # tuple
+
+def fleksibel(*args, **kwargs):
+    pass
+
+f = lambda x: x * 2</code></pre>
+<hr>
+<h2 id="4-fungsi-bawaan-yang-sering-dipakai">4. Fungsi Bawaan yang Sering Dipakai</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Fungsi</th><th>Kegunaan</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td><code>print()</code></td><td>Tampilkan output</td><td><code>print(&quot;hi&quot;)</code></td></tr>
+<tr><td><code>input()</code></td><td>Baca input string</td><td><code>input(&quot;Nama: &quot;)</code></td></tr>
+<tr><td><code>len()</code></td><td>Panjang</td><td><code>len([1,2,3])</code></td></tr>
+<tr><td><code>type()</code></td><td>Tipe objek</td><td><code>type(1)</code></td></tr>
+<tr><td><code>range()</code></td><td>Urutan angka</td><td><code>range(5)</code></td></tr>
+<tr><td><code>int/float/str/bool()</code></td><td>Casting</td><td><code>int(&quot;5&quot;)</code></td></tr>
+<tr><td><code>sum()</code></td><td>Jumlah</td><td><code>sum([1,2,3])</code></td></tr>
+<tr><td><code>min()/max()</code></td><td>Nilai min/max</td><td><code>max([1,5,2])</code></td></tr>
+<tr><td><code>sorted()</code></td><td>Urutkan (baru)</td><td><code>sorted([3,1,2])</code></td></tr>
+<tr><td><code>enumerate()</code></td><td>Index + value</td><td><code>enumerate(lst)</code></td></tr>
+<tr><td><code>zip()</code></td><td>Gabung iterable</td><td><code>zip(a,b)</code></td></tr>
+<tr><td><code>map()</code></td><td>Terapkan fungsi</td><td><code>map(str, [1,2])</code></td></tr>
+<tr><td><code>filter()</code></td><td>Saring</td><td><code>filter(fn, lst)</code></td></tr>
+<tr><td><code>any()/all()</code></td><td>Cek boolean</td><td><code>any([0,1,0])</code></td></tr>
+<tr><td><code>abs()</code></td><td>Nilai absolut</td><td><code>abs(-5)</code></td></tr>
+<tr><td><code>round()</code></td><td>Pembulatan</td><td><code>round(3.14, 1)</code></td></tr>
+<tr><td><code>help()</code></td><td>Bantuan</td><td><code>help(len)</code></td></tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="5-template-program-kecil">5. Template Program Kecil</h2>
+<pre><code class="lang-python"># template.py
+
+def main():
+    &quot;&quot;&quot;Fungsi utama program.&quot;&quot;&quot;
+    nama = input(&quot;Nama: &quot;).strip()
+    if not nama:
+        print(&quot;Nama tidak boleh kosong&quot;)
+        return
+
+    print(f&quot;Halo, {nama}!&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+<p>Pola <code>if __name__ == &quot;__main__&quot;:</code> memastikan <code>main()</code> hanya jalan saat file dieksekusi langsung, bukan saat di-import.</p>
+<hr>
+<h2 id="6-checklist-belajar-selanjutnya">6. Checklist Belajar Selanjutnya</h2>
+<p>Setelah dasar ini, lanjutkan ke:</p>
+<ul>
+<li>Error handling lebih dalam: <code>try/except/else/finally</code>, custom exception</li>
+<li>File I/O: baca/tulis file</li>
+<li>Module dan package</li>
+<li>Virtual environment (<code>venv</code>) dan <code>pip</code></li>
+<li>OOP: class, object, inheritance</li>
+<li>Comprehension lanjutan, generator</li>
+<li>Testing dengan <code>pytest</code></li>
+</ul>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li>Ikuti PEP 8: indentasi 4 spasi, <code>snake_case</code>, docstring.</li>
+<li>Pahami error umum dan baca traceback.</li>
+<li>Kuasai built-in function dan pola dasar: loop, fungsi, struktur data.</li>
+<li>Gunakan <code>if __name__ == &quot;__main__&quot;:</code> untuk script yang rapi.</li>
+</ul>
+<hr>
+<p><strong>Sebelumnya:</strong> <a href="07-fungsi-prosedur.html" target="_blank" rel="noopener">Bab 7 - Fungsi & Prosedur</a> | <strong>Kembali ke Index:</strong> <a href="index.html" target="_blank" rel="noopener">README</a></p></article>
+<footer>Materi Day 2 &bull; Python Dasar &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

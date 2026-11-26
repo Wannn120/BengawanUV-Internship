@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Aritmatika, perbandingan, logika, precedence">
+<title>Bab 3 - Operator &amp; Ekspresi - Python Dasar</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">Py</div><div><h1>Python Dasar</h1><p>Materi Day 2</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-python.html"><strong>Bab 1</strong> Pengenalan Python &amp; Setup<small>Apa itu Python, instalasi, cara menjalankan</small></a>
+<a href="02-sintaks-variabel-tipe-data.html"><strong>Bab 2</strong> Sintaks, Variabel, &amp; Tipe Data<small>Sintaks dasar, variabel, tipe data, casting</small></a>
+<a href="03-operator-ekspresi.html" class="active"><strong>Bab 3</strong> Operator &amp; Ekspresi<small>Aritmatika, perbandingan, logika, precedence</small></a>
+<a href="04-input-output-string.html"><strong>Bab 4</strong> Input, Output, &amp; String<small>print, input, f-string, method string</small></a>
+<a href="05-struktur-data.html"><strong>Bab 5</strong> Struktur Data Dasar<small>List, tuple, set, dictionary</small></a>
+<a href="06-percabangan-perulangan.html"><strong>Bab 6</strong> Percabangan &amp; Perulangan<small>if/elif/else, for, while, break/continue</small></a>
+<a href="07-fungsi-prosedur.html"><strong>Bab 7</strong> Fungsi &amp; Prosedur<small>def, parameter, return, scope, lambda</small></a>
+<a href="08-best-practices-cheatsheet.html"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>PEP 8, error umum, referensi cepat</small></a>
+<a href="09-stack-queue.html"><strong>Bab 9</strong> Stack &amp; Queue<small>Stack LIFO, Queue FIFO, deque, Queue</small></a>
+<a href="10-modularitas.html"><strong>Bab 10</strong> Program Modular<small>Modul, import, package, struktur proyek</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p>﻿# Bab 3: Operator & Ekspresi</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Menggunakan operator aritmatika, perbandingan, logika, dan assignment</li>
+<li>Memahami operator membership dan identity</li>
+<li>Memahami urutan evaluasi (operator precedence)</li>
+</ul>
+<hr>
+<h2 id="1-operator-aritmatika">1. Operator Aritmatika</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Operator</th><th>Nama</th><th>Contoh</th><th>Hasil</th></tr></thead>
+<tbody>
+<tr><td><code>+</code></td><td>Penjumlahan</td><td><code>5 + 2</code></td><td><code>7</code></td></tr>
+<tr><td><code>-</code></td><td>Pengurangan</td><td><code>5 - 2</code></td><td><code>3</code></td></tr>
+<tr><td><code>*</code></td><td>Perkalian</td><td><code>5 * 2</code></td><td><code>10</code></td></tr>
+<tr><td><code>/</code></td><td>Pembagian</td><td><code>5 / 2</code></td><td><code>2.5</code></td></tr>
+<tr><td><code>//</code></td><td>Floor division</td><td><code>5 // 2</code></td><td><code>2</code></td></tr>
+<tr><td><code>%</code></td><td>Modulus (sisa)</td><td><code>5 % 2</code></td><td><code>1</code></td></tr>
+<tr><td><code>**</code></td><td>Pangkat</td><td><code>5 ** 2</code></td><td><code>25</code></td></tr>
+</tbody>
+</table></div>
+<pre><code class="lang-python">a = 17
+b = 3
+print(a + b)   # 20
+print(a / b)   # 5.666...
+print(a // b)  # 5
+print(a % b)   # 2
+print(a ** b)  # 4913</code></pre>
+<blockquote><code>/</code> selalu menghasilkan <code>float</code> di Python 3.</blockquote>
+<hr>
+<h2 id="2-operator-perbandingan">2. Operator Perbandingan</h2>
+<p>Menghasilkan <code>True</code> atau <code>False</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Operator</th><th>Arti</th><th>Contoh</th><th>Hasil</th></tr></thead>
+<tbody>
+<tr><td><code>==</code></td><td>Sama dengan</td><td><code>5 == 5</code></td><td><code>True</code></td></tr>
+<tr><td><code>!=</code></td><td>Tidak sama</td><td><code>5 != 3</code></td><td><code>True</code></td></tr>
+<tr><td><code>&gt;</code></td><td>Lebih besar</td><td><code>5 &gt; 3</code></td><td><code>True</code></td></tr>
+<tr><td><code>&lt;</code></td><td>Lebih kecil</td><td><code>5 &lt; 3</code></td><td><code>False</code></td></tr>
+<tr><td><code>&gt;=</code></td><td>Lebih besar/sama</td><td><code>5 &gt;= 5</code></td><td><code>True</code></td></tr>
+<tr><td><code>&lt;=</code></td><td>Lebih kecil/sama</td><td><code>3 &lt;= 5</code></td><td><code>True</code></td></tr>
+</tbody>
+</table></div>
+<pre><code class="lang-python">x = 10
+print(x == 10)  # True
+print(x != 5)   # True
+print(x &gt; 20)   # False</code></pre>
+<p>Bisa juga untuk string (berdasarkan urutan leksikografis/Unicode):</p>
+<pre><code class="lang-python">print(&quot;apel&quot; &lt; &quot;jeruk&quot;)  # True
+print(&quot;A&quot; &lt; &quot;a&quot;)         # True</code></pre>
+<hr>
+<h2 id="3-operator-logika">3. Operator Logika</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Operator</th><th>Arti</th><th>Contoh</th><th>Hasil</th></tr></thead>
+<tbody>
+<tr><td><code>and</code></td><td>True jika keduanya True</td><td><code>True and False</code></td><td><code>False</code></td></tr>
+<tr><td><code>or</code></td><td>True jika salah satu True</td><td><code>True or False</code></td><td><code>True</code></td></tr>
+<tr><td><code>not</code></td><td>Membalik nilai</td><td><code>not True</code></td><td><code>False</code></td></tr>
+</tbody>
+</table></div>
+<pre><code class="lang-python">umur = 20
+punya_sim = True
+
+print(umur &gt;= 17 and punya_sim)  # True
+print(umur &lt; 17 or punya_sim)    # True
+print(not punya_sim)             # False</code></pre>
+<h3 id="short-circuit">Short-circuit</h3>
+<ul>
+<li><code>and</code>: jika kiri <code>False</code>, kanan tidak dievaluasi.</li>
+<li><code>or</code>: jika kiri <code>True</code>, kanan tidak dievaluasi.</li>
+</ul>
+<pre><code class="lang-python">user = None
+# Aman karena short-circuit:
+print(user is not None and user.name == &quot;Alya&quot;)</code></pre>
+<hr>
+<h2 id="4-operator-assignment">4. Operator Assignment</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Operator</th><th>Contoh</th><th>Ekuivalen</th></tr></thead>
+<tbody>
+<tr><td><code>=</code></td><td><code>x = 5</code></td><td>-</td></tr>
+<tr><td><code>+=</code></td><td><code>x += 2</code></td><td><code>x = x + 2</code></td></tr>
+<tr><td><code>-=</code></td><td><code>x -= 2</code></td><td><code>x = x - 2</code></td></tr>
+<tr><td><code>*=</code></td><td><code>x *= 2</code></td><td><code>x = x * 2</code></td></tr>
+<tr><td><code>/=</code></td><td><code>x /= 2</code></td><td><code>x = x / 2</code></td></tr>
+<tr><td><code>//=</code></td><td><code>x //= 2</code></td><td><code>x = x // 2</code></td></tr>
+<tr><td><code>%=</code></td><td><code>x %= 2</code></td><td><code>x = x % 2</code></td></tr>
+<tr><td><code>**=</code></td><td><code>x **= 2</code></td><td><code>x = x ** 2</code></td></tr>
+</tbody>
+</table></div>
+<pre><code class="lang-python">x = 10
+x += 5   # 15
+x *= 2   # 30
+x -= 10  # 20
+print(x)</code></pre>
+<hr>
+<h2 id="5-operator-identity">5. Operator Identity</h2>
+<p>Mengecek apakah dua variabel merujuk ke objek yang sama di memori.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Operator</th><th>Arti</th></tr></thead>
+<tbody>
+<tr><td><code>is</code></td><td>Objek sama</td></tr>
+<tr><td><code>is not</code></td><td>Objek berbeda</td></tr>
+</tbody>
+</table></div>
+<pre><code class="lang-python">a = [1, 2, 3]
+b = a
+c = [1, 2, 3]
+
+print(a == c)   # True  (nilainya sama)
+print(a is c)   # False (objek berbeda)
+print(a is b)   # True  (objek sama)
+print(a is not c) # True</code></pre>
+<blockquote>Gunakan <code>==</code> untuk membandingkan nilai. Gunakan <code>is</code> terutama untuk <code>None</code>.</blockquote>
+<hr>
+<h2 id="6-operator-membership">6. Operator Membership</h2>
+<p>Mengecek apakah elemen ada dalam sequence/collection.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Operator</th><th>Arti</th></tr></thead>
+<tbody>
+<tr><td><code>in</code></td><td>Ada di dalam</td></tr>
+<tr><td><code>not in</code></td><td>Tidak ada di dalam</td></tr>
+</tbody>
+</table></div>
+<pre><code class="lang-python">buah = [&quot;apel&quot;, &quot;jeruk&quot;, &quot;mangga&quot;]
+print(&quot;apel&quot; in buah)      # True
+print(&quot;pisang&quot; not in buah) # True
+
+teks = &quot;python&quot;
+print(&quot;py&quot; in teks)        # True</code></pre>
+<hr>
+<h2 id="7-operator-bitwise-sekilas">7. Operator Bitwise (Sekilas)</h2>
+<p>Jarang dipakai pemula, tapi penting diketahui.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Operator</th><th>Arti</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td><code>&amp;</code></td><td>AND</td><td><code>5 &amp; 3</code> = <code>1</code></td></tr>
+<tr><td>`</td><td>`</td><td>OR</td><td>`5</td><td>3<code> = </code>7`</td></tr>
+<tr><td><code>^</code></td><td>XOR</td><td><code>5 ^ 3</code> = <code>6</code></td></tr>
+<tr><td><code>~</code></td><td>NOT</td><td><code>~5</code> = <code>-6</code></td></tr>
+<tr><td><code>&lt;&lt;</code></td><td>Shift kiri</td><td><code>5 &lt;&lt; 1</code> = <code>10</code></td></tr>
+<tr><td><code>&gt;&gt;</code></td><td>Shift kanan</td><td><code>5 &gt;&gt; 1</code> = <code>2</code></td></tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="8-operator-precedence-urutan-prioritas">8. Operator Precedence (Urutan Prioritas)</h2>
+<p>Python mengevaluasi operator dengan urutan prioritas. Gunakan tanda kurung <code>()</code> untuk kejelasan.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Prioritas (tinggi -> rendah)</th><th>Operator</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>()</code></td></tr>
+<tr><td>2</td><td><code>**</code></td></tr>
+<tr><td>3</td><td><code>+x</code>, <code>-x</code>, <code>~x</code> (unary)</td></tr>
+<tr><td>4</td><td><code>*</code>, <code>/</code>, <code>//</code>, <code>%</code></td></tr>
+<tr><td>5</td><td><code>+</code>, <code>-</code></td></tr>
+<tr><td>6</td><td><code>&lt;&lt;</code>, <code>&gt;&gt;</code></td></tr>
+<tr><td>7</td><td><code>&amp;</code></td></tr>
+<tr><td>8</td><td><code>^</code></td></tr>
+<tr><td>9</td><td>`</td><td>`</td></tr>
+<tr><td>10</td><td><code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>is</code>, <code>in</code></td></tr>
+<tr><td>11</td><td><code>not</code></td></tr>
+<tr><td>12</td><td><code>and</code></td></tr>
+<tr><td>13</td><td><code>or</code></td></tr>
+</tbody>
+</table></div>
+<pre><code class="lang-python">print(2 + 3 * 4)      # 14, bukan 20
+print((2 + 3) * 4)    # 20
+print(2 ** 3 ** 2)    # 512, ** right-associative: 2 ** (3**2)</code></pre>
+<hr>
+<h2 id="9-contoh-program">9. Contoh Program</h2>
+<pre><code class="lang-python"># kalkulator_sederhana.py
+harga = 50000
+qty = 3
+diskon_persen = 10
+
+subtotal = harga * qty
+diskon = subtotal * diskon_persen / 100
+total = subtotal - diskon
+
+print(&quot;Subtotal:&quot;, subtotal)
+print(&quot;Diskon:&quot;, diskon)
+print(&quot;Total:&quot;, total)
+
+punya_member = True
+gratis_ongkir = total &gt;= 100000 and punya_member
+print(&quot;Gratis ongkir:&quot;, gratis_ongkir)</code></pre>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li>Aritmatika: <code>+ - * / // % **</code>.</li>
+<li>Perbandingan menghasilkan bool; logika <code>and/or/not</code> mendukung short-circuit.</li>
+<li>Gunakan <code>==</code> untuk nilai, <code>is</code> untuk identitas/<code>None</code>, <code>in</code> untuk keanggotaan.</li>
+<li>Gunakan <code>()</code> untuk memperjelas precedence.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Hitung luas dan keliling lingkaran dengan <code>r = 7</code> dan <code>pi = 3.14159</code>.</li>
+<li>Cek apakah angka <code>n</code> genap dan lebih besar dari 10.</li>
+<li>Diberi <code>a = [1,2]</code>, <code>b = a</code>, <code>c = [1,2]</code>, jelaskan hasil <code>a == c</code>, <code>a is c</code>, <code>a is b</code>.</li>
+</ol>
+<hr>
+<p><strong>Sebelumnya:</strong> <a href="02-sintaks-variabel-tipe-data.html" target="_blank" rel="noopener">Bab 2 - Sintaks, Variabel, Tipe Data</a> | <strong>Selanjutnya:</strong> <a href="04-input-output-string.html" target="_blank" rel="noopener">Bab 4 - Input, Output, & String</a></p></article>
+<footer>Materi Day 2 &bull; Python Dasar &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

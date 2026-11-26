@@ -1,0 +1,315 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Modul, import, package, struktur proyek">
+<title>Bab 10 - Program Modular - Python Dasar</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">Py</div><div><h1>Python Dasar</h1><p>Materi Day 2</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-python.html"><strong>Bab 1</strong> Pengenalan Python &amp; Setup<small>Apa itu Python, instalasi, cara menjalankan</small></a>
+<a href="02-sintaks-variabel-tipe-data.html"><strong>Bab 2</strong> Sintaks, Variabel, &amp; Tipe Data<small>Sintaks dasar, variabel, tipe data, casting</small></a>
+<a href="03-operator-ekspresi.html"><strong>Bab 3</strong> Operator &amp; Ekspresi<small>Aritmatika, perbandingan, logika, precedence</small></a>
+<a href="04-input-output-string.html"><strong>Bab 4</strong> Input, Output, &amp; String<small>print, input, f-string, method string</small></a>
+<a href="05-struktur-data.html"><strong>Bab 5</strong> Struktur Data Dasar<small>List, tuple, set, dictionary</small></a>
+<a href="06-percabangan-perulangan.html"><strong>Bab 6</strong> Percabangan &amp; Perulangan<small>if/elif/else, for, while, break/continue</small></a>
+<a href="07-fungsi-prosedur.html"><strong>Bab 7</strong> Fungsi &amp; Prosedur<small>def, parameter, return, scope, lambda</small></a>
+<a href="08-best-practices-cheatsheet.html"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>PEP 8, error umum, referensi cepat</small></a>
+<a href="09-stack-queue.html"><strong>Bab 9</strong> Stack &amp; Queue<small>Stack LIFO, Queue FIFO, deque, Queue</small></a>
+<a href="10-modularitas.html" class="active"><strong>Bab 10</strong> Program Modular<small>Modul, import, package, struktur proyek</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p># Bab 10: Program Modular (Modularity)</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Memahami konsep modularitas dan manfaatnya</li>
+<li>Membuat dan mengimpor modul Python</li>
+<li>Memahami berbagai bentuk <code>import</code></li>
+<li>Menggunakan <code>__name__ == &quot;__main__&quot;</code> dengan benar</li>
+<li>Mengenal package, <code>__init__.py</code>, dan struktur proyek sederhana</li>
+</ul>
+<hr>
+<figure class="img-figure"><img src="assets/img/modularity.svg" alt="Diagram program modular Python"><figcaption>Program modular: main.py mengimpor modul/package yang memiliki tanggung jawab jelas.</figcaption></figure>
+<h2 id="1-apa-itu-modularitas">1. Apa itu Modularitas?</h2>
+<p><strong>Modularitas</strong> adalah pendekatan memecah program besar menjadi bagian-bagian kecil yang mandiri, bernama <strong>modul</strong>. Setiap modul memiliki tanggung jawab yang jelas.</p>
+<h3 id="manfaat">Manfaat</h3>
+<div class="table-wrap"><table><thead><tr><th>Manfaat</th><th>Penjelasan</th></tr></thead>
+<tbody>
+<tr><td><strong>Mudah dibaca</strong></td><td>Kode lebih pendek dan fokus per file</td></tr>
+<tr><td><strong>Mudah dirawat</strong></td><td>Perubahan terisolasi di modul terkait</td></tr>
+<tr><td><strong>Reusable</strong></td><td>Modul bisa dipakai ulang di proyek lain</td></tr>
+<tr><td><strong>Kolaborasi</strong></td><td>Tim bisa mengerjakan modul berbeda</td></tr>
+<tr><td><strong>Testing</strong></td><td>Modul mudah diuji secara terpisah</td></tr>
+<tr><td><strong>Namespace</strong></td><td>Mengurangi konflik nama</td></tr>
+</tbody>
+</table></div>
+<h3 id="analogi">Analogi</h3>
+<p>Bayangkan aplikasi seperti lemari dengan laci: satu laci untuk alat tulis, satu untuk dokumen. Program modular menaruh fungsi terkait di "laci" (modul) yang tepat.</p>
+<hr>
+<h2 id="2-modul-di-python">2. Modul di Python</h2>
+<p><strong>Modul</strong> adalah file Python (<code>.py</code>) yang berisi variabel, fungsi, class, atau kode yang bisa diimpor.</p>
+<h3 id="contoh-membuat-modul">Contoh: Membuat Modul</h3>
+<p>Buat file <code>matematika.py</code>:</p>
+<pre><code class="lang-python"># matematika.py
+&quot;&quot;&quot;Modul utilitas matematika sederhana.&quot;&quot;&quot;
+
+PI = 3.14159
+
+def tambah(a, b):
+    &quot;&quot;&quot;Mengembalikan a + b.&quot;&quot;&quot;
+    return a + b
+
+def kurang(a, b):
+    &quot;&quot;&quot;Mengembalikan a - b.&quot;&quot;&quot;
+    return a - b
+
+def luas_lingkaran(r):
+    &quot;&quot;&quot;Mengembalikan luas lingkaran dengan jari-jari r.&quot;&quot;&quot;
+    return PI * r * r</code></pre>
+<p>Buat file <code>main.py</code> di folder yang sama:</p>
+<pre><code class="lang-python"># main.py
+import matematika
+
+print(matematika.tambah(3, 4))        # 7
+print(matematika.PI)                  # 3.14159
+print(matematika.luas_lingkaran(7))   # 153.93791</code></pre>
+<p>Jalankan:</p>
+<pre><code class="lang-bash">python main.py</code></pre>
+<hr>
+<h2 id="3-cara-import">3. Cara Import</h2>
+<h3 id="3-1-import-module">3.1 <code>import module</code></h3>
+<pre><code class="lang-python">import math
+
+print(math.sqrt(16))   # 4.0
+print(math.pi)         # 3.141592653589793</code></pre>
+<p>Akses dengan prefix <code>module.nama</code>.</p>
+<h3 id="3-2-import-module-as-alias">3.2 <code>import module as alias</code></h3>
+<pre><code class="lang-python">import matematika as m
+
+print(m.tambah(1, 2))</code></pre>
+<p>Alias berguna untuk nama modul panjang atau konvensi umum (<code>import numpy as np</code>).</p>
+<h3 id="3-3-from-module-import-name">3.3 <code>from module import name</code></h3>
+<pre><code class="lang-python">from matematika import tambah, PI
+
+print(tambah(5, 6))
+print(PI)</code></pre>
+<p>Nama diimpor langsung ke namespace saat ini. Hati-hati konflik nama.</p>
+<h3 id="3-4-from-module-import">3.4 <code>from module import *</code></h3>
+<pre><code class="lang-python">from matematika import *</code></pre>
+<blockquote><strong>Hindari</strong> di kode produksi. Sulit melacak asal nama dan bisa menimpa variabel.</blockquote>
+<h3 id="3-5-import-bersarang-spesifik">3.5 Import Bersarang/Spesifik</h3>
+<pre><code class="lang-python">from collections import deque
+from datetime import datetime, date</code></pre>
+<h3 id="ringkasan-bentuk-import">Ringkasan Bentuk Import</h3>
+<div class="table-wrap"><table><thead><tr><th>Bentuk</th><th>Contoh</th><th>Kapan dipakai</th></tr></thead>
+<tbody>
+<tr><td><code>import m</code></td><td><code>import math</code></td><td>Umum, jelas asal nama</td></tr>
+<tr><td><code>import m as a</code></td><td><code>import pandas as pd</code></td><td>Alias konvensi/nama panjang</td></tr>
+<tr><td><code>from m import x</code></td><td><code>from math import sqrt</code></td><td>Butuh sedikit nama, jelas</td></tr>
+<tr><td><code>from m import x as y</code></td><td><code>from math import sqrt as akar</code></td><td>Hindari konflik nama</td></tr>
+<tr><td><code>from m import *</code></td><td>-</td><td>Hindari, kecuali kasus khusus</td></tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="4-name-main">4. <code>__name__ == &quot;__main__&quot;</code></h2>
+<p>Setiap modul Python punya variabel bawaan <code>__name__</code>.</p>
+<ul>
+<li>Jika file dijalankan langsung: <code>__name__ == &quot;__main__&quot;</code></li>
+<li>Jika file diimpor sebagai modul: <code>__name__ == &quot;nama_modul&quot;</code></li>
+</ul>
+<h3 id="pola-umum">Pola Umum</h3>
+<pre><code class="lang-python"># matematika.py
+def tambah(a, b):
+    return a + b
+
+def main():
+    # kode demo/testing modul
+    print(&quot;Tes tambah:&quot;, tambah(2, 3))
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+<p>Manfaat:</p>
+<ul>
+<li>File bisa dijalankan sendiri untuk demo/test.</li>
+<li>Saat diimpor, kode demo tidak ikut berjalan.</li>
+</ul>
+<pre><code class="lang-bash">python matematika.py   # menjalankan main()</code></pre>
+<pre><code class="lang-python">import matematika      # main() tidak berjalan</code></pre>
+<hr>
+<h2 id="5-lokasi-modul-dan-sys-path">5. Lokasi Modul dan <code>sys.path</code></h2>
+<p>Saat <code>import</code>, Python mencari modul di:</p>
+<ol>
+<li>Direktori script yang dijalankan (atau direktori kerja saat ini)</li>
+<li><code>PYTHONPATH</code> (jika diset)</li>
+<li>Direktori instalasi/library standar</li>
+</ol>
+<pre><code class="lang-python">import sys
+print(sys.path)</code></pre>
+<blockquote>Untuk proyek nyata, atur struktur package dengan benar daripada memanipulasi <code>sys.path</code> secara manual.</blockquote>
+<hr>
+<h2 id="6-package">6. Package</h2>
+<p><strong>Package</strong> adalah folder yang berisi modul-modul Python. Secara tradisional memiliki file <code>__init__.py</code>.</p>
+<h3 id="struktur-contoh">Struktur Contoh</h3>
+<pre><code class="lang-text">my_app/
+├── main.py
+└── utils/
+    ├── __init__.py
+    ├── string_utils.py
+    └── math_utils.py</code></pre>
+<p><code>utils/string_utils.py</code>:</p>
+<pre><code class="lang-python">def kapital(teks):
+    return teks.title()</code></pre>
+<p><code>utils/math_utils.py</code>:</p>
+<pre><code class="lang-python">def rata_rata(angka):
+    return sum(angka) / len(angka) if angka else 0</code></pre>
+<p><code>utils/__init__.py</code> (bisa kosong, atau mengekspor API):</p>
+<pre><code class="lang-python"># utils/__init__.py
+from .string_utils import kapital
+from .math_utils import rata_rata</code></pre>
+<p><code>main.py</code>:</p>
+<pre><code class="lang-python">from utils import kapital, rata_rata
+# atau:
+# from utils.string_utils import kapital
+
+print(kapital(&quot;belajar python modular&quot;))
+print(rata_rata([10, 20, 30]))</code></pre>
+<h3 id="catatan-init-py">Catatan <code>__init__.py</code></h3>
+<ul>
+<li>Menandai folder sebagai package (wajib di Python lama; tetap praktik baik).</li>
+<li>Bisa berisi inisialisasi package atau ekspor nama.</li>
+<li>Bisa dibiarkan kosong.</li>
+</ul>
+<hr>
+<h2 id="7-prinsip-desain-modular">7. Prinsip Desain Modular</h2>
+<h3 id="separation-of-concerns">Separation of Concerns</h3>
+<p>Pisahkan tanggung jawab: input/output, logika bisnis, utilitas, konfigurasi.</p>
+<pre><code class="lang-text">app/
+├── main.py          # entry point
+├── config.py        # konstanta/konfigurasi
+├── validators.py    # validasi input
+├── services.py      # logika bisnis
+└── formatters.py    # format output</code></pre>
+<h3 id="high-cohesion-low-coupling">High Cohesion, Low Coupling</h3>
+<ul>
+<li><strong>High cohesion</strong>: isi modul saling terkait erat.</li>
+<li><strong>Low coupling</strong>: modul tidak terlalu bergantung pada detail internal modul lain.</li>
+</ul>
+<h3 id="api-modul-yang-jelas">API Modul yang Jelas</h3>
+<p>Ekspor fungsi/konstanta yang dibutuhkan, beri docstring, dan hindari efek samping saat import.</p>
+<pre><code class="lang-python"># Buruk: efek samping saat import
+print(&quot;Modul dimuat!&quot;)  # berjalan saat import
+
+# Baik: efek samping di bawah guard
+if __name__ == &quot;__main__&quot;:
+    print(&quot;Modul dijalankan langsung&quot;)</code></pre>
+<hr>
+<h2 id="8-contoh-kecil-program-modular">8. Contoh Kecil Program Modular</h2>
+<h3 id="struktur">Struktur</h3>
+<pre><code class="lang-text">kalkulator_app/
+├── main.py
+└── operasi.py</code></pre>
+<h3 id="operasi-py"><code>operasi.py</code></h3>
+<pre><code class="lang-python">&quot;&quot;&quot;Modul operasi aritmatika.&quot;&quot;&quot;
+
+
+def tambah(a, b):
+    return a + b
+
+
+def kurang(a, b):
+    return a - b
+
+
+def kali(a, b):
+    return a * b
+
+
+def bagi(a, b):
+    if b == 0:
+        return None
+    return a / b</code></pre>
+<h3 id="main-py"><code>main.py</code></h3>
+<pre><code class="lang-python">&quot;&quot;&quot;Entry point aplikasi kalkulator.&quot;&quot;&quot;
+
+from operasi import tambah, kurang, kali, bagi
+
+
+def main():
+    print(&quot;1+2 =&quot;, tambah(1, 2))
+    print(&quot;5-3 =&quot;, kurang(5, 3))
+    print(&quot;4*3 =&quot;, kali(4, 3))
+    hasil = bagi(10, 2)
+    print(&quot;10/2 =&quot;, hasil)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+<hr>
+<h2 id="9-standard-library-sebagai-modul">9. Standard Library sebagai Modul</h2>
+<p>Python sudah menyediakan banyak modul bawaan. Gunakan sebelum menulis ulang.</p>
+<pre><code class="lang-python">import math
+import random
+import datetime
+import json
+import os
+from collections import deque, Counter
+from pathlib import Path</code></pre>
+<p>Contoh:</p>
+<pre><code class="lang-python">import random
+from collections import Counter
+
+angka = [random.randint(1, 5) for _ in range(10)]
+print(angka)
+print(Counter(angka))</code></pre>
+<hr>
+<h2 id="10-best-practices-modularitas">10. Best Practices Modularitas</h2>
+<ul>
+<li>Satu modul = satu tanggung jawab utama.</li>
+<li>Beri nama modul jelas, <code>snake_case</code>, hindari nama sama dengan stdlib (mis. jangan buat <code>random.py</code>).</li>
+<li>Gunakan <code>if __name__ == &quot;__main__&quot;:</code> untuk entry point/demo.</li>
+<li>Hindari <code>from module import *</code>.</li>
+<li>Dokumentasikan fungsi publik dengan docstring.</li>
+<li>Kelompokkan import: stdlib, third-party, lokal (dipisah baris kosong).</li>
+<li>Jangan jalankan kode berat/efek samping saat import.</li>
+</ul>
+<pre><code class="lang-python"># Urutan import
+import os
+import sys
+
+import requests  # third-party (contoh)
+
+from utils.math_utils import rata_rata  # lokal</code></pre>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li>Modularitas memecah program menjadi modul kecil dengan tanggung jawab jelas.</li>
+<li>Modul adalah file <code>.py</code>; package adalah folder modul (biasanya dengan <code>__init__.py</code>).</li>
+<li>Gunakan <code>import</code> yang eksplisit; hindari <code>import *</code>.</li>
+<li><code>if __name__ == &quot;__main__&quot;:</code> membedakan eksekusi langsung vs import.</li>
+<li>Desain modul yang baik: kohesif, coupling rendah, API jelas, tanpa efek samping saat import.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Buat modul <code>konversi.py</code> berisi fungsi <code>c_to_f</code>, <code>f_to_c</code>, lalu pakai dari <code>main.py</code>.</li>
+<li>Buat package <code>texttools</code> dengan modul <code>clean.py</code> dan <code>count.py</code>.</li>
+<li>Tambahkan <code>if __name__ == &quot;__main__&quot;:</code> untuk demo di setiap modul.</li>
+<li>Refactor satu script panjang menjadi 2-3 modul berdasarkan tanggung jawab.</li>
+</ol>
+<hr>
+<p><strong>Sebelumnya:</strong> <a href="09-stack-queue.html" target="_blank" rel="noopener">Bab 9 - Stack & Queue</a> | <strong>Kembali ke Index:</strong> <a href="index.html" target="_blank" rel="noopener">README</a></p></article>
+<footer>Materi Day 2 &bull; Python Dasar &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

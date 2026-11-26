@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Branch, merge, conflict, rebase, stash">
+<title>Bab 4 - Branching &amp; Merging - Git & GitHub CLI</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">G</div><div><h1>Git & GitHub CLI</h1><p>Materi Day 1</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-git.html"><strong>Bab 1</strong> Pengenalan Git &amp; Version Control<small>Memahami VCS, sejarah Git, dan cara kerjanya</small></a>
+<a href="02-instalasi-konfigurasi.html"><strong>Bab 2</strong> Instalasi &amp; Konfigurasi Awal<small>Install Git/GH CLI dan konfigurasi awal</small></a>
+<a href="03-dasar-git.html"><strong>Bab 3</strong> Dasar-dasar Git<small>Init, add, commit, status, log, diff</small></a>
+<a href="04-branching-merging.html" class="active"><strong>Bab 4</strong> Branching &amp; Merging<small>Branch, merge, conflict, rebase, stash</small></a>
+<a href="05-remote-repository.html"><strong>Bab 5</strong> Remote Repository<small>Remote, clone, fetch, pull, push, tag</small></a>
+<a href="06-github-workflow.html"><strong>Bab 6</strong> GitHub Workflow<small>Issue, Pull Request, review, kolaborasi</small></a>
+<a href="07-github-cli.html"><strong>Bab 7</strong> GitHub CLI (gh)<small>Perintah gh untuk repo, issue, PR, Actions</small></a>
+<a href="08-best-practices-cheatsheet.html"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>Praktik baik dan referensi cepat</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p>﻿# Bab 4: Branching & Merging</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Memahami konsep branch sebagai pointer ke commit</li>
+<li>Membuat, berpindah, dan mengelola branch</li>
+<li>Melakukan merge dan menyelesaikan konflik</li>
+<li>Memahami rebase, stash, dan cherry-pick</li>
+</ul>
+<hr>
+<h2 id="1-konsep-branch">1. Konsep Branch</h2>
+<p>Branch di Git adalah <strong>pointer ringan</strong> yang menunjuk ke sebuah commit. Branch default biasanya bernama <code>main</code>. <code>HEAD</code> menunjuk ke branch yang sedang aktif.</p>
+<figure class="img-figure"><img src="https://git-scm.com/book/en/v2/images/branch-and-history.png" alt="Branch dan History" loading="lazy"><figcaption>Branch dan History</figcaption></figure>
+<p>Keunggulan branching Git:</p>
+<ul>
+<li>Membuat branch sangat cepat (hanya membuat pointer)</li>
+<li>Berpindah branch cepat</li>
+<li>Mendorong workflow eksperimen/fitur terisolasi</li>
+</ul>
+<hr>
+<h2 id="2-perintah-branch-dasar">2. Perintah Branch Dasar</h2>
+<pre><code class="lang-bash"># Lihat branch lokal
+git branch
+
+# Lihat semua branch (termasuk remote)
+git branch -a
+
+# Buat branch baru
+git branch fitur-login
+
+# Pindah branch
+git switch fitur-login
+# atau cara lama:
+git checkout fitur-login
+
+# Buat dan langsung pindah
+git switch -c fitur-login
+# atau:
+git checkout -b fitur-login
+
+# Rename branch saat ini
+git branch -m nama-baru
+
+# Hapus branch yang sudah di-merge
+git branch -d fitur-login
+
+# Paksa hapus (belum di-merge)
+git branch -D fitur-login</code></pre>
+<hr>
+<h2 id="3-merge">3. Merge</h2>
+<p>Merge menggabungkan riwayat dari satu branch ke branch lain.</p>
+<h3 id="fast-forward-merge">Fast-forward Merge</h3>
+<p>Terjadi jika branch target tidak punya commit baru sejak branch fitur dibuat. Git hanya memajukan pointer.</p>
+<pre><code class="lang-bash">git switch main
+git merge fitur-login</code></pre>
+<figure class="img-figure"><img src="https://git-scm.com/book/en/v2/images/basic-branching-4.png" alt="Fast-forward" loading="lazy"><figcaption>Fast-forward</figcaption></figure>
+<h3 id="three-way-merge">Three-way Merge</h3>
+<p>Terjadi jika kedua branch punya commit baru. Git membuat <strong>merge commit</strong> baru.</p>
+<pre><code class="lang-bash">git switch main
+git merge fitur-login -m &quot;Merge branch &#x27;fitur-login&#x27;&quot;</code></pre>
+<figure class="img-figure"><img src="https://git-scm.com/book/en/v2/images/basic-merging-1.png" alt="Three-way merge" loading="lazy"><figcaption>Three-way merge</figcaption></figure>
+<figure class="img-figure"><img src="https://git-scm.com/book/en/v2/images/basic-merging-2.png" alt="Merge commit" loading="lazy"><figcaption>Merge commit</figcaption></figure>
+<hr>
+<h2 id="4-merge-conflict">4. Merge Conflict</h2>
+<p>Konflik terjadi ketika Git tidak bisa menggabungkan perubahan secara otomatis (misalnya baris yang sama diubah di kedua branch).</p>
+<pre><code class="lang-bash">git merge fitur-login
+# Auto-merging file.txt
+# CONFLICT (content): Merge conflict in file.txt
+# Automatic merge failed; fix conflicts and then commit the result.</code></pre>
+<p>Tanda konflik di file:</p>
+<pre><code class="lang-text">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+versi di branch saat ini
+=======
+versi di branch yang di-merge
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; fitur-login</code></pre>
+<h3 id="langkah-menyelesaikan-konflik">Langkah Menyelesaikan Konflik</h3>
+<ol>
+<li>Buka file yang konflik, pilih/ubah konten yang benar.</li>
+<li>Hapus marker <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</li>
+<li>Stage file yang sudah diperbaiki.</li>
+<li>Commit.</li>
+</ol>
+<pre><code class="lang-bash">git status                  # lihat file konflik
+# edit file...
+git add file.txt
+git commit -m &quot;Resolve merge conflict in file.txt&quot;</code></pre>
+<p>Alat bantu:</p>
+<pre><code class="lang-bash">git mergetool</code></pre>
+<hr>
+<h2 id="5-rebase">5. Rebase</h2>
+<p>Rebase memindahkan/menerapkan ulang commit di atas base baru, menghasilkan riwayat linear.</p>
+<pre><code class="lang-bash">git switch fitur-login
+git rebase main</code></pre>
+<figure class="img-figure"><img src="https://git-scm.com/book/en/v2/images/basic-rebase-3.png" alt="Rebase" loading="lazy"><figcaption>Rebase</figcaption></figure>
+<h3 id="merge-vs-rebase">Merge vs Rebase</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Merge</th><th>Rebase</th></tr></thead>
+<tbody>
+<tr><td><strong>Riwayat</strong></td><td>Mempertahankan riwayat asli + merge commit</td><td>Riwayat linear, lebih bersih</td></tr>
+<tr><td><strong>Commit hash</strong></td><td>Tidak berubah</td><td>Berubah (commit ditulis ulang)</td></tr>
+<tr><td><strong>Aman untuk commit publik?</strong></td><td>Ya</td><td><strong>Tidak</strong> - jangan rebase commit yang sudah dipush/shared</td></tr>
+<tr><td><strong>Kapan pakai</strong></td><td>Integrasi branch bersama</td><td>Merapikan branch lokal sebelum PR</td></tr>
+</tbody>
+</table></div>
+<blockquote><strong>Golden rule:</strong> Jangan rebase commit yang sudah ada di repository publik dan mungkin dipakai orang lain.</blockquote>
+<hr>
+<h2 id="6-stash">6. Stash</h2>
+<p>Simpan perubahan sementara tanpa commit, berguna saat perlu pindah branch mendadak.</p>
+<pre><code class="lang-bash">git stash                   # simpan perubahan tracked
+git stash -u                # termasuk untracked
+git stash push -m &quot;WIP: form login&quot;
+git stash list
+git stash show -p stash@{0}
+git stash apply stash@{0}   # terapkan, stash tetap ada
+git stash pop               # terapkan dan hapus dari stash list
+git stash drop stash@{0}    # hapus stash tertentu
+git stash clear             # hapus semua stash</code></pre>
+<hr>
+<h2 id="7-cherry-pick">7. Cherry-pick</h2>
+<p>Mengambil satu commit tertentu dari branch lain dan menerapkannya ke branch saat ini.</p>
+<pre><code class="lang-bash">git cherry-pick &lt;commit-hash&gt;
+git cherry-pick abc123 def456</code></pre>
+<p>Gunakan untuk hotfix spesifik tanpa merge seluruh branch.</p>
+<hr>
+<h2 id="8-workflow-branching-umum">8. Workflow Branching Umum</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Workflow</th><th>Keterangan</th><th>Cocok untuk</th></tr></thead>
+<tbody>
+<tr><td><strong>Feature Branch</strong></td><td>Satu branch per fitur, merge ke main via PR</td><td>Tim kecil-menengah</td></tr>
+<tr><td><strong>GitHub Flow</strong></td><td>main selalu deployable, branch fitur pendek, PR + review</td><td>Continuous delivery</td></tr>
+<tr><td><strong>Git Flow</strong></td><td>main, develop, feature, release, hotfix</td><td>Release terjadwal</td></tr>
+<tr><td><strong>Trunk-based</strong></td><td>Commit kecil langsung ke trunk/main, feature flag</td><td>CI/CD matang</td></tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li>Branch adalah pointer murah; gunakan untuk isolasi pekerjaan.</li>
+<li><code>merge</code> menggabungkan riwayat; konflik diselesaikan manual lalu commit.</li>
+<li><code>rebase</code> merapikan riwayat tapi jangan untuk commit publik.</li>
+<li><code>stash</code> menyimpan WIP; <code>cherry-pick</code> mengambil commit spesifik.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Buat branch <code>fitur-a</code>, tambah commit, merge ke <code>main</code>.</li>
+<li>Buat konflik sengaja di dua branch, lalu selesaikan.</li>
+<li>Simpan perubahan dengan <code>stash</code>, pindah branch, lalu <code>pop</code>.</li>
+<li>Coba <code>git log --oneline --graph --all</code> untuk melihat riwayat.</li>
+</ol>
+<hr>
+<p><strong>Sebelumnya:</strong> <a href="03-dasar-git.html" target="_blank" rel="noopener">Bab 3 - Dasar-dasar Git</a> | <strong>Selanjutnya:</strong> <a href="05-remote-repository.html" target="_blank" rel="noopener">Bab 5 - Remote Repository</a></p></article>
+<footer>Materi Day 1 &bull; Git & GitHub CLI &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="if/elif/else, for, while, break/continue">
+<title>Bab 6 - Percabangan &amp; Perulangan - Python Dasar</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">Py</div><div><h1>Python Dasar</h1><p>Materi Day 2</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-python.html"><strong>Bab 1</strong> Pengenalan Python &amp; Setup<small>Apa itu Python, instalasi, cara menjalankan</small></a>
+<a href="02-sintaks-variabel-tipe-data.html"><strong>Bab 2</strong> Sintaks, Variabel, &amp; Tipe Data<small>Sintaks dasar, variabel, tipe data, casting</small></a>
+<a href="03-operator-ekspresi.html"><strong>Bab 3</strong> Operator &amp; Ekspresi<small>Aritmatika, perbandingan, logika, precedence</small></a>
+<a href="04-input-output-string.html"><strong>Bab 4</strong> Input, Output, &amp; String<small>print, input, f-string, method string</small></a>
+<a href="05-struktur-data.html"><strong>Bab 5</strong> Struktur Data Dasar<small>List, tuple, set, dictionary</small></a>
+<a href="06-percabangan-perulangan.html" class="active"><strong>Bab 6</strong> Percabangan &amp; Perulangan<small>if/elif/else, for, while, break/continue</small></a>
+<a href="07-fungsi-prosedur.html"><strong>Bab 7</strong> Fungsi &amp; Prosedur<small>def, parameter, return, scope, lambda</small></a>
+<a href="08-best-practices-cheatsheet.html"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>PEP 8, error umum, referensi cepat</small></a>
+<a href="09-stack-queue.html"><strong>Bab 9</strong> Stack &amp; Queue<small>Stack LIFO, Queue FIFO, deque, Queue</small></a>
+<a href="10-modularitas.html"><strong>Bab 10</strong> Program Modular<small>Modul, import, package, struktur proyek</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p>﻿# Bab 6: Percabangan & Perulangan</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Mengontrol alur program dengan <code>if</code>, <code>elif</code>, <code>else</code></li>
+<li>Menggunakan perulangan <code>for</code> dan <code>while</code></li>
+<li>Mengendalikan loop dengan <code>break</code>, <code>continue</code>, <code>pass</code></li>
+<li>Memahami <code>range()</code> dan pola iterasi umum</li>
+</ul>
+<hr>
+<h2 id="1-percabangan-if-elif-else">1. Percabangan <code>if / elif / else</code></h2>
+<pre><code class="lang-python">nilai = 85
+
+if nilai &gt;= 90:
+    print(&quot;A&quot;)
+elif nilai &gt;= 80:
+    print(&quot;B&quot;)
+elif nilai &gt;= 70:
+    print(&quot;C&quot;)
+else:
+    print(&quot;Perlu belajar lagi&quot;)</code></pre>
+<p>Aturan:</p>
+<ul>
+<li>Kondisi dievaluasi dari atas ke bawah.</li>
+<li>Blok yang kondisi-nya <code>True</code> pertama akan dijalankan.</li>
+<li><code>elif</code> dan <code>else</code> opsional.</li>
+<li>Indentasi menentukan blok.</li>
+</ul>
+<h3 id="kondisi-dengan-operator-logika">Kondisi dengan Operator Logika</h3>
+<pre><code class="lang-python">umur = 20
+punya_ktp = True
+
+if umur &gt;= 17 and punya_ktp:
+    print(&quot;Boleh daftar&quot;)
+else:
+    print(&quot;Belum memenuhi syarat&quot;)</code></pre>
+<h3 id="nested-if">Nested If</h3>
+<pre><code class="lang-python">username = &quot;admin&quot;
+password = &quot;1234&quot;
+
+if username == &quot;admin&quot;:
+    if password == &quot;1234&quot;:
+        print(&quot;Login berhasil&quot;)
+    else:
+        print(&quot;Password salah&quot;)
+else:
+    print(&quot;User tidak ditemukan&quot;)</code></pre>
+<blockquote>Terlalu banyak nested if membuat kode sulit dibaca. Pertimbangkan guard clause atau refactor.</blockquote>
+<h3 id="ternary-expression">Ternary Expression</h3>
+<pre><code class="lang-python">umur = 18
+status = &quot;dewasa&quot; if umur &gt;= 18 else &quot;belum dewasa&quot;
+print(status)</code></pre>
+<hr>
+<h2 id="2-perulangan-for">2. Perulangan <code>for</code></h2>
+<p><code>for</code> digunakan untuk iterasi atas sequence/iterable.</p>
+<pre><code class="lang-python">buah = [&quot;apel&quot;, &quot;jeruk&quot;, &quot;mangga&quot;]
+for item in buah:
+    print(item)</code></pre>
+<h3 id="iterasi-string">Iterasi String</h3>
+<pre><code class="lang-python">for ch in &quot;Python&quot;:
+    print(ch)</code></pre>
+<h3 id="iterasi-dict">Iterasi Dict</h3>
+<pre><code class="lang-python">mhs = {&quot;nama&quot;: &quot;Alya&quot;, &quot;umur&quot;: 20}
+for key, value in mhs.items():
+    print(key, &quot;=&quot;, value)</code></pre>
+<hr>
+<h2 id="3-range">3. <code>range()</code></h2>
+<p><code>range()</code> menghasilkan urutan angka (lazy, bukan list).</p>
+<pre><code class="lang-python">range(stop)             # 0 .. stop-1
+range(start, stop)      # start .. stop-1
+range(start, stop, step)</code></pre>
+<pre><code class="lang-python">for i in range(5):
+    print(i)            # 0 1 2 3 4
+
+for i in range(2, 6):
+    print(i)            # 2 3 4 5
+
+for i in range(0, 10, 2):
+    print(i)            # 0 2 4 6 8
+
+for i in range(5, 0, -1):
+    print(i)            # 5 4 3 2 1</code></pre>
+<h3 id="enumerate"><code>enumerate()</code></h3>
+<p>Butuh index dan value sekaligus:</p>
+<pre><code class="lang-python">nama = [&quot;Alya&quot;, &quot;Budi&quot;, &quot;Citra&quot;]
+for i, n in enumerate(nama, start=1):
+    print(i, n)</code></pre>
+<h3 id="zip"><code>zip()</code></h3>
+<p>Iterasi beberapa sequence bersamaan:</p>
+<pre><code class="lang-python">nama = [&quot;Alya&quot;, &quot;Budi&quot;]
+nilai = [90, 85]
+for n, v in zip(nama, nilai):
+    print(n, v)</code></pre>
+<hr>
+<h2 id="4-perulangan-while">4. Perulangan <code>while</code></h2>
+<p><code>while</code> berjalan selama kondisi <code>True</code>.</p>
+<pre><code class="lang-python">i = 1
+while i &lt;= 5:
+    print(i)
+    i += 1</code></pre>
+<blockquote>Pastikan ada perubahan kondisi agar tidak infinite loop.</blockquote>
+<h3 id="contoh-input-loop">Contoh Input Loop</h3>
+<pre><code class="lang-python">while True:
+    jawaban = input(&quot;Ketik &#x27;q&#x27; untuk keluar: &quot;)
+    if jawaban.lower() == &#x27;q&#x27;:
+        print(&quot;Bye!&quot;)
+        break
+    print(&quot;Kamu mengetik:&quot;, jawaban)</code></pre>
+<hr>
+<h2 id="5-break-continue-pass">5. <code>break</code>, <code>continue</code>, <code>pass</code></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Keyword</th><th>Fungsi</th></tr></thead>
+<tbody>
+<tr><td><code>break</code></td><td>Keluar dari loop saat ini</td></tr>
+<tr><td><code>continue</code></td><td>Lewati sisa iterasi, lanjut ke iterasi berikutnya</td></tr>
+<tr><td><code>pass</code></td><td>Placeholder, tidak melakukan apa-apa</td></tr>
+</tbody>
+</table></div>
+<pre><code class="lang-python"># break
+for i in range(10):
+    if i == 5:
+        break
+    print(i)  # 0-4
+
+# continue
+for i in range(5):
+    if i == 2:
+        continue
+    print(i)  # 0,1,3,4
+
+# pass
+for i in range(3):
+    if i == 1:
+        pass  # nanti diisi
+    print(i)</code></pre>
+<h3 id="else-pada-loop"><code>else</code> pada Loop</h3>
+<p>Blok <code>else</code> di loop dijalankan jika loop selesai <strong>tanpa</strong> <code>break</code>.</p>
+<pre><code class="lang-python">for n in [2, 4, 6, 8]:
+    if n % 2 == 1:
+        print(&quot;Ada ganjil&quot;)
+        break
+else:
+    print(&quot;Semua genap&quot;)  # ini dieksekusi</code></pre>
+<hr>
+<h2 id="6-pola-umum">6. Pola Umum</h2>
+<h3 id="akumulasi">Akumulasi</h3>
+<pre><code class="lang-python">total = 0
+for n in [10, 20, 30]:
+    total += n
+print(total)  # 60</code></pre>
+<h3 id="mencari-nilai">Mencari Nilai</h3>
+<pre><code class="lang-python">angka = [4, 7, 2, 9, 1]
+maks = angka[0]
+for n in angka:
+    if n &gt; maks:
+        maks = n
+print(maks)  # 9</code></pre>
+<h3 id="filtering">Filtering</h3>
+<pre><code class="lang-python">angka = [1, 2, 3, 4, 5, 6]
+genap = []
+for n in angka:
+    if n % 2 == 0:
+        genap.append(n)
+print(genap)</code></pre>
+<h3 id="nested-loop">Nested Loop</h3>
+<pre><code class="lang-python">for i in range(1, 4):
+    for j in range(1, 4):
+        print(f&quot;{i}x{j}={i*j}&quot;, end=&quot;  &quot;)
+    print()</code></pre>
+<hr>
+<h2 id="7-contoh-program">7. Contoh Program</h2>
+<pre><code class="lang-python"># tebak_angka.py
+rahasia = 7
+percobaan = 0
+
+while True:
+    tebakan = int(input(&quot;Tebak angka 1-10: &quot;))
+    percobaan += 1
+
+    if tebakan == rahasia:
+        print(f&quot;Benar! Kamu butuh {percobaan} percobaan.&quot;)
+        break
+    elif tebakan &lt; rahasia:
+        print(&quot;Terlalu kecil&quot;)
+    else:
+        print(&quot;Terlalu besar&quot;)</code></pre>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li><code>if/elif/else</code> untuk percabangan; kondisi dievaluasi berurutan.</li>
+<li><code>for</code> untuk iterasi iterable; <code>while</code> untuk loop berbasis kondisi.</li>
+<li><code>break</code> keluar loop, <code>continue</code> lewati iterasi, <code>pass</code> placeholder.</li>
+<li>Gunakan <code>range</code>, <code>enumerate</code>, <code>zip</code> untuk pola iterasi yang bersih.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Cetak angka 1-100, tapi untuk kelipatan 3 cetak "Fizz", kelipatan 5 "Buzz", kelipatan keduanya "FizzBuzz".</li>
+<li>Minta daftar angka dari user (dipisah spasi), hitung total, rata-rata, min, max.</li>
+<li>Buat program login sederhana dengan maksimal 3 percobaan.</li>
+</ol>
+<hr>
+<p><strong>Sebelumnya:</strong> <a href="05-struktur-data.html" target="_blank" rel="noopener">Bab 5 - Struktur Data Dasar</a> | <strong>Selanjutnya:</strong> <a href="07-fungsi-prosedur.html" target="_blank" rel="noopener">Bab 7 - Fungsi & Prosedur</a></p></article>
+<footer>Materi Day 2 &bull; Python Dasar &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

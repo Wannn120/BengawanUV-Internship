@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260">
+<rect width="900" height="260" fill="#0e1731"/>
+<text x="450" y="35" font-size="22" fill="#e8edf7" text-anchor="middle" font-family="Arial">Tipe Data Dasar Python</text>
+<rect x="40" y="70" width="150" height="70" rx="12" fill="#1d3557" stroke="#5cc8ff"/><text x="115" y="100" font-size="20" fill="#fff" text-anchor="middle" font-family="Arial">int</text><text x="115" y="122" font-size="13" fill="#a9b4cc" text-anchor="middle" font-family="Arial">10, -3</text>
+<rect x="210" y="70" width="150" height="70" rx="12" fill="#1d3557" stroke="#5cc8ff"/><text x="285" y="100" font-size="20" fill="#fff" text-anchor="middle" font-family="Arial">float</text><text x="285" y="122" font-size="13" fill="#a9b4cc" text-anchor="middle" font-family="Arial">3.14, 2.0</text>
+<rect x="380" y="70" width="150" height="70" rx="12" fill="#1d3557" stroke="#5cc8ff"/><text x="455" y="100" font-size="20" fill="#fff" text-anchor="middle" font-family="Arial">str</text><text x="455" y="122" font-size="13" fill="#a9b4cc" text-anchor="middle" font-family="Arial">"halo"</text>
+<rect x="550" y="70" width="150" height="70" rx="12" fill="#1d3557" stroke="#5cc8ff"/><text x="625" y="100" font-size="20" fill="#fff" text-anchor="middle" font-family="Arial">bool</text><text x="625" y="122" font-size="13" fill="#a9b4cc" text-anchor="middle" font-family="Arial">True/False</text>
+<rect x="720" y="70" width="140" height="70" rx="12" fill="#1d3557" stroke="#5cc8ff"/><text x="790" y="100" font-size="20" fill="#fff" text-anchor="middle" font-family="Arial">None</text><text x="790" y="122" font-size="13" fill="#a9b4cc" text-anchor="middle" font-family="Arial">kosong</text>
+<rect x="130" y="170" width="170" height="60" rx="12" fill="#18324a" stroke="#7ee787"/><text x="215" y="205" font-size="18" fill="#fff" text-anchor="middle" font-family="Arial">list / dict / set</text>
+<rect x="340" y="170" width="170" height="60" rx="12" fill="#18324a" stroke="#ffd43b"/><text x="425" y="205" font-size="18" fill="#fff" text-anchor="middle" font-family="Arial">tuple / str</text>
+<rect x="550" y="170" width="220" height="60" rx="12" fill="#18324a" stroke="#a9b4cc"/><text x="660" y="198" font-size="16" fill="#fff" text-anchor="middle" font-family="Arial">mutable vs immutable</text><text x="660" y="218" font-size="12" fill="#a9b4cc" text-anchor="middle" font-family="Arial">pengaruh saat diubah/diassign</text>
+</svg>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Praktik baik dan referensi cepat">
+<title>Bab 8 - Best Practices &amp; Cheatsheet - Git & GitHub CLI</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">G</div><div><h1>Git & GitHub CLI</h1><p>Materi Day 1</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-git.html"><strong>Bab 1</strong> Pengenalan Git &amp; Version Control<small>Memahami VCS, sejarah Git, dan cara kerjanya</small></a>
+<a href="02-instalasi-konfigurasi.html"><strong>Bab 2</strong> Instalasi &amp; Konfigurasi Awal<small>Install Git/GH CLI dan konfigurasi awal</small></a>
+<a href="03-dasar-git.html"><strong>Bab 3</strong> Dasar-dasar Git<small>Init, add, commit, status, log, diff</small></a>
+<a href="04-branching-merging.html"><strong>Bab 4</strong> Branching &amp; Merging<small>Branch, merge, conflict, rebase, stash</small></a>
+<a href="05-remote-repository.html"><strong>Bab 5</strong> Remote Repository<small>Remote, clone, fetch, pull, push, tag</small></a>
+<a href="06-github-workflow.html"><strong>Bab 6</strong> GitHub Workflow<small>Issue, Pull Request, review, kolaborasi</small></a>
+<a href="07-github-cli.html"><strong>Bab 7</strong> GitHub CLI (gh)<small>Perintah gh untuk repo, issue, PR, Actions</small></a>
+<a href="08-best-practices-cheatsheet.html" class="active"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>Praktik baik dan referensi cepat</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p>﻿# Bab 8: Best Practices & Cheatsheet</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Menerapkan praktik baik dalam penggunaan Git sehari-hari</li>
+<li>Menggunakan pesan commit yang jelas dan konsisten</li>
+<li>Memiliki referensi cepat perintah Git dan GitHub CLI</li>
+</ul>
+<hr>
+<h2 id="1-best-practices-git">1. Best Practices Git</h2>
+<h3 id="commit">Commit</h3>
+<ul>
+<li><strong>Commit kecil dan atomik</strong>: satu commit = satu perubahan logis.</li>
+<li><strong>Jangan commit secrets</strong>: API key, password, <code>.env</code> - gunakan <code>.gitignore</code> dan secret manager.</li>
+<li><strong>Jangan commit file build/dependency</strong>: <code>node_modules</code>, <code>dist</code>, binary besar.</li>
+<li><strong>Review sebelum commit</strong>: <code>git status</code>, <code>git diff --staged</code>.</li>
+</ul>
+<h3 id="branch">Branch</h3>
+<ul>
+<li>Buat branch per fitur/bugfix: <code>fitur/login</code>, <code>fix/typo-readme</code>.</li>
+<li>Jaga branch tetap pendek umur; sering sinkronkan dengan <code>main</code>.</li>
+<li>Hapus branch setelah merge.</li>
+</ul>
+<h3 id="kolaborasi">Kolaborasi</h3>
+<ul>
+<li>Pull/update sebelum mulai kerja.</li>
+<li>Gunakan PR untuk semua perubahan ke <code>main</code>.</li>
+<li>Tulis deskripsi PR yang jelas dan tautkan issue.</li>
+<li>Resolve konflik dengan hati-hati; jangan asal pilih "ours/theirs".</li>
+</ul>
+<h3 id="keamanan">Keamanan</h3>
+<ul>
+<li>Aktifkan 2FA di GitHub.</li>
+<li>Gunakan SSH atau credential manager.</li>
+<li>Tinjau dependency dan secret scanning.</li>
+<li>Jangan <code>git push --force</code> ke branch bersama (gunakan <code>--force-with-lease</code> jika benar-benar perlu).</li>
+</ul>
+<hr>
+<h2 id="2-conventional-commits-rekomendasi">2. Conventional Commits (Rekomendasi)</h2>
+<p>Format:</p>
+<pre><code class="lang-text">&lt;type&gt;(&lt;scope&gt;): &lt;subject&gt;
+
+&lt;body opsional&gt;
+
+&lt;footer opsional&gt;</code></pre>
+<p>Tipe umum:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Kegunaan</th></tr></thead>
+<tbody>
+<tr><td><code>feat</code></td><td>Fitur baru</td></tr>
+<tr><td><code>fix</code></td><td>Perbaikan bug</td></tr>
+<tr><td><code>docs</code></td><td>Dokumentasi</td></tr>
+<tr><td><code>style</code></td><td>Format, tanpa mengubah logika</td></tr>
+<tr><td><code>refactor</code></td><td>Refactor tanpa ubah perilaku</td></tr>
+<tr><td><code>test</code></td><td>Tambah/perbaiki test</td></tr>
+<tr><td><code>chore</code></td><td>Maintenance, dependency, config</td></tr>
+<tr><td><code>ci</code></td><td>Perubahan CI/CD</td></tr>
+</tbody>
+</table></div>
+<p>Contoh:</p>
+<pre><code class="lang-text">feat(auth): tambah login dengan Google
+
+Menambahkan OAuth2 flow untuk Google Sign-In.
+Closes #42</code></pre>
+<hr>
+<h2 id="3-cheatsheet-git">3. Cheatsheet Git</h2>
+<h3 id="setup-config">Setup & Config</h3>
+<pre><code class="lang-bash">git config --global user.name &quot;Nama&quot;
+git config --global user.email &quot;email@contoh.com&quot;
+git config --list --show-origin</code></pre>
+<h3 id="buat-clone">Buat / Clone</h3>
+<pre><code class="lang-bash">git init
+git clone &lt;url&gt;</code></pre>
+<h3 id="perubahan-harian">Perubahan Harian</h3>
+<pre><code class="lang-bash">git status
+git add &lt;file&gt;
+git add .
+git commit -m &quot;pesan&quot;
+git diff
+git diff --staged
+git log --oneline --graph --decorate --all</code></pre>
+<h3 id="branch-merge">Branch & Merge</h3>
+<pre><code class="lang-bash">git branch
+git switch -c fitur-x
+git switch main
+git merge fitur-x
+git branch -d fitur-x</code></pre>
+<h3 id="remote">Remote</h3>
+<pre><code class="lang-bash">git remote -v
+git remote add origin &lt;url&gt;
+git fetch origin
+git pull
+git push -u origin main</code></pre>
+<h3 id="undo-recovery">Undo / Recovery</h3>
+<pre><code class="lang-bash">git restore &lt;file&gt;                 # buang perubahan working dir
+git restore --staged &lt;file&gt;        # unstage
+git commit --amend                 # ubah commit terakhir (belum dipush)
+git revert &lt;commit&gt;                # buat commit pembalik (aman untuk publik)
+git reset --soft HEAD~1            # undo commit, simpan perubahan staged
+git reset --mixed HEAD~1           # undo commit, simpan perubahan unstaged
+git reflog                         # lihat riwayat HEAD untuk recovery</code></pre>
+<blockquote><code>reset --hard</code> menghapus perubahan. Gunakan sangat hati-hati.</blockquote>
+<h3 id="stash-tag">Stash & Tag</h3>
+<pre><code class="lang-bash">git stash
+git stash pop
+git tag -a v1.0.0 -m &quot;Rilis 1.0.0&quot;
+git push origin --tags</code></pre>
+<hr>
+<h2 id="4-cheatsheet-github-cli-gh">4. Cheatsheet GitHub CLI (<code>gh</code>)</h2>
+<h3 id="auth-config">Auth & Config</h3>
+<pre><code class="lang-bash">gh auth login
+gh auth status
+gh config set editor &quot;code --wait&quot;</code></pre>
+<h3 id="repo">Repo</h3>
+<pre><code class="lang-bash">gh repo create
+gh repo clone owner/repo
+gh repo view --web
+gh repo fork owner/repo --clone</code></pre>
+<h3 id="issue">Issue</h3>
+<pre><code class="lang-bash">gh issue list
+gh issue create --title &quot;...&quot; --body &quot;...&quot;
+gh issue view 123
+gh issue close 123</code></pre>
+<h3 id="pull-request">Pull Request</h3>
+<pre><code class="lang-bash">gh pr create --fill
+gh pr list
+gh pr view 45 --web
+gh pr checkout 45
+gh pr checks 45
+gh pr review 45 --approve
+gh pr merge 45 --squash --delete-branch</code></pre>
+<h3 id="actions">Actions</h3>
+<pre><code class="lang-bash">gh workflow list
+gh run list
+gh run view &lt;id&gt; --log
+gh run watch &lt;id&gt;</code></pre>
+<h3 id="lainnya">Lainnya</h3>
+<pre><code class="lang-bash">gh api user
+gh alias set co &#x27;pr checkout&#x27;
+gh release create v1.0.0
+gh search repos &quot;kata kunci&quot;</code></pre>
+<hr>
+<h2 id="5-alur-kerja-ringkas-end-to-end">5. Alur Kerja Ringkas (End-to-End)</h2>
+<pre><code class="lang-bash"># mulai
+gh repo clone owner/repo
+cd repo
+git switch -c fitur/x
+
+# kerja
+# ... edit files ...
+git add .
+git commit -m &quot;feat: implement X&quot;
+git push -u origin fitur/x
+
+# PR
+gh pr create --fill --base main
+gh pr checks
+gh pr merge --squash --delete-branch
+
+# bersih
+git switch main
+git pull
+git branch -d fitur/x</code></pre>
+<hr>
+<h2 id="6-troubleshooting-umum">6. Troubleshooting Umum</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Masalah</th><th>Penyebab Umum</th><th>Solusi</th></tr></thead>
+<tbody>
+<tr><td><code>fatal: not a git repository</code></td><td>Bukan di dalam repo</td><td><code>git init</code> atau <code>cd</code> ke repo</td></tr>
+<tr><td>Push ditolak (non-fast-forward)</td><td>Remote punya commit baru</td><td><code>git pull --rebase</code>, selesaikan konflik, push</td></tr>
+<tr><td>Merge conflict</td><td>Perubahan bentrok</td><td>Edit file, <code>git add</code>, <code>git commit</code></td></tr>
+<tr><td>Salah commit ke branch</td><td>Lupa buat branch</td><td><code>git switch -c branch-baru</code>, reset branch lama</td></tr>
+<tr><td>Commit file rahasia</td><td><code>.env</code> terlanjur commit</td><td>Hapus dari tracking, rotate secret, bersihkan riwayat jika perlu</td></tr>
+<tr><td><code>gh</code> tidak autentikasi</td><td>Token belum ada/expired</td><td><code>gh auth login</code> / <code>gh auth refresh</code></td></tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="7-sumber-belajar-lanjutan">7. Sumber Belajar Lanjutan</h2>
+<ul>
+<li><a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">Pro Git Book</a> - referensi lengkap gratis</li>
+<li><a href="https://git-scm.com/docs" target="_blank" rel="noopener">Git Reference</a></li>
+<li><a href="https://skills.github.com/" target="_blank" rel="noopener">GitHub Skills</a></li>
+<li><a href="https://cli.github.com/manual/" target="_blank" rel="noopener">GitHub CLI Manual</a></li>
+<li><a href="https://docs.github.com/" target="_blank" rel="noopener">GitHub Docs</a></li>
+<li><a href="https://ohmygit.org/" target="_blank" rel="noopener">Oh My Git!</a> - game belajar Git</li>
+<li><a href="https://learngitbranching.js.org/" target="_blank" rel="noopener">Learn Git Branching</a> - visual interaktif</li>
+</ul>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li>Commit kecil, pesan jelas, branch pendek, PR teratur.</li>
+<li>Pahami perbedaan undo: <code>restore</code>, <code>revert</code>, <code>reset</code>, <code>reflog</code>.</li>
+<li><code>gh</code> mempercepat workflow GitHub dari terminal.</li>
+</ul>
+<hr>
+<p><strong>Sebelumnya:</strong> <a href="07-github-cli.html" target="_blank" rel="noopener">Bab 7 - GitHub CLI</a> | <strong>Kembali ke Index:</strong> <a href="index.html" target="_blank" rel="noopener">README</a></p></article>
+<footer>Materi Day 1 &bull; Git & GitHub CLI &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Apa itu Python, instalasi, cara menjalankan">
+<title>Bab 1 - Pengenalan Python &amp; Setup - Python Dasar</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">Py</div><div><h1>Python Dasar</h1><p>Materi Day 2</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-python.html" class="active"><strong>Bab 1</strong> Pengenalan Python &amp; Setup<small>Apa itu Python, instalasi, cara menjalankan</small></a>
+<a href="02-sintaks-variabel-tipe-data.html"><strong>Bab 2</strong> Sintaks, Variabel, &amp; Tipe Data<small>Sintaks dasar, variabel, tipe data, casting</small></a>
+<a href="03-operator-ekspresi.html"><strong>Bab 3</strong> Operator &amp; Ekspresi<small>Aritmatika, perbandingan, logika, precedence</small></a>
+<a href="04-input-output-string.html"><strong>Bab 4</strong> Input, Output, &amp; String<small>print, input, f-string, method string</small></a>
+<a href="05-struktur-data.html"><strong>Bab 5</strong> Struktur Data Dasar<small>List, tuple, set, dictionary</small></a>
+<a href="06-percabangan-perulangan.html"><strong>Bab 6</strong> Percabangan &amp; Perulangan<small>if/elif/else, for, while, break/continue</small></a>
+<a href="07-fungsi-prosedur.html"><strong>Bab 7</strong> Fungsi &amp; Prosedur<small>def, parameter, return, scope, lambda</small></a>
+<a href="08-best-practices-cheatsheet.html"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>PEP 8, error umum, referensi cepat</small></a>
+<a href="09-stack-queue.html"><strong>Bab 9</strong> Stack &amp; Queue<small>Stack LIFO, Queue FIFO, deque, Queue</small></a>
+<a href="10-modularitas.html"><strong>Bab 10</strong> Program Modular<small>Modul, import, package, struktur proyek</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p>﻿# Bab 1: Pengenalan Python & Setup</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Memahami apa itu Python dan keunggulannya</li>
+<li>Menginstal Python dan memverifikasi instalasi</li>
+<li>Menjalankan Python melalui REPL, script, dan IDE/editor</li>
+<li>Menulis program Python pertama</li>
+</ul>
+<hr>
+<h2 id="1-apa-itu-python">1. Apa itu Python?</h2>
+<p><strong>Python</strong> adalah bahasa pemrograman tingkat tinggi, interpreted, general-purpose, dengan sintaks yang mudah dibaca. Dibuat oleh <strong>Guido van Rossum</strong> dan pertama kali dirilis tahun 1991.</p>
+<h3 id="karakteristik-utama">Karakteristik Utama</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Karakteristik</th><th>Penjelasan</th></tr></thead>
+<tbody>
+<tr><td><strong>Mudah dibaca</strong></td><td>Sintaks mirip bahasa Inggris, menggunakan indentasi</td></tr>
+<tr><td><strong>Interpreted</strong></td><td>Kode dijalankan baris demi baris oleh interpreter</td></tr>
+<tr><td><strong>Dynamically typed</strong></td><td>Tipe variabel ditentukan saat runtime</td></tr>
+<tr><td><strong>Multi-paradigm</strong></td><td>Mendukung prosedural, OOP, fungsional</td></tr>
+<tr><td><strong>Batteries included</strong></td><td>Standard library kaya</td></tr>
+<tr><td><strong>Cross-platform</strong></td><td>Jalan di Windows, macOS, Linux</td></tr>
+</tbody>
+</table></div>
+<h3 id="python-dipakai-untuk-apa">Python Dipakai Untuk Apa?</h3>
+<ul>
+<li>Web development (Django, Flask, FastAPI)</li>
+<li>Data science & machine learning (NumPy, Pandas, scikit-learn)</li>
+<li>Automation/scripting</li>
+<li>DevOps & tooling</li>
+<li>Testing</li>
+<li>Desktop apps, game prototyping, dsb.</li>
+</ul>
+<hr>
+<h2 id="2-instalasi-python">2. Instalasi Python</h2>
+<h3 id="windows">Windows</h3>
+<ol>
+<li>Unduh dari <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org/downloads</a>.</li>
+<li>Jalankan installer.</li>
+<li><strong>Centang "Add python.exe to PATH"</strong> sebelum klik Install.</li>
+<li>Verifikasi:</li>
+</ol>
+<pre><code class="lang-powershell">python --version
+# atau
+py --version</code></pre>
+<h3 id="macos">macOS</h3>
+<pre><code class="lang-bash">brew install python
+python3 --version</code></pre>
+<h3 id="linux-ubuntu-debian">Linux (Ubuntu/Debian)</h3>
+<pre><code class="lang-bash">sudo apt update
+sudo apt install python3 python3-pip -y
+python3 --version</code></pre>
+<blockquote>Di beberapa sistem, perintahnya <code>python3</code> dan <code>pip3</code>, bukan <code>python</code>/<code>pip</code>.</blockquote>
+<hr>
+<h2 id="3-cara-menjalankan-python">3. Cara Menjalankan Python</h2>
+<h3 id="a-repl-interactive-mode">A. REPL / Interactive Mode</h3>
+<p>REPL (Read-Eval-Print Loop) berguna untuk eksperimen cepat.</p>
+<pre><code class="lang-bash">python</code></pre>
+<pre><code class="lang-python">&gt;&gt;&gt; print(&quot;Hello, Python!&quot;)
+Hello, Python!
+&gt;&gt;&gt; 2 + 3
+5
+&gt;&gt;&gt; exit()</code></pre>
+<h3 id="b-script-file-py">B. Script File <code>.py</code></h3>
+<p>Buat file <code>hello.py</code>:</p>
+<pre><code class="lang-python">print(&quot;Hello, Python!&quot;)
+print(&quot;Ini dijalankan dari file script.&quot;)</code></pre>
+<p>Jalankan:</p>
+<pre><code class="lang-bash">python hello.py</code></pre>
+<h3 id="c-ide-editor">C. IDE / Editor</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>Keterangan</th></tr></thead>
+<tbody>
+<tr><td><strong>VS Code</strong></td><td>Ringan, extensible, Python extension sangat bagus</td></tr>
+<tr><td><strong>PyCharm</strong></td><td>IDE penuh untuk Python</td></tr>
+<tr><td><strong>Jupyter Notebook</strong></td><td>Interaktif, cocok untuk data/exploration</td></tr>
+<tr><td><strong>IDLE</strong></td><td>Editor bawaan Python, sederhana</td></tr>
+</tbody>
+</table></div>
+<hr>
+<figure class="img-figure"><img src="assets/img/python-flow.svg" alt="Alur eksekusi Python"><figcaption>Alur eksekusi Python</figcaption></figure>
+<h2 id="4-program-pertama">4. Program Pertama</h2>
+<pre><code class="lang-python"># hello.py
+# Ini komentar: tidak dieksekusi
+
+nama = &quot;Dunia&quot;
+print(&quot;Halo,&quot;, nama)
+print(&quot;Selamat belajar Python!&quot;)</code></pre>
+<p>Output:</p>
+<pre><code class="lang-text">Halo, Dunia
+Selamat belajar Python!</code></pre>
+<h3 id="bedah-program">Bedah Program</h3>
+<ul>
+<li><code># ...</code> : komentar.</li>
+<li><code>nama = &quot;Dunia&quot;</code> : variabel <code>nama</code> menyimpan string.</li>
+<li><code>print(...)</code> : fungsi bawaan untuk menampilkan output.</li>
+</ul>
+<hr>
+<h2 id="5-aturan-dasar-sintaks-python">5. Aturan Dasar Sintaks Python</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Aturan</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td><strong>Case-sensitive</strong></td><td><code>nama</code>, <code>Nama</code>, <code>NAMA</code> berbeda</td></tr>
+<tr><td><strong>Indentasi penting</strong></td><td>Blok kode ditentukan oleh spasi/indentasi</td></tr>
+<tr><td><strong>Tidak perlu titik koma</strong></td><td>Akhir baris biasanya cukup</td></tr>
+<tr><td><strong>Komentar pakai <code>#</code></strong></td><td><code># ini komentar</code></td></tr>
+<tr><td><strong>String pakai kutip</strong></td><td><code>&#x27;teks&#x27;</code> atau <code>&quot;teks&quot;</code></td></tr>
+</tbody>
+</table></div>
+<h3 id="indentasi">Indentasi</h3>
+<pre><code class="lang-python">if True:
+    print(&quot;Baris ini di dalam blok if&quot;)
+    print(&quot;Indentasi biasanya 4 spasi&quot;)
+print(&quot;Baris ini di luar blok if&quot;)</code></pre>
+<blockquote>Gunakan 4 spasi, bukan tab campur spasi. PEP 8 merekomendasikan 4 spasi.</blockquote>
+<hr>
+<h2 id="6-mengecek-python-dan-pip">6. Mengecek Python dan pip</h2>
+<pre><code class="lang-bash">python --version
+pip --version
+python -m pip --version</code></pre>
+<p>Menginstal package (contoh):</p>
+<pre><code class="lang-bash">pip install requests</code></pre>
+<blockquote>Untuk proyek nyata, gunakan virtual environment (<code>venv</code>) agar dependency terisolasi.</blockquote>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li>Python adalah bahasa interpreted, dynamically typed, mudah dibaca, dan serbaguna.</li>
+<li>Jalankan Python via REPL untuk eksperimen, atau file <code>.py</code> untuk program.</li>
+<li>Indentasi adalah bagian dari sintaks Python.</li>
+<li>Pastikan Python dan pip terpasang dengan benar.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Install Python dan cek <code>python --version</code>.</li>
+<li>Buka REPL, hitung <code>15 * 4 + 2</code>.</li>
+<li>Buat file <code>hello.py</code> yang menampilkan nama dan hobi Anda.</li>
+<li>Coba buat error indentasi, baca pesan errornya, lalu perbaiki.</li>
+</ol>
+<hr>
+<p><strong>Selanjutnya:</strong> <a href="02-sintaks-variabel-tipe-data.html" target="_blank" rel="noopener">Bab 2 - Sintaks Dasar, Variabel, & Tipe Data</a></p></article>
+<footer>Materi Day 2 &bull; Python Dasar &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="List, tuple, set, dictionary">
+<title>Bab 5 - Struktur Data Dasar - Python Dasar</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">Py</div><div><h1>Python Dasar</h1><p>Materi Day 2</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-python.html"><strong>Bab 1</strong> Pengenalan Python &amp; Setup<small>Apa itu Python, instalasi, cara menjalankan</small></a>
+<a href="02-sintaks-variabel-tipe-data.html"><strong>Bab 2</strong> Sintaks, Variabel, &amp; Tipe Data<small>Sintaks dasar, variabel, tipe data, casting</small></a>
+<a href="03-operator-ekspresi.html"><strong>Bab 3</strong> Operator &amp; Ekspresi<small>Aritmatika, perbandingan, logika, precedence</small></a>
+<a href="04-input-output-string.html"><strong>Bab 4</strong> Input, Output, &amp; String<small>print, input, f-string, method string</small></a>
+<a href="05-struktur-data.html" class="active"><strong>Bab 5</strong> Struktur Data Dasar<small>List, tuple, set, dictionary</small></a>
+<a href="06-percabangan-perulangan.html"><strong>Bab 6</strong> Percabangan &amp; Perulangan<small>if/elif/else, for, while, break/continue</small></a>
+<a href="07-fungsi-prosedur.html"><strong>Bab 7</strong> Fungsi &amp; Prosedur<small>def, parameter, return, scope, lambda</small></a>
+<a href="08-best-practices-cheatsheet.html"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>PEP 8, error umum, referensi cepat</small></a>
+<a href="09-stack-queue.html"><strong>Bab 9</strong> Stack &amp; Queue<small>Stack LIFO, Queue FIFO, deque, Queue</small></a>
+<a href="10-modularitas.html"><strong>Bab 10</strong> Program Modular<small>Modul, import, package, struktur proyek</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p>﻿# Bab 5: Struktur Data Dasar</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Memahami dan menggunakan <code>list</code>, <code>tuple</code>, <code>set</code>, dan <code>dict</code></li>
+<li>Mengetahui perbedaan mutable vs immutable</li>
+<li>Melakukan operasi umum: akses, tambah, hapus, iterasi</li>
+</ul>
+<hr>
+<h2 id="1-ringkasan-struktur-data">1. Ringkasan Struktur Data</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Tipe</th><th>Literal</th><th>Ordered</th><th>Mutable</th><th>Duplikat</th><th>Contoh</th></tr></thead>
+<tbody>
+<tr><td><strong>List</strong></td><td><code>[1, 2]</code></td><td>Ya</td><td>Ya</td><td>Ya</td><td>Daftar item</td></tr>
+<tr><td><strong>Tuple</strong></td><td><code>(1, 2)</code></td><td>Ya</td><td>Tidak</td><td>Ya</td><td>Data tetap/koordinat</td></tr>
+<tr><td><strong>Set</strong></td><td><code>{1, 2}</code></td><td>Tidak</td><td>Ya</td><td>Tidak</td><td>Anggota unik</td></tr>
+<tr><td><strong>Dict</strong></td><td><code>{&quot;a&quot;: 1}</code></td><td>Ya (insertion order)</td><td>Ya</td><td>Key tidak</td><td>Mapping key-value</td></tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="2-list">2. List</h2>
+<p>List adalah koleksi terurut dan mutable.</p>
+<pre><code class="lang-python">buah = [&quot;apel&quot;, &quot;jeruk&quot;, &quot;mangga&quot;]
+angka = [1, 2, 3, 4, 5]
+campur = [1, &quot;dua&quot;, 3.0, True]
+kosong = []</code></pre>
+<h3 id="akses-dan-slicing">Akses dan Slicing</h3>
+<pre><code class="lang-python">buah = [&quot;apel&quot;, &quot;jeruk&quot;, &quot;mangga&quot;, &quot;pisang&quot;]
+print(buah[0])     # apel
+print(buah[-1])    # pisang
+print(buah[1:3])   # [&#x27;jeruk&#x27;, &#x27;mangga&#x27;]</code></pre>
+<h3 id="ubah-tambah-hapus">Ubah, Tambah, Hapus</h3>
+<pre><code class="lang-python">buah = [&quot;apel&quot;, &quot;jeruk&quot;]
+buah[1] = &quot;mangga&quot;          # ubah
+buah.append(&quot;pisang&quot;)       # tambah di akhir
+buah.insert(1, &quot;anggur&quot;)    # tambah di index
+buah.extend([&quot;melon&quot;, &quot;semangka&quot;]) # tambah banyak
+
+buah.remove(&quot;apel&quot;)         # hapus by value
+item = buah.pop()           # hapus &amp; return terakhir
+item2 = buah.pop(0)         # hapus &amp; return index 0
+# del buah[0]               # hapus by index
+# buah.clear()              # kosongkan list</code></pre>
+<h3 id="operasi-berguna">Operasi Berguna</h3>
+<pre><code class="lang-python">angka = [3, 1, 4, 1, 5]
+print(len(angka))          # 5
+print(angka.count(1))      # 2
+print(angka.index(4))      # 2
+print(sorted(angka))       # [1, 1, 3, 4, 5] (baru)
+angka.sort()               # urutkan in-place
+angka.reverse()            # balik in-place
+print(1 in angka)          # True</code></pre>
+<h3 id="list-comprehension">List Comprehension</h3>
+<pre><code class="lang-python">kuadrat = [x**2 for x in range(5)]      # [0, 1, 4, 9, 16]
+genap = [x for x in range(10) if x % 2 == 0]  # [0,2,4,6,8]</code></pre>
+<hr>
+<h2 id="3-tuple">3. Tuple</h2>
+<p>Tuple mirip list, tapi <strong>immutable</strong> (tidak bisa diubah setelah dibuat).</p>
+<pre><code class="lang-python">koordinat = (10, 20)
+warna = (&quot;merah&quot;, &quot;hijau&quot;, &quot;biru&quot;)
+satu = (42,)        # tuple satu elemen, koma penting
+kosong = ()</code></pre>
+<pre><code class="lang-python">print(koordinat[0])  # 10
+x, y = koordinat     # unpacking
+print(x, y)</code></pre>
+<p>Kenapa tuple?</p>
+<ul>
+<li>Data tidak boleh berubah (aman).</li>
+<li>Bisa jadi key dict (jika isinya immutable).</li>
+<li>Lebih ringan dari list untuk data tetap.</li>
+</ul>
+<pre><code class="lang-python"># koordinat[0] = 99  # TypeError: tuple tidak bisa diubah</code></pre>
+<hr>
+<h2 id="4-set">4. Set</h2>
+<p>Set adalah koleksi <strong>unik</strong> dan <strong>tidak berurutan</strong>.</p>
+<pre><code class="lang-python">angka = {1, 2, 3, 3, 2}
+print(angka)        # {1, 2, 3}
+
+kosong = set()      # bukan {}, karena {} adalah dict kosong</code></pre>
+<h3 id="operasi-set">Operasi Set</h3>
+<pre><code class="lang-python">a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+
+print(a | b)        # union: {1,2,3,4,5,6}
+print(a &amp; b)        # intersection: {3,4}
+print(a - b)        # difference: {1,2}
+print(a ^ b)        # symmetric difference: {1,2,5,6}</code></pre>
+<h3 id="modifikasi-set">Modifikasi Set</h3>
+<pre><code class="lang-python">s = {1, 2}
+s.add(3)
+s.update([4, 5])
+s.remove(2)     # error jika tidak ada
+s.discard(99)   # aman jika tidak ada
+print(s)</code></pre>
+<p>Kegunaan umum: menghilangkan duplikat.</p>
+<pre><code class="lang-python">nama = [&quot;a&quot;, &quot;b&quot;, &quot;a&quot;, &quot;c&quot;, &quot;b&quot;]
+unik = list(set(nama))</code></pre>
+<hr>
+<h2 id="5-dictionary-dict">5. Dictionary (Dict)</h2>
+<p>Dict menyimpan pasangan <strong>key: value</strong>.</p>
+<pre><code class="lang-python">mahasiswa = {
+    &quot;nama&quot;: &quot;Alya&quot;,
+    &quot;umur&quot;: 20,
+    &quot;aktif&quot;: True
+}</code></pre>
+<h3 id="akses">Akses</h3>
+<pre><code class="lang-python">print(mahasiswa[&quot;nama&quot;])          # Alya
+print(mahasiswa.get(&quot;ipk&quot;))       # None (aman jika key tidak ada)
+print(mahasiswa.get(&quot;ipk&quot;, 0.0))  # default 0.0</code></pre>
+<h3 id="tambah-ubah-hapus">Tambah/Ubah/Hapus</h3>
+<pre><code class="lang-python">mahasiswa[&quot;ipk&quot;] = 3.75           # tambah key baru
+mahasiswa[&quot;umur&quot;] = 21             # ubah nilai
+del mahasiswa[&quot;aktif&quot;]             # hapus key
+nilai = mahasiswa.pop(&quot;ipk&quot;, None) # hapus dan return</code></pre>
+<h3 id="iterasi">Iterasi</h3>
+<pre><code class="lang-python">m = {&quot;a&quot;: 1, &quot;b&quot;: 2, &quot;c&quot;: 3}
+for k in m:
+    print(k, m[k])
+
+for k, v in m.items():
+    print(k, v)
+
+print(list(m.keys()))    # [&#x27;a&#x27;,&#x27;b&#x27;,&#x27;c&#x27;]
+print(list(m.values()))  # [1,2,3]</code></pre>
+<h3 id="dict-comprehension">Dict Comprehension</h3>
+<pre><code class="lang-python">kuadrat = {x: x**2 for x in range(1, 6)}
+# {1:1, 2:4, 3:9, 4:16, 5:25}</code></pre>
+<hr>
+<h2 id="6-nested-structure">6. Nested Structure</h2>
+<p>Struktur data bisa bersarang.</p>
+<pre><code class="lang-python">kelas = [
+    {&quot;nama&quot;: &quot;Alya&quot;, &quot;nilai&quot;: [80, 90, 85]},
+    {&quot;nama&quot;: &quot;Budi&quot;, &quot;nilai&quot;: [75, 88, 92]},
+]
+
+print(kelas[0][&quot;nama&quot;])       # Alya
+print(kelas[1][&quot;nilai&quot;][2])   # 92</code></pre>
+<hr>
+<h2 id="7-mutable-vs-immutable">7. Mutable vs Immutable</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Mutable (bisa diubah)</th><th>Immutable (tidak bisa diubah)</th></tr></thead>
+<tbody>
+<tr><td><code>list</code>, <code>dict</code>, <code>set</code></td><td><code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, <code>tuple</code>, <code>None</code></td></tr>
+</tbody>
+</table></div>
+<pre><code class="lang-python"># Mutable: objek sama berubah
+a = [1, 2]
+b = a
+b.append(3)
+print(a)  # [1, 2, 3]
+
+# Immutable: nama menunjuk ke objek baru
+x = &quot;halo&quot;
+y = x
+x = x + &quot; dunia&quot;
+print(y)  # &quot;halo&quot;</code></pre>
+<hr>
+<h2 id="8-contoh-program">8. Contoh Program</h2>
+<pre><code class="lang-python"># daftar_belanja.py
+belanja = [&quot;beras&quot;, &quot;telur&quot;, &quot;susu&quot;]
+belanja.append(&quot;roti&quot;)
+belanja.remove(&quot;telur&quot;)
+
+print(&quot;Daftar belanja:&quot;)
+for i, item in enumerate(belanja, start=1):
+    print(f&quot;{i}. {item}&quot;)
+
+harga = {&quot;beras&quot;: 15000, &quot;susu&quot;: 20000, &quot;roti&quot;: 12000}
+total = sum(harga.get(item, 0) for item in belanja)
+print(f&quot;Total perkiraan: Rp {total:,}&quot;)</code></pre>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li><strong>List</strong>: urut, mutable, bisa duplikat - paling umum.</li>
+<li><strong>Tuple</strong>: urut, immutable - untuk data tetap.</li>
+<li><strong>Set</strong>: unik, tidak berurutan - untuk keanggotaan/deduplikasi.</li>
+<li><strong>Dict</strong>: key-value mapping - untuk lookup cepat berdasarkan key.</li>
+<li>Pahami mutable vs immutable agar tidak terkena bug referensi.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Buat list 5 angka, tambahkan satu angka, hapus angka pertama, urutkan.</li>
+<li>Buat dict biodata diri, lalu tambah key <code>hobi</code> berupa list.</li>
+<li>Diberi list dengan duplikat, buat versi uniknya menggunakan set.</li>
+<li>Buat list of dict untuk 3 produk (nama, harga), lalu hitung total harga.</li>
+</ol>
+<hr>
+<p><strong>Sebelumnya:</strong> <a href="04-input-output-string.html" target="_blank" rel="noopener">Bab 4 - Input, Output, & String</a> | <strong>Selanjutnya:</strong> <a href="06-percabangan-perulangan.html" target="_blank" rel="noopener">Bab 6 - Percabangan & Perulangan</a></p></article>
+<footer>Materi Day 2 &bull; Python Dasar &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

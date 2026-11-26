@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Init, add, commit, status, log, diff">
+<title>Bab 3 - Dasar-dasar Git - Git & GitHub CLI</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">G</div><div><h1>Git & GitHub CLI</h1><p>Materi Day 1</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-git.html"><strong>Bab 1</strong> Pengenalan Git &amp; Version Control<small>Memahami VCS, sejarah Git, dan cara kerjanya</small></a>
+<a href="02-instalasi-konfigurasi.html"><strong>Bab 2</strong> Instalasi &amp; Konfigurasi Awal<small>Install Git/GH CLI dan konfigurasi awal</small></a>
+<a href="03-dasar-git.html" class="active"><strong>Bab 3</strong> Dasar-dasar Git<small>Init, add, commit, status, log, diff</small></a>
+<a href="04-branching-merging.html"><strong>Bab 4</strong> Branching &amp; Merging<small>Branch, merge, conflict, rebase, stash</small></a>
+<a href="05-remote-repository.html"><strong>Bab 5</strong> Remote Repository<small>Remote, clone, fetch, pull, push, tag</small></a>
+<a href="06-github-workflow.html"><strong>Bab 6</strong> GitHub Workflow<small>Issue, Pull Request, review, kolaborasi</small></a>
+<a href="07-github-cli.html"><strong>Bab 7</strong> GitHub CLI (gh)<small>Perintah gh untuk repo, issue, PR, Actions</small></a>
+<a href="08-best-practices-cheatsheet.html"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>Praktik baik dan referensi cepat</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p>﻿# Bab 3: Dasar-dasar Git</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Membuat repository dan memahami siklus hidup file</li>
+<li>Menggunakan <code>add</code>, <code>commit</code>, <code>status</code>, <code>log</code>, <code>diff</code></li>
+<li>Mengabaikan file dengan <code>.gitignore</code></li>
+<li>Membatalkan perubahan dengan aman</li>
+</ul>
+<hr>
+<h2 id="1-membuat-repository">1. Membuat Repository</h2>
+<h3 id="init-repository-baru">Init Repository Baru</h3>
+<pre><code class="lang-bash">mkdir proyek-saya
+cd proyek-saya
+git init</code></pre>
+<p>Perintah ini membuat folder tersembunyi <code>.git</code> yang berisi seluruh database Git.</p>
+<h3 id="clone-repository-yang-ada">Clone Repository yang Ada</h3>
+<pre><code class="lang-bash">git clone https://github.com/user/repo.git
+git clone https://github.com/user/repo.git nama-folder-lokal</code></pre>
+<hr>
+<h2 id="2-siklus-hidup-file">2. Siklus Hidup File</h2>
+<figure class="img-figure"><img src="https://git-scm.com/book/en/v2/images/lifecycle.png" alt="Lifecycle File" loading="lazy"><figcaption>Lifecycle File</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Status</th><th>Keterangan</th></tr></thead>
+<tbody>
+<tr><td><strong>Untracked</strong></td><td>File baru, belum dikenal Git</td></tr>
+<tr><td><strong>Unmodified</strong></td><td>File dilacak, belum berubah sejak commit terakhir</td></tr>
+<tr><td><strong>Modified</strong></td><td>File dilacak, sudah diubah</td></tr>
+<tr><td><strong>Staged</strong></td><td>Perubahan siap masuk commit berikutnya</td></tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="3-perintah-dasar">3. Perintah Dasar</h2>
+<h3 id="git-status-cek-status"><code>git status</code> - Cek Status</h3>
+<pre><code class="lang-bash">git status
+git status -s   # format singkat</code></pre>
+<p>Format singkat: <code>??</code> untracked, <code>A</code> staged baru, <code>M</code> modified, <code>D</code> deleted. Kolom kiri = staging area, kanan = working directory.</p>
+<h3 id="git-add-stage-perubahan"><code>git add</code> - Stage Perubahan</h3>
+<pre><code class="lang-bash">git add file.txt            # stage satu file
+git add src/                # stage satu folder
+git add .                   # stage semua perubahan di direktori saat ini
+git add -p                  # stage interaktif per hunk</code></pre>
+<blockquote><code>git add</code> menandai snapshot file untuk commit berikutnya. Jika file diubah lagi setelah di-add, perubahan baru itu belum staged.</blockquote>
+<h3 id="git-commit-simpan-snapshot"><code>git commit</code> - Simpan Snapshot</h3>
+<pre><code class="lang-bash">git commit -m &quot;feat: tambah halaman login&quot;
+git commit                  # buka editor untuk pesan panjang
+git commit -am &quot;fix: perbaiki typo&quot;  # add+commit untuk file yang sudah tracked</code></pre>
+<p>Pesan commit yang baik:</p>
+<ul>
+<li>Singkat, jelas, imperatif: "Tambah validasi email"</li>
+<li>Baris pertama <= 50-72 karakter</li>
+<li>Jelaskan <em>apa</em> dan <em>mengapa</em>, bukan <em>bagaimana</em></li>
+</ul>
+<h3 id="git-log-riwayat-commit"><code>git log</code> - Riwayat Commit</h3>
+<pre><code class="lang-bash">git log
+git log --oneline
+git log --oneline --graph --decorate --all
+git log -n 5
+git log --since=&quot;2 weeks ago&quot;
+git log --author=&quot;Nama&quot;
+git log -- path/to/file
+git log -p                  # tampilkan diff tiap commit</code></pre>
+<h3 id="git-diff-lihat-perubahan"><code>git diff</code> - Lihat Perubahan</h3>
+<pre><code class="lang-bash">git diff                    # modified vs staged (belum di-add)
+git diff --staged           # staged vs commit terakhir
+git diff HEAD               # semua perubahan vs commit terakhir
+git diff main..feature      # perbedaan antar branch</code></pre>
+<h3 id="git-rm-dan-git-mv"><code>git rm</code> dan <code>git mv</code></h3>
+<pre><code class="lang-bash">git rm file.txt             # hapus file dari working dir dan stage penghapusan
+git rm --cached file.txt    # hapus dari tracking, tapi simpan file di disk
+git mv lama.txt baru.txt    # rename/move file</code></pre>
+<hr>
+<h2 id="4-gitignore">4. .gitignore</h2>
+<p>File <code>.gitignore</code> memberitahu Git file/folder mana yang tidak perlu dilacak.</p>
+<pre><code class="lang-gitignore"># Dependencies
+node_modules/
+vendor/
+
+# Build output
+dist/
+build/
+*.exe
+*.dll
+
+# Environment &amp; secrets
+.env
+.env.local
+*.pem
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+logs/</code></pre>
+<p>Aturan pola:</p>
+<ul>
+<li><code>*.log</code> - semua file .log</li>
+<li><code>build/</code> - folder build</li>
+<li><code>/TODO</code> - hanya TODO di root repo</li>
+<li><code>doc/**/*.pdf</code> - semua PDF di bawah doc/</li>
+<li><code>!penting.log</code> - pengecualian (jangan abaikan)</li>
+</ul>
+<blockquote>Tambahkan <code>.gitignore</code> sebelum commit pertama. Untuk file yang sudah terlanjur tracked, gunakan <code>git rm --cached</code>.</blockquote>
+<p>Template siap pakai: <a href="https://github.com/github/gitignore" target="_blank" rel="noopener">github.com/github/gitignore</a></p>
+<hr>
+<h2 id="5-membatalkan-perubahan">5. Membatalkan Perubahan</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Situasi</th><th>Perintah</th><th>Catatan</th></tr></thead>
+<tbody>
+<tr><td>Ubah pesan commit terakhir</td><td><code>git commit --amend -m &quot;pesan baru&quot;</code></td><td>Jangan amend commit yang sudah dipush</td></tr>
+<tr><td>Tambah file ke commit terakhir</td><td><code>git add file</code> lalu <code>git commit --amend --no-edit</code></td><td>Mengubah hash commit</td></tr>
+<tr><td>Unstage file</td><td><code>git restore --staged file.txt</code></td><td>File tetap modified</td></tr>
+<tr><td>Buang perubahan working dir</td><td><code>git restore file.txt</code></td><td><strong>Destruktif</strong> - perubahan hilang</td></tr>
+<tr><td>Unstage (cara lama)</td><td><code>git reset HEAD file.txt</code></td><td>Masih umum dipakai</td></tr>
+</tbody>
+</table></div>
+<blockquote>Hati-hati dengan perintah yang destruktif. Jika ragu, buat branch/cadangan dulu.</blockquote>
+<hr>
+<h2 id="6-melihat-objek-git">6. Melihat Objek Git</h2>
+<pre><code class="lang-bash">git show                    # detail commit terakhir
+git show &lt;commit-hash&gt;      # detail commit tertentu
+git blame file.txt          # siapa mengubah baris mana</code></pre>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li>Siklus: Untracked/Modified -> Staged (<code>git add</code>) -> Committed (<code>git commit</code>).</li>
+<li>Gunakan <code>status</code>, <code>diff</code>, <code>log</code> untuk memahami keadaan repo.</li>
+<li><code>.gitignore</code> mencegah file yang tidak perlu masuk repository.</li>
+<li><code>restore</code> dan <code>amend</code> membantu memperbaiki kesalahan; pahami efeknya.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Buat repo baru, tambahkan 2 file, stage, dan commit.</li>
+<li>Ubah satu file, lihat bedanya dengan <code>git diff</code>, lalu commit.</li>
+<li>Buat <code>.gitignore</code> untuk mengabaikan <code>*.log</code> dan folder <code>temp/</code>.</li>
+<li>Coba unstage file dengan <code>git restore --staged</code>.</li>
+</ol>
+<hr>
+<p><strong>Sebelumnya:</strong> <a href="02-instalasi-konfigurasi.html" target="_blank" rel="noopener">Bab 2 - Instalasi & Konfigurasi</a> | <strong>Selanjutnya:</strong> <a href="04-branching-merging.html" target="_blank" rel="noopener">Bab 4 - Branching & Merging</a></p></article>
+<footer>Materi Day 1 &bull; Git & GitHub CLI &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

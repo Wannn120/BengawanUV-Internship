@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sintaks dasar, variabel, tipe data, casting">
+<title>Bab 2 - Sintaks, Variabel, &amp; Tipe Data - Python Dasar</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">Py</div><div><h1>Python Dasar</h1><p>Materi Day 2</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-python.html"><strong>Bab 1</strong> Pengenalan Python &amp; Setup<small>Apa itu Python, instalasi, cara menjalankan</small></a>
+<a href="02-sintaks-variabel-tipe-data.html" class="active"><strong>Bab 2</strong> Sintaks, Variabel, &amp; Tipe Data<small>Sintaks dasar, variabel, tipe data, casting</small></a>
+<a href="03-operator-ekspresi.html"><strong>Bab 3</strong> Operator &amp; Ekspresi<small>Aritmatika, perbandingan, logika, precedence</small></a>
+<a href="04-input-output-string.html"><strong>Bab 4</strong> Input, Output, &amp; String<small>print, input, f-string, method string</small></a>
+<a href="05-struktur-data.html"><strong>Bab 5</strong> Struktur Data Dasar<small>List, tuple, set, dictionary</small></a>
+<a href="06-percabangan-perulangan.html"><strong>Bab 6</strong> Percabangan &amp; Perulangan<small>if/elif/else, for, while, break/continue</small></a>
+<a href="07-fungsi-prosedur.html"><strong>Bab 7</strong> Fungsi &amp; Prosedur<small>def, parameter, return, scope, lambda</small></a>
+<a href="08-best-practices-cheatsheet.html"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>PEP 8, error umum, referensi cepat</small></a>
+<a href="09-stack-queue.html"><strong>Bab 9</strong> Stack &amp; Queue<small>Stack LIFO, Queue FIFO, deque, Queue</small></a>
+<a href="10-modularitas.html"><strong>Bab 10</strong> Program Modular<small>Modul, import, package, struktur proyek</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p>﻿# Bab 2: Sintaks Dasar, Variabel, & Tipe Data</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Memahami sintaks dasar dan komentar Python</li>
+<li>Membuat dan menamai variabel dengan benar</li>
+<li>Mengenal tipe data dasar Python</li>
+<li>Melakukan pengecekan tipe dan konversi (casting)</li>
+</ul>
+<hr>
+<h2 id="1-komentar">1. Komentar</h2>
+<p>Komentar tidak dieksekusi oleh Python.</p>
+<pre><code class="lang-python"># Ini komentar satu baris
+
+x = 10  # komentar di akhir baris
+
+&quot;&quot;&quot;
+Ini docstring/multi-line string.
+Sering dipakai sebagai dokumentasi fungsi/class/modul.
+&quot;&quot;&quot;</code></pre>
+<hr>
+<h2 id="2-variabel">2. Variabel</h2>
+<p>Variabel adalah nama yang merujuk ke suatu nilai.</p>
+<pre><code class="lang-python">nama = &quot;Alya&quot;
+umur = 20
+tinggi = 165.5
+aktif = True
+
+print(nama)
+print(umur)</code></pre>
+<h3 id="aturan-penamaan-variabel">Aturan Penamaan Variabel</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Aturan</th><th>Valid</th><th>Tidak Valid</th></tr></thead>
+<tbody>
+<tr><td>Harus diawali huruf atau <code>_</code></td><td><code>nama</code>, <code>_nilai</code></td><td><code>1nama</code></td></tr>
+<tr><td>Hanya huruf, angka, <code>_</code></td><td><code>nilai_2</code></td><td><code>nilai-2</code></td></tr>
+<tr><td>Case-sensitive</td><td><code>umur</code> != <code>Umur</code></td><td>-</td></tr>
+<tr><td>Tidak boleh keyword Python</td><td><code>total</code></td><td><code>class</code>, <code>for</code>, <code>if</code></td></tr>
+</tbody>
+</table></div>
+<p>Konvensi PEP 8: gunakan <code>snake_case</code> untuk variabel dan fungsi: <code>nama_lengkap</code>, <code>total_harga</code>.</p>
+<h3 id="assignment">Assignment</h3>
+<pre><code class="lang-python">x = 5
+x = 10          # nilai baru menimpa nilai lama
+
+a, b, c = 1, 2, 3       # multiple assignment
+x = y = z = 0            # satu nilai ke beberapa variabel</code></pre>
+<hr>
+<figure class="img-figure"><img src="assets/img/data-types.svg" alt="Peta tipe data dasar Python"><figcaption>Peta tipe data dasar Python</figcaption></figure>
+<h2 id="3-tipe-data-dasar">3. Tipe Data Dasar</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Tipe</th><th>Contoh</th><th>Keterangan</th></tr></thead>
+<tbody>
+<tr><td><code>int</code></td><td><code>10</code>, <code>-3</code>, <code>0</code></td><td>Bilangan bulat</td></tr>
+<tr><td><code>float</code></td><td><code>3.14</code>, <code>-0.5</code>, <code>2.0</code></td><td>Bilangan desimal</td></tr>
+<tr><td><code>str</code></td><td><code>&quot;halo&quot;</code>, <code>&#x27;Python&#x27;</code></td><td>Teks/string</td></tr>
+<tr><td><code>bool</code></td><td><code>True</code>, <code>False</code></td><td>Boolean</td></tr>
+<tr><td><code>NoneType</code></td><td><code>None</code></td><td>Tidak ada nilai / kosong</td></tr>
+</tbody>
+</table></div>
+<pre><code class="lang-python">umur = 21            # int
+harga = 19.99        # float
+nama = &quot;Budi&quot;        # str
+lulus = True         # bool
+alamat = None        # NoneType</code></pre>
+<h3 id="cek-tipe-data">Cek Tipe Data</h3>
+<pre><code class="lang-python">print(type(umur))    # &lt;class &#x27;int&#x27;&gt;
+print(type(harga))   # &lt;class &#x27;float&#x27;&gt;
+print(type(nama))    # &lt;class &#x27;str&#x27;&gt;
+print(type(lulus))   # &lt;class &#x27;bool&#x27;&gt;
+print(type(alamat))  # &lt;class &#x27;NoneType&#x27;&gt;</code></pre>
+<hr>
+<h2 id="4-string-dasar">4. String Dasar</h2>
+<pre><code class="lang-python">s1 = &#x27;Halo&#x27;
+s2 = &quot;Dunia&quot;
+s3 = &quot;&quot;&quot;Teks
+multi baris&quot;&quot;&quot;
+
+print(s1 + &quot; &quot; + s2)     # Halo Dunia
+print(s1 * 3)             # HaloHaloHalo
+print(len(s2))            # 5
+print(s2[0])              # D
+print(s2[-1])             # a
+print(s2[1:4])            # uni</code></pre>
+<p>String bersifat <strong>immutable</strong>: karakter di dalamnya tidak bisa diubah langsung.</p>
+<pre><code class="lang-python"># s2[0] = &#x27;d&#x27;  # Error: &#x27;str&#x27; object does not support item assignment
+s2 = &quot;dunia&quot;    # OK: buat string baru</code></pre>
+<hr>
+<h2 id="5-boolean-dan-nilai-truthy-falsy">5. Boolean dan Nilai Truthy/Falsy</h2>
+<p><code>bool</code> hanya <code>True</code> atau <code>False</code> (huruf besar di awal).</p>
+<p>Nilai yang dianggap <strong>Falsy</strong> di Python:</p>
+<ul>
+<li><code>False</code>, <code>None</code></li>
+<li><code>0</code>, <code>0.0</code>, <code>0j</code></li>
+<li><code>&quot;&quot;</code>, <code>[]</code>, <code>()</code>, <code>{}</code>, <code>set()</code></li>
+</ul>
+<p>Sisanya umumnya <strong>Truthy</strong>.</p>
+<pre><code class="lang-python">print(bool(0))        # False
+print(bool(1))        # True
+print(bool(&quot;&quot;))       # False
+print(bool(&quot;hello&quot;))  # True
+print(bool([]))       # False</code></pre>
+<hr>
+<h2 id="6-type-casting-konversi-tipe">6. Type Casting (Konversi Tipe)</h2>
+<pre><code class="lang-python"># ke int
+int(&quot;10&quot;)      # 10
+int(3.9)       # 3 (dipotong, bukan dibulatkan)
+int(True)      # 1
+
+# ke float
+float(&quot;3.14&quot;)  # 3.14
+float(5)       # 5.0
+
+# ke str
+str(100)       # &quot;100&quot;
+str(True)      # &quot;True&quot;
+
+# ke bool
+bool(1)        # True
+bool(0)        # False</code></pre>
+<p>Hati-hati dengan konversi yang tidak valid:</p>
+<pre><code class="lang-python"># int(&quot;abc&quot;)    # ValueError
+# int(&quot;3.14&quot;)   # ValueError - konversi ke float dulu: int(float(&quot;3.14&quot;))</code></pre>
+<hr>
+<h2 id="7-dynamic-typing">7. Dynamic Typing</h2>
+<p>Python bersifat dynamically typed: variabel bisa menunjuk ke nilai bertipe berbeda.</p>
+<pre><code class="lang-python">x = 10       # int
+print(type(x))
+x = &quot;sepuluh&quot;  # sekarang str
+print(type(x))</code></pre>
+<p>Ini fleksibel, tapi butuh disiplin agar kode mudah dipahami.</p>
+<hr>
+<h2 id="8-none">8. None</h2>
+<p><code>None</code> merepresentasikan "tidak ada nilai". Sering dipakai sebagai nilai default atau penanda.</p>
+<pre><code class="lang-python">hasil = None
+
+if hasil is None:
+    print(&quot;Belum ada hasil&quot;)</code></pre>
+<p>Gunakan <code>is None</code> / <code>is not None</code>, bukan <code>== None</code>.</p>
+<hr>
+<h2 id="9-contoh-program-kecil">9. Contoh Program Kecil</h2>
+<pre><code class="lang-python"># data_mahasiswa.py
+nama = &quot;Sinta&quot;
+umur = 20
+ipk = 3.75
+aktif = True
+
+print(&quot;Nama:&quot;, nama)
+print(&quot;Tipe nama:&quot;, type(nama))
+print(&quot;Umur:&quot;, umur, &quot;| Tipe:&quot;, type(umur))
+print(&quot;IPK:&quot;, ipk, &quot;| Tipe:&quot;, type(ipk))
+print(&quot;Aktif:&quot;, aktif, &quot;| Tipe:&quot;, type(aktif))
+
+# casting
+umur_str = str(umur)
+print(&quot;Umur sebagai string:&quot;, umur_str, type(umur_str))</code></pre>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li>Variabel menyimpan referensi ke nilai; Python dynamically typed.</li>
+<li>Tipe dasar utama: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, <code>NoneType</code>.</li>
+<li>Gunakan <code>type()</code> untuk cek tipe, dan <code>int()/float()/str()/bool()</code> untuk casting.</li>
+<li>Pahami truthy/falsy dan gunakan <code>is None</code> untuk pengecekan <code>None</code>.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Buat variabel untuk nama, umur, tinggi, dan status mahasiswa. Tampilkan nilai dan tipenya.</li>
+<li>Coba konversi <code>&quot;25&quot;</code> ke <code>int</code>, <code>3.7</code> ke <code>int</code>, dan <code>0</code> ke <code>bool</code>.</li>
+<li>Apa hasil <code>bool(&quot;&quot;)</code>, <code>bool(&quot;0&quot;)</code>, dan <code>bool([])</code>? Jelaskan.</li>
+</ol>
+<hr>
+<p><strong>Sebelumnya:</strong> <a href="01-pengenalan-python.html" target="_blank" rel="noopener">Bab 1 - Pengenalan Python</a> | <strong>Selanjutnya:</strong> <a href="03-operator-ekspresi.html" target="_blank" rel="noopener">Bab 3 - Operator & Ekspresi</a></p></article>
+<footer>Materi Day 2 &bull; Python Dasar &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

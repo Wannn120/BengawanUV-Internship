@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="print, input, f-string, method string">
+<title>Bab 4 - Input, Output, &amp; String - Python Dasar</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">Py</div><div><h1>Python Dasar</h1><p>Materi Day 2</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-python.html"><strong>Bab 1</strong> Pengenalan Python &amp; Setup<small>Apa itu Python, instalasi, cara menjalankan</small></a>
+<a href="02-sintaks-variabel-tipe-data.html"><strong>Bab 2</strong> Sintaks, Variabel, &amp; Tipe Data<small>Sintaks dasar, variabel, tipe data, casting</small></a>
+<a href="03-operator-ekspresi.html"><strong>Bab 3</strong> Operator &amp; Ekspresi<small>Aritmatika, perbandingan, logika, precedence</small></a>
+<a href="04-input-output-string.html" class="active"><strong>Bab 4</strong> Input, Output, &amp; String<small>print, input, f-string, method string</small></a>
+<a href="05-struktur-data.html"><strong>Bab 5</strong> Struktur Data Dasar<small>List, tuple, set, dictionary</small></a>
+<a href="06-percabangan-perulangan.html"><strong>Bab 6</strong> Percabangan &amp; Perulangan<small>if/elif/else, for, while, break/continue</small></a>
+<a href="07-fungsi-prosedur.html"><strong>Bab 7</strong> Fungsi &amp; Prosedur<small>def, parameter, return, scope, lambda</small></a>
+<a href="08-best-practices-cheatsheet.html"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>PEP 8, error umum, referensi cepat</small></a>
+<a href="09-stack-queue.html"><strong>Bab 9</strong> Stack &amp; Queue<small>Stack LIFO, Queue FIFO, deque, Queue</small></a>
+<a href="10-modularitas.html"><strong>Bab 10</strong> Program Modular<small>Modul, import, package, struktur proyek</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p>﻿# Bab 4: Input, Output, & String</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Menampilkan output dengan <code>print()</code></li>
+<li>Menerima input dari user dengan <code>input()</code></li>
+<li>Memformat string dengan f-string dan metode lain</li>
+<li>Memanipulasi string dengan method umum</li>
+</ul>
+<hr>
+<h2 id="1-output-dengan-print">1. Output dengan <code>print()</code></h2>
+<pre><code class="lang-python">print(&quot;Halo&quot;)
+print(&quot;Halo&quot;, &quot;Dunia&quot;)          # default dipisah spasi
+print(&quot;Halo&quot;, &quot;Dunia&quot;, sep=&quot;-&quot;) # Halo-Dunia
+print(&quot;Baris 1&quot;, end=&quot; &quot;)
+print(&quot;Baris 2&quot;)                 # Baris 1 Baris 2
+print()                          # baris kosong</code></pre>
+<p>Parameter penting:</p>
+<ul>
+<li><code>sep</code>: pemisah antar argumen (default spasi)</li>
+<li><code>end</code>: akhiran (default newline <code>\n</code>)</li>
+</ul>
+<hr>
+<h2 id="2-input-dengan-input">2. Input dengan <code>input()</code></h2>
+<p><code>input()</code> selalu mengembalikan <strong>string</strong>.</p>
+<pre><code class="lang-python">nama = input(&quot;Masukkan nama: &quot;)
+print(&quot;Halo,&quot;, nama)</code></pre>
+<p>Konversi jika butuh angka:</p>
+<pre><code class="lang-python">umur = input(&quot;Umur: &quot;)        # &quot;20&quot; (string)
+umur = int(umur)              # 20 (int)
+
+# atau satu baris
+harga = float(input(&quot;Harga: &quot;))</code></pre>
+<p>Validasi sederhana:</p>
+<pre><code class="lang-python">nilai_str = input(&quot;Nilai: &quot;)
+if nilai_str.isdigit():
+    nilai = int(nilai_str)
+    print(&quot;Nilai:&quot;, nilai)
+else:
+    print(&quot;Input harus angka bulat positif&quot;)</code></pre>
+<hr>
+<h2 id="3-string-formatting">3. String Formatting</h2>
+<h3 id="f-string-direkomendasikan-python-3-6">F-string (Direkomendasikan, Python 3.6+)</h3>
+<pre><code class="lang-python">nama = &quot;Alya&quot;
+umur = 20
+ipk = 3.756
+
+print(f&quot;Nama: {nama}&quot;)
+print(f&quot;Umur: {umur} tahun&quot;)
+print(f&quot;IPK: {ipk:.2f}&quot;)          # 2 angka desimal
+print(f&quot;Total: {1000000:,}&quot;)      # pemisah ribuan: 1,000,000
+print(f&quot;{&#x27;kiri&#x27;:&lt;10}|&quot;)           # rata kiri
+print(f&quot;{&#x27;kanan&#x27;:&gt;10}|&quot;)          # rata kanan
+print(f&quot;{&#x27;tengah&#x27;:^10}|&quot;)         # rata tengah</code></pre>
+<p>Ekspresi di dalam f-string:</p>
+<pre><code class="lang-python">a, b = 5, 3
+print(f&quot;{a} + {b} = {a + b}&quot;)</code></pre>
+<h3 id="str-format"><code>str.format()</code></h3>
+<pre><code class="lang-python">print(&quot;Nama: {}, Umur: {}&quot;.format(&quot;Budi&quot;, 21))
+print(&quot;Nama: {n}, Umur: {u}&quot;.format(n=&quot;Budi&quot;, u=21))
+print(&quot;Pi: {:.3f}&quot;.format(3.14159))</code></pre>
+<h3 id="formatting-gaya-lama">% Formatting (Gaya Lama)</h3>
+<pre><code class="lang-python">print(&quot;Nama: %s, Umur: %d&quot; % (&quot;Budi&quot;, 21))</code></pre>
+<blockquote>Gunakan f-string untuk kode baru: lebih ringkas dan mudah dibaca.</blockquote>
+<hr>
+<h2 id="4-escape-characters">4. Escape Characters</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Escape</th><th>Arti</th></tr></thead>
+<tbody>
+<tr><td><code>\n</code></td><td>Newline</td></tr>
+<tr><td><code>\t</code></td><td>Tab</td></tr>
+<tr><td><code>\\</code></td><td>Backslash</td></tr>
+<tr><td><code>\&#x27;</code></td><td>Single quote</td></tr>
+<tr><td><code>\&quot;</code></td><td>Double quote</td></tr>
+</tbody>
+</table></div>
+<pre><code class="lang-python">print(&quot;Baris 1\nBaris 2&quot;)
+print(&quot;Kol1\tKol2&quot;)
+print(&quot;Path: C:\\Users\\Nama&quot;)  # Windows path</code></pre>
+<p>Raw string (berguna untuk regex/path pattern):</p>
+<pre><code class="lang-python">print(r&quot;C:\Users\Nama\folder&quot;)  # backslash tidak di-escape</code></pre>
+<hr>
+<h2 id="5-method-string-umum">5. Method String Umum</h2>
+<pre><code class="lang-python">s = &quot;  Belajar Python  &quot;
+
+print(s.strip())        # &quot;Belajar Python&quot;
+print(s.lower())        # &quot;  belajar python  &quot;
+print(s.upper())        # &quot;  BELAJAR PYTHON  &quot;
+print(s.replace(&quot;Python&quot;, &quot;Git&quot;))  # &quot;  Belajar Git  &quot;
+print(s.split())        # [&#x27;Belajar&#x27;, &#x27;Python&#x27;]
+print(&quot;-&quot;.join([&quot;a&quot;,&quot;b&quot;,&quot;c&quot;]))     # &quot;a-b-c&quot;
+print(&quot;python&quot;.startswith(&quot;py&quot;))   # True
+print(&quot;python&quot;.endswith(&quot;on&quot;))     # True
+print(&quot;python&quot;.find(&quot;th&quot;))         # 2
+print(&quot;python&quot;.find(&quot;x&quot;))          # -1
+print(&quot;python&quot;.count(&quot;o&quot;))         # 1</code></pre>
+<h3 id="cek-isi-string">Cek Isi String</h3>
+<pre><code class="lang-python">print(&quot;123&quot;.isdigit())   # True
+print(&quot;abc&quot;.isalpha())   # True
+print(&quot;abc123&quot;.isalnum())# True
+print(&quot;   &quot;.isspace())   # True</code></pre>
+<hr>
+<h2 id="6-slicing-dan-indexing">6. Slicing dan Indexing</h2>
+<pre><code class="lang-python">teks = &quot;Python&quot;
+#        P  y  t  h  o  n
+#        0  1  2  3  4  5
+#       -6 -5 -4 -3 -2 -1
+
+print(teks[0])      # P
+print(teks[-1])     # n
+print(teks[0:2])    # Py
+print(teks[2:])     # thon
+print(teks[:4])     # Pyth
+print(teks[::2])    # Pto
+print(teks[::-1])   # nohtyP (reverse)</code></pre>
+<hr>
+<h2 id="7-contoh-program">7. Contoh Program</h2>
+<pre><code class="lang-python"># biodata.py
+nama = input(&quot;Nama: &quot;).strip().title()
+tahun_lahir = int(input(&quot;Tahun lahir: &quot;))
+tahun_ini = 2026
+umur = tahun_ini - tahun_lahir
+
+print(f&quot;\nHalo, {nama}!&quot;)
+print(f&quot;Perkiraan umur kamu: {umur} tahun&quot;)
+
+if nama.lower().startswith(&quot;a&quot;):
+    print(&quot;Nama kamu diawali huruf A.&quot;)</code></pre>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li><code>print()</code> menampilkan output; <code>input()</code> membaca input sebagai string.</li>
+<li>F-string adalah cara format modern dan paling nyaman.</li>
+<li>String punya banyak method: <code>strip</code>, <code>lower</code>, <code>upper</code>, <code>split</code>, <code>join</code>, <code>replace</code>, <code>find</code>.</li>
+<li>String immutable; slicing membuat string baru.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Minta nama dan dua angka dari user, tampilkan hasil penjumlahan dengan f-string.</li>
+<li>Ambil string <code>&quot;Belajar Python Dasar&quot;</code>, tampilkan versi upper, lower, dan jumlah kata.</li>
+<li>Format harga <code>1250000</code> menjadi <code>Rp 1,250,000</code>.</li>
+</ol>
+<hr>
+<p><strong>Sebelumnya:</strong> <a href="03-operator-ekspresi.html" target="_blank" rel="noopener">Bab 3 - Operator & Ekspresi</a> | <strong>Selanjutnya:</strong> <a href="05-struktur-data.html" target="_blank" rel="noopener">Bab 5 - Struktur Data Dasar</a></p></article>
+<footer>Materi Day 2 &bull; Python Dasar &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

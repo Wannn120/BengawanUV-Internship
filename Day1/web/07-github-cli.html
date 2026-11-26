@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Perintah gh untuk repo, issue, PR, Actions">
+<title>Bab 7 - GitHub CLI (gh) - Git & GitHub CLI</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">G</div><div><h1>Git & GitHub CLI</h1><p>Materi Day 1</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-git.html"><strong>Bab 1</strong> Pengenalan Git &amp; Version Control<small>Memahami VCS, sejarah Git, dan cara kerjanya</small></a>
+<a href="02-instalasi-konfigurasi.html"><strong>Bab 2</strong> Instalasi &amp; Konfigurasi Awal<small>Install Git/GH CLI dan konfigurasi awal</small></a>
+<a href="03-dasar-git.html"><strong>Bab 3</strong> Dasar-dasar Git<small>Init, add, commit, status, log, diff</small></a>
+<a href="04-branching-merging.html"><strong>Bab 4</strong> Branching &amp; Merging<small>Branch, merge, conflict, rebase, stash</small></a>
+<a href="05-remote-repository.html"><strong>Bab 5</strong> Remote Repository<small>Remote, clone, fetch, pull, push, tag</small></a>
+<a href="06-github-workflow.html"><strong>Bab 6</strong> GitHub Workflow<small>Issue, Pull Request, review, kolaborasi</small></a>
+<a href="07-github-cli.html" class="active"><strong>Bab 7</strong> GitHub CLI (gh)<small>Perintah gh untuk repo, issue, PR, Actions</small></a>
+<a href="08-best-practices-cheatsheet.html"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>Praktik baik dan referensi cepat</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p>﻿# Bab 7: GitHub CLI (<code>gh</code>)</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Memahami apa itu GitHub CLI dan manfaatnya</li>
+<li>Mengautentikasi dan mengonfigurasi <code>gh</code></li>
+<li>Mengelola repository, issue, PR, dan workflow dari terminal</li>
+<li>Menggunakan fitur lanjutan: API, alias, extension</li>
+</ul>
+<hr>
+<h2 id="1-apa-itu-github-cli">1. Apa itu GitHub CLI?</h2>
+<p><strong>GitHub CLI (<code>gh</code>)</strong> adalah tool resmi GitHub untuk berinteraksi dengan GitHub dari terminal. Anda bisa membuat PR, review, mengelola issue, melihat Actions, dan lain-lain tanpa membuka browser.</p>
+<pre><code class="lang-bash">gh --version
+gh --help</code></pre>
+<p>Manfaat:</p>
+<ul>
+<li>Lebih cepat untuk workflow harian</li>
+<li>Mudah di-script/otomasi</li>
+<li>Terintegrasi dengan git di repo lokal</li>
+</ul>
+<hr>
+<h2 id="2-autentikasi">2. Autentikasi</h2>
+<pre><code class="lang-bash"># Login interaktif
+gh auth login
+
+# Cek akun aktif
+gh auth status
+
+# Login ke GitHub Enterprise
+gh auth login --hostname github.example.com
+
+# Logout
+gh auth logout
+
+# Refresh scope token
+gh auth refresh -s read:org,repo</code></pre>
+<p>Saat login, pilih host, protokol (HTTPS/SSH), dan metode (browser/token).</p>
+<h3 id="environment-variables">Environment Variables</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Variable</th><th>Fungsi</th></tr></thead>
+<tbody>
+<tr><td><code>GH_TOKEN</code> / <code>GITHUB_TOKEN</code></td><td>Token autentikasi (otomasi/CI)</td></tr>
+<tr><td><code>GH_HOST</code></td><td>Default GitHub host</td></tr>
+<tr><td><code>GH_EDITOR</code></td><td>Editor untuk gh</td></tr>
+<tr><td><code>GH_PROMPT_DISABLED</code></td><td>Non-interactive mode</td></tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="3-konfigurasi">3. Konfigurasi</h2>
+<pre><code class="lang-bash">gh config list
+gh config get editor
+gh config set editor &quot;code --wait&quot;
+gh config set git_protocol ssh
+gh config set prompt enabled</code></pre>
+<hr>
+<h2 id="4-repository-gh-repo">4. Repository (<code>gh repo</code>)</h2>
+<pre><code class="lang-bash"># Membuat repo baru
+gh repo create nama-repo --public --source=. --remote=origin --push
+gh repo create nama-repo --private
+
+# Clone
+gh repo clone owner/repo
+gh repo clone owner/repo folder-lokal
+
+# Lihat repo di browser
+gh repo view
+gh repo view owner/repo --web
+
+# Fork
+gh repo fork owner/repo --clone
+
+# List repo
+gh repo list
+gh repo list owner --limit 20
+
+# Edit metadata
+gh repo edit --description &quot;Deskripsi baru&quot; --visibility public
+
+# Archive/delete (hati-hati)
+gh repo archive owner/repo
+gh repo delete owner/repo --yes</code></pre>
+<hr>
+<h2 id="5-issue-gh-issue">5. Issue (<code>gh issue</code>)</h2>
+<pre><code class="lang-bash"># List issue
+gh issue list
+gh issue list --state open --label bug --assignee @me
+
+# Lihat detail
+gh issue view 123
+gh issue view 123 --web
+gh issue view 123 --comments
+
+# Buat issue
+gh issue create --title &quot;Bug: login gagal&quot; --body &quot;Langkah reproduksi...&quot; --label bug --assignee @me
+
+# Buat interaktif
+gh issue create
+
+# Edit
+gh issue edit 123 --title &quot;Judul baru&quot; --add-label &quot;priority:high&quot;
+
+# Comment
+gh issue comment 123 --body &quot;Saya sedang investigasi.&quot;
+
+# Close / reopen
+gh issue close 123
+gh issue reopen 123
+
+# Status issue milik Anda
+gh issue status</code></pre>
+<hr>
+<h2 id="6-pull-request-gh-pr">6. Pull Request (<code>gh pr</code>)</h2>
+<pre><code class="lang-bash"># List PR
+gh pr list
+gh pr list --state open --author @me
+
+# Lihat detail
+gh pr view 45
+gh pr view 45 --web
+gh pr view 45 --comments
+
+# Buat PR
+gh pr create --title &quot;feat: tambah profil&quot; --body &quot;Closes #45&quot; --base main --head fitur/profil
+gh pr create --fill           # ambil judul/body dari commit
+gh pr create --web            # buka form di browser
+
+# Checkout PR lokal
+gh pr checkout 45
+
+# Diff PR
+gh pr diff 45
+
+# Review
+gh pr review 45 --approve
+gh pr review 45 --request-changes --body &quot;Perlu perbaiki validasi&quot;
+gh pr review 45 --comment --body &quot;LGTM dengan catatan kecil&quot;
+
+# Merge
+gh pr merge 45 --merge
+gh pr merge 45 --squash --delete-branch
+gh pr merge 45 --rebase
+
+# Cek CI/status
+gh pr checks 45
+
+# Close/reopen
+gh pr close 45
+gh pr reopen 45
+
+# Status PR Anda
+gh pr status</code></pre>
+<hr>
+<h2 id="7-github-actions-gh-run-gh-workflow">7. GitHub Actions (<code>gh run</code>, <code>gh workflow</code>)</h2>
+<pre><code class="lang-bash"># List workflow
+gh workflow list
+
+# Lihat workflow
+gh workflow view ci.yml
+
+# Jalankan workflow (jika punya workflow_dispatch)
+gh workflow run ci.yml
+gh workflow run ci.yml -f environment=production
+
+# Enable/disable
+gh workflow enable ci.yml
+gh workflow disable ci.yml
+
+# List run
+gh run list
+gh run list --workflow ci.yml --branch main
+
+# Lihat detail run
+gh run view 123456789
+gh run view 123456789 --log
+gh run view 123456789 --web
+
+# Watch run sampai selesai
+gh run watch 123456789
+
+# Rerun
+gh run rerun 123456789
+gh run rerun 123456789 --failed</code></pre>
+<hr>
+<h2 id="8-perintah-berguna-lainnya">8. Perintah Berguna Lainnya</h2>
+<h3 id="gh-api-panggil-github-api"><code>gh api</code> - Panggil GitHub API</h3>
+<pre><code class="lang-bash">gh api user
+gh api repos/owner/repo/issues --jq &#x27;.[].title&#x27;
+gh api -X POST repos/owner/repo/issues -f title=&quot;Bug&quot; -f body=&quot;Deskripsi&quot;</code></pre>
+<h3 id="gh-gist"><code>gh gist</code></h3>
+<pre><code class="lang-bash">gh gist create file.txt --public
+gh gist list
+gh gist view &lt;id&gt;</code></pre>
+<h3 id="gh-release"><code>gh release</code></h3>
+<pre><code class="lang-bash">gh release list
+gh release create v1.0.0 --title &quot;v1.0.0&quot; --notes &quot;Rilis pertama&quot;
+gh release upload v1.0.0 ./dist/app.zip
+gh release view v1.0.0 --web</code></pre>
+<h3 id="gh-alias"><code>gh alias</code></h3>
+<pre><code class="lang-bash">gh alias set prs &#x27;pr list --author @me --state open&#x27;
+gh alias set co &#x27;pr checkout&#x27;
+gh alias list
+gh prs</code></pre>
+<h3 id="gh-extension"><code>gh extension</code></h3>
+<pre><code class="lang-bash">gh extension list
+gh extension install owner/gh-extension
+gh extension upgrade --all</code></pre>
+<h3 id="gh-search"><code>gh search</code></h3>
+<pre><code class="lang-bash">gh search repos &quot;machine learning&quot; --language python --limit 10
+gh search issues &quot;bug login&quot; --repo owner/repo --state open
+gh search prs &quot;fix&quot; --author @me</code></pre>
+<h3 id="gh-ssh-key-dan-gh-gpg-key"><code>gh ssh-key</code> dan <code>gh gpg-key</code></h3>
+<pre><code class="lang-bash">gh ssh-key list
+gh ssh-key add ~/.ssh/id_ed25519.pub --title &quot;Laptop&quot;
+gh gpg-key list</code></pre>
+<hr>
+<h2 id="9-contoh-alur-kerja-harian-dengan-gh">9. Contoh Alur Kerja Harian dengan <code>gh</code></h2>
+<pre><code class="lang-bash"># 1. Sinkronkan main
+git switch main
+git pull
+
+# 2. Buat branch
+git switch -c fitur/notifikasi
+
+# 3. Kerja dan commit
+git add .
+git commit -m &quot;feat: tambah notifikasi email&quot;
+
+# 4. Push dan buat PR
+git push -u origin fitur/notifikasi
+gh pr create --fill --base main
+
+# 5. Cek status PR &amp; CI
+gh pr status
+gh pr checks
+
+# 6. Setelah review, merge
+gh pr merge --squash --delete-branch
+
+# 7. Bersihkan lokal
+git switch main
+git pull</code></pre>
+<hr>
+<h2 id="10-referensi-cepat-gh">10. Referensi Cepat <code>gh</code></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Area</th><th>Perintah</th><th>Fungsi</th></tr></thead>
+<tbody>
+<tr><td>Auth</td><td><code>gh auth login</code></td><td>Login ke GitHub</td></tr>
+<tr><td>Auth</td><td><code>gh auth status</code></td><td>Cek status login</td></tr>
+<tr><td>Repo</td><td><code>gh repo clone owner/repo</code></td><td>Clone repo</td></tr>
+<tr><td>Repo</td><td><code>gh repo create</code></td><td>Buat repo</td></tr>
+<tr><td>Repo</td><td><code>gh repo view --web</code></td><td>Buka repo di browser</td></tr>
+<tr><td>Issue</td><td><code>gh issue list</code></td><td>Daftar issue</td></tr>
+<tr><td>Issue</td><td><code>gh issue create</code></td><td>Buat issue</td></tr>
+<tr><td>PR</td><td><code>gh pr create --fill</code></td><td>Buat PR dari commit</td></tr>
+<tr><td>PR</td><td><code>gh pr checkout 123</code></td><td>Checkout PR</td></tr>
+<tr><td>PR</td><td><code>gh pr merge --squash</code></td><td>Merge PR</td></tr>
+<tr><td>Actions</td><td><code>gh run list</code></td><td>Lihat workflow runs</td></tr>
+<tr><td>Actions</td><td><code>gh run watch &lt;id&gt;</code></td><td>Pantau run</td></tr>
+<tr><td>API</td><td><code>gh api &lt;endpoint&gt;</code></td><td>Panggil GitHub API</td></tr>
+<tr><td>Alias</td><td><code>gh alias set</code></td><td>Buat shortcut</td></tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li><code>gh</code> membawa alur GitHub ke terminal: repo, issue, PR, Actions, release, dll.</li>
+<li>Autentikasi dengan <code>gh auth login</code>; cek dengan <code>gh auth status</code>.</li>
+<li>Gunakan <code>gh pr create</code>, <code>gh pr checks</code>, <code>gh pr merge</code> untuk alur PR end-to-end.</li>
+<li><code>gh api</code> dan <code>gh alias</code> membuat <code>gh</code> fleksibel untuk otomasi.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Login dengan <code>gh auth login</code> dan cek <code>gh auth status</code>.</li>
+<li>Buat repo test dengan <code>gh repo create</code>.</li>
+<li>Buat issue dan PR dari terminal.</li>
+<li>Lihat workflow run dengan <code>gh run list</code> di repo yang punya Actions.</li>
+</ol>
+<hr>
+<p><strong>Sebelumnya:</strong> <a href="06-github-workflow.html" target="_blank" rel="noopener">Bab 6 - GitHub Workflow</a> | <strong>Selanjutnya:</strong> <a href="08-best-practices-cheatsheet.html" target="_blank" rel="noopener">Bab 8 - Best Practices & Cheatsheet</a></p></article>
+<footer>Materi Day 1 &bull; Git & GitHub CLI &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

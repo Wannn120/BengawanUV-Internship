@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Stack LIFO, Queue FIFO, deque, Queue">
+<title>Bab 9 - Stack &amp; Queue - Python Dasar</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">Py</div><div><h1>Python Dasar</h1><p>Materi Day 2</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-python.html"><strong>Bab 1</strong> Pengenalan Python &amp; Setup<small>Apa itu Python, instalasi, cara menjalankan</small></a>
+<a href="02-sintaks-variabel-tipe-data.html"><strong>Bab 2</strong> Sintaks, Variabel, &amp; Tipe Data<small>Sintaks dasar, variabel, tipe data, casting</small></a>
+<a href="03-operator-ekspresi.html"><strong>Bab 3</strong> Operator &amp; Ekspresi<small>Aritmatika, perbandingan, logika, precedence</small></a>
+<a href="04-input-output-string.html"><strong>Bab 4</strong> Input, Output, &amp; String<small>print, input, f-string, method string</small></a>
+<a href="05-struktur-data.html"><strong>Bab 5</strong> Struktur Data Dasar<small>List, tuple, set, dictionary</small></a>
+<a href="06-percabangan-perulangan.html"><strong>Bab 6</strong> Percabangan &amp; Perulangan<small>if/elif/else, for, while, break/continue</small></a>
+<a href="07-fungsi-prosedur.html"><strong>Bab 7</strong> Fungsi &amp; Prosedur<small>def, parameter, return, scope, lambda</small></a>
+<a href="08-best-practices-cheatsheet.html"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>PEP 8, error umum, referensi cepat</small></a>
+<a href="09-stack-queue.html" class="active"><strong>Bab 9</strong> Stack &amp; Queue<small>Stack LIFO, Queue FIFO, deque, Queue</small></a>
+<a href="10-modularitas.html"><strong>Bab 10</strong> Program Modular<small>Modul, import, package, struktur proyek</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p>﻿# Bab 9: Stack & Queue</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Memahami konsep struktur data Stack (LIFO) dan Queue (FIFO)</li>
+<li>Mengimplementasikan Stack di Python dengan <code>list</code> dan <code>collections.deque</code></li>
+<li>Mengimplementasikan Queue di Python dengan <code>collections.deque</code> dan <code>queue.Queue</code></li>
+<li>Memilih struktur data yang tepat berdasarkan kebutuhan</li>
+</ul>
+<hr>
+<figure class="img-figure"><img src="assets/img/stack-queue.svg" alt="Ilustrasi Stack LIFO dan Queue FIFO"><figcaption>Ilustrasi Stack (LIFO) dan Queue (FIFO)</figcaption></figure>
+<h2 id="1-konsep-stack-dan-queue">1. Konsep Stack dan Queue</h2>
+<p><strong>Stack</strong> dan <strong>Queue</strong> adalah struktur data linear yang mengatur urutan masuk/keluar data.</p>
+<div class="table-wrap"><table><thead><tr><th>Aspek</th><th>Stack</th><th>Queue</th></tr></thead>
+<tbody>
+<tr><td><strong>Prinsip</strong></td><td>LIFO (Last In, First Out)</td><td>FIFO (First In, First Out)</td></tr>
+<tr><td><strong>Masuk</strong></td><td>Push (ke atas/top)</td><td>Enqueue (ke belakang/rear)</td></tr>
+<tr><td><strong>Keluar</strong></td><td>Pop (dari atas/top)</td><td>Dequeue (dari depan/front)</td></tr>
+<tr><td><strong>Lihat elemen teratas/terdepan</strong></td><td>Peek/Top</td><td>Front/Peek</td></tr>
+<tr><td><strong>Analogi</strong></td><td>Tumpukan piring, tombol Undo</td><td>Antrian loket, printer queue</td></tr>
+</tbody>
+</table></div>
+<pre><code class="lang-text">STACK (LIFO)                    QUEUE (FIFO)
+
+   push -&gt; [ D ] &lt;- pop         enqueue -&gt; [ D ][ C ][ B ][ A ] -&gt; dequeue
+           [ C ]                           rear              front
+           [ B ]
+           [ A ]
+          bottom</code></pre>
+<hr>
+<h2 id="2-stack">2. Stack</h2>
+<h3 id="2-1-stack-dengan-list">2.1 Stack dengan <code>list</code></h3>
+<p><code>list</code> Python mendukung operasi stack secara efisien di ujung kanan dengan <code>append()</code> dan <code>pop()</code>.</p>
+<pre><code class="lang-python">stack = []
+
+# Push
+stack.append(&quot;A&quot;)
+stack.append(&quot;B&quot;)
+stack.append(&quot;C&quot;)
+print(stack)        # [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;]
+
+# Peek (lihat top)
+top = stack[-1]
+print(top)          # C
+
+# Pop
+item = stack.pop()
+print(item)         # C
+print(stack)        # [&#x27;A&#x27;, &#x27;B&#x27;]
+
+# Cek kosong
+print(len(stack) == 0)   # False
+print(not stack)         # False (idiom Python)</code></pre>
+<blockquote><strong>Penting:</strong> Gunakan <code>append()</code>/<code>pop()</code> di ujung <strong>kanan</strong>. Hindari <code>insert(0, x)</code>/<code>pop(0)</code> untuk stack karena itu operasi O(n).</blockquote>
+<h3 id="2-2-stack-dengan-collections-deque">2.2 Stack dengan <code>collections.deque</code></h3>
+<p><code>deque</code> (double-ended queue) juga efisien untuk stack dan secara eksplisit thread-safe untuk operasi tertentu.</p>
+<pre><code class="lang-python">from collections import deque
+
+stack = deque()
+stack.append(&quot;halaman-1&quot;)
+stack.append(&quot;halaman-2&quot;)
+stack.append(&quot;halaman-3&quot;)
+
+print(stack.pop())    # halaman-3
+print(stack[-1])      # halaman-2</code></pre>
+<h3 id="2-3-contoh-stack-validasi-kurung">2.3 Contoh Stack: Validasi Kurung</h3>
+<pre><code class="lang-python">def kurung_seimbang(teks):
+    &quot;&quot;&quot;Mengembalikan True jika kurung (), {}, [] seimbang.&quot;&quot;&quot;
+    pasangan = {&#x27;)&#x27;: &#x27;(&#x27;, &#x27;}&#x27;: &#x27;{&#x27;, &#x27;]&#x27;: &#x27;[&#x27;}
+    stack = []
+
+    for ch in teks:
+        if ch in &#x27;({[&#x27;:
+            stack.append(ch)        # push
+        elif ch in &#x27;)}]&#x27;:
+            if not stack or stack[-1] != pasangan[ch]:
+                return False
+            stack.pop()             # pop pasangan yang cocok
+
+    return len(stack) == 0
+
+print(kurung_seimbang(&quot;{[()]}&quot;))   # True
+print(kurung_seimbang(&quot;{[(])}&quot;))   # False
+print(kurung_seimbang(&quot;((()))&quot;))   # True
+print(kurung_seimbang(&quot;(()&quot;))      # False</code></pre>
+<h3 id="2-4-contoh-stack-undo-sederhana">2.4 Contoh Stack: Undo Sederhana</h3>
+<pre><code class="lang-python">aksi = []
+aksi.append(&quot;ketik: Halo&quot;)
+aksi.append(&quot;ketik: Dunia&quot;)
+aksi.append(&quot;hapus: Dunia&quot;)
+
+print(&quot;Aksi terakhir:&quot;, aksi.pop())  # undo
+print(&quot;Sisa aksi:&quot;, aksi)</code></pre>
+<hr>
+<h2 id="3-queue">3. Queue</h2>
+<h3 id="3-1-queue-dengan-collections-deque-direkomendasikan">3.1 Queue dengan <code>collections.deque</code> (Direkomendasikan)</h3>
+<p><code>deque</code> dioptimalkan untuk append/pop di kedua ujung dengan kompleksitas O(1).</p>
+<pre><code class="lang-python">from collections import deque
+
+queue = deque()
+
+# Enqueue (masuk ke belakang)
+queue.append(&quot;Antrian-1&quot;)
+queue.append(&quot;Antrian-2&quot;)
+queue.append(&quot;Antrian-3&quot;)
+print(queue)            # deque([&#x27;Antrian-1&#x27;, &#x27;Antrian-2&#x27;, &#x27;Antrian-3&#x27;])
+
+# Peek front
+print(queue[0])         # Antrian-1
+
+# Dequeue (keluar dari depan)
+item = queue.popleft()
+print(item)             # Antrian-1
+print(queue)            # deque([&#x27;Antrian-2&#x27;, &#x27;Antrian-3&#x27;])
+
+# Cek kosong
+print(len(queue) == 0)</code></pre>
+<blockquote><strong>Penting:</strong> Jangan gunakan <code>list.pop(0)</code> untuk queue besar karena menggeser semua elemen (O(n)). Gunakan <code>deque.popleft()</code> (O(1)).</blockquote>
+<h3 id="3-2-kenapa-list-kurang-ideal-untuk-queue">3.2 Kenapa <code>list</code> Kurang Ideal untuk Queue?</h3>
+<pre><code class="lang-python"># Kurang efisien untuk queue:
+queue = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;]
+queue.append(&quot;D&quot;)   # O(1) - OK
+queue.pop(0)        # O(n) - harus geser B, C, D ke kiri
+
+# Lebih efisien:
+from collections import deque
+queue = deque([&quot;A&quot;, &quot;B&quot;, &quot;C&quot;])
+queue.append(&quot;D&quot;)   # O(1)
+queue.popleft()     # O(1)</code></pre>
+<h3 id="3-3-queue-dengan-queue-queue">3.3 Queue dengan <code>queue.Queue</code></h3>
+<p><code>queue.Queue</code> dirancang untuk komunikasi aman antar thread (thread-safe). Cocok untuk producer-consumer.</p>
+<pre><code class="lang-python">from queue import Queue
+
+q = Queue()
+
+# Enqueue
+q.put(&quot;tugas-1&quot;)
+q.put(&quot;tugas-2&quot;)
+q.put(&quot;tugas-3&quot;)
+
+print(q.qsize())      # 3
+print(q.empty())      # False
+
+# Dequeue
+print(q.get())        # tugas-1
+print(q.get())        # tugas-2
+print(q.qsize())      # 1</code></pre>
+<p>Catatan: <code>q.get()</code> secara default <strong>blocking</strong> jika queue kosong. Untuk non-blocking, gunakan <code>q.get_nowait()</code> atau <code>q.get(timeout=...)</code> dan tangani exception.</p>
+<pre><code class="lang-python">from queue import Queue, Empty
+
+q = Queue()
+try:
+    item = q.get_nowait()
+except Empty:
+    print(&quot;Queue kosong&quot;)</code></pre>
+<h3 id="3-4-contoh-queue-simulasi-antrian">3.4 Contoh Queue: Simulasi Antrian</h3>
+<pre><code class="lang-python">from collections import deque
+
+antrian = deque()
+
+def datang(nama):
+    antrian.append(nama)
+    print(f&quot;{nama} masuk antrian. Antrian: {list(antrian)}&quot;)
+
+def layani():
+    if not antrian:
+        print(&quot;Antrian kosong&quot;)
+        return
+    nama = antrian.popleft()
+    print(f&quot;Melayani {nama}. Sisa: {list(antrian)}&quot;)
+
+datang(&quot;Alya&quot;)
+datang(&quot;Budi&quot;)
+datang(&quot;Citra&quot;)
+layani()
+datang(&quot;Dina&quot;)
+layani()
+layani()
+layani()</code></pre>
+<hr>
+<h2 id="4-variasi-deque-double-ended-queue">4. Variasi: Deque (Double-Ended Queue)</h2>
+<p><code>deque</code> bisa menambah/hapus dari kedua ujung.</p>
+<pre><code class="lang-python">from collections import deque
+
+d = deque([2, 3, 4])
+d.appendleft(1)    # tambah di kiri
+d.append(5)        # tambah di kanan
+print(d)           # deque([1, 2, 3, 4, 5])
+
+d.popleft()        # hapus kiri
+d.pop()            # hapus kanan
+print(d)           # deque([2, 3, 4])</code></pre>
+<p>Deque juga mendukung <code>maxlen</code>:</p>
+<pre><code class="lang-python">from collections import deque
+
+riwayat = deque(maxlen=3)
+for i in range(5):
+    riwayat.append(i)
+    print(list(riwayat))
+
+# [0]
+# [0, 1]
+# [0, 1, 2]
+# [1, 2, 3]  &lt;- 0 terbuang otomatis
+# [2, 3, 4]  &lt;- 1 terbuang otomatis</code></pre>
+<hr>
+<h2 id="5-perbandingan-dan-kapan-dipakai">5. Perbandingan dan Kapan Dipakai</h2>
+<div class="table-wrap"><table><thead><tr><th>Kebutuhan</th><th>Pilihan</th><th>Alasan</th></tr></thead>
+<tbody>
+<tr><td>Stack sederhana</td><td><code>list</code> + <code>append/pop</code></td><td>Bawaan, cepat di ujung kanan</td></tr>
+<tr><td>Stack/Queue umum</td><td><code>collections.deque</code></td><td>O(1) di kedua ujung</td></tr>
+<tr><td>Queue antar thread</td><td><code>queue.Queue</code></td><td>Thread-safe, blocking get/put</td></tr>
+<tr><td>Queue prioritas</td><td><code>queue.PriorityQueue</code> / <code>heapq</code></td><td>Item dengan prioritas tertinggi keluar dulu</td></tr>
+<tr><td>Riwayat N terakhir</td><td><code>deque(maxlen=N)</code></td><td>Otomatis buang data lama</td></tr>
+</tbody>
+</table></div>
+<h3 id="kompleksitas">Kompleksitas</h3>
+<div class="table-wrap"><table><thead><tr><th>Operasi</th><th><code>list</code> (akhir)</th><th><code>list</code> (awal)</th><th><code>deque</code> (ujung)</th></tr></thead>
+<tbody>
+<tr><td>Append/Push</td><td>O(1) amortized</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td>Pop</td><td>O(1)</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td>Peek</td><td>O(1)</td><td>O(1)</td><td>O(1)</td></tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="6-contoh-queue-prioritas-sederhana">6. Contoh: Queue Prioritas Sederhana</h2>
+<pre><code class="lang-python">import heapq
+
+pq = []
+heapq.heappush(pq, (2, &quot;tugas-normal&quot;))
+heapq.heappush(pq, (1, &quot;tugas-urgent&quot;))
+heapq.heappush(pq, (3, &quot;tugas-rendah&quot;))
+
+while pq:
+    prioritas, tugas = heapq.heappop(pq)
+    print(prioritas, tugas)
+
+# 1 tugas-urgent
+# 2 tugas-normal
+# 3 tugas-rendah</code></pre>
+<blockquote>Angka lebih kecil = prioritas lebih tinggi (min-heap).</blockquote>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li><strong>Stack = LIFO</strong>: terakhir masuk, pertama keluar. Gunakan <code>list.append()</code> dan <code>list.pop()</code>.</li>
+<li><strong>Queue = FIFO</strong>: pertama masuk, pertama keluar. Gunakan <code>collections.deque.append()</code> dan <code>deque.popleft()</code>.</li>
+<li>Hindari <code>list.pop(0)</code> untuk queue karena O(n).</li>
+<li><code>queue.Queue</code> cocok untuk skenario multi-thread.</li>
+<li>Pilih struktur data berdasarkan pola akses, bukan kebiasaan.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Implementasikan fungsi <code>balik_kata(kata)</code> menggunakan stack.</li>
+<li>Simulasikan antrian printer: 5 dokumen masuk, proses 2 dokumen, tambah 2 dokumen, proses semua.</li>
+<li>Buat program cek kurung seimbang yang juga menampilkan posisi error pertama.</li>
+<li>Gunakan <code>deque(maxlen=5)</code> untuk menyimpan 10 input terakhir user, lalu tampilkan isinya setiap input.</li>
+</ol>
+<hr>
+<p><strong>Sebelumnya:</strong> <a href="08-best-practices-cheatsheet.html" target="_blank" rel="noopener">Bab 8 - Best Practices & Cheatsheet</a> | <strong>Kembali ke Index:</strong> <a href="index.html" target="_blank" rel="noopener">README</a></p></article>
+<footer>Materi Day 2 &bull; Python Dasar &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

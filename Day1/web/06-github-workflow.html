@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Issue, Pull Request, review, kolaborasi">
+<title>Bab 6 - GitHub Workflow - Git & GitHub CLI</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">G</div><div><h1>Git & GitHub CLI</h1><p>Materi Day 1</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-git.html"><strong>Bab 1</strong> Pengenalan Git &amp; Version Control<small>Memahami VCS, sejarah Git, dan cara kerjanya</small></a>
+<a href="02-instalasi-konfigurasi.html"><strong>Bab 2</strong> Instalasi &amp; Konfigurasi Awal<small>Install Git/GH CLI dan konfigurasi awal</small></a>
+<a href="03-dasar-git.html"><strong>Bab 3</strong> Dasar-dasar Git<small>Init, add, commit, status, log, diff</small></a>
+<a href="04-branching-merging.html"><strong>Bab 4</strong> Branching &amp; Merging<small>Branch, merge, conflict, rebase, stash</small></a>
+<a href="05-remote-repository.html"><strong>Bab 5</strong> Remote Repository<small>Remote, clone, fetch, pull, push, tag</small></a>
+<a href="06-github-workflow.html" class="active"><strong>Bab 6</strong> GitHub Workflow<small>Issue, Pull Request, review, kolaborasi</small></a>
+<a href="07-github-cli.html"><strong>Bab 7</strong> GitHub CLI (gh)<small>Perintah gh untuk repo, issue, PR, Actions</small></a>
+<a href="08-best-practices-cheatsheet.html"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>Praktik baik dan referensi cepat</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p>﻿# Bab 6: GitHub Workflow</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Memahami alur kolaborasi di GitHub</li>
+<li>Membuat dan mengelola Issue serta Pull Request</li>
+<li>Melakukan code review dan menangani merge</li>
+<li>Memahami fork, protections, dan praktik kolaborasi</li>
+</ul>
+<hr>
+<h2 id="1-github-dalam-alur-kerja-tim">1. GitHub dalam Alur Kerja Tim</h2>
+<p>GitHub adalah platform kolaborasi di atas Git. Fitur utamanya:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Fitur</th><th>Fungsi</th></tr></thead>
+<tbody>
+<tr><td><strong>Repository</strong></td><td>Hosting kode dan riwayat Git</td></tr>
+<tr><td><strong>Issue</strong></td><td>Pelacakan bug, fitur, tugas</td></tr>
+<tr><td><strong>Pull Request (PR)</strong></td><td>Usulan perubahan kode + diskusi + review</td></tr>
+<tr><td><strong>Actions</strong></td><td>CI/CD dan otomasi</td></tr>
+<tr><td><strong>Projects</strong></td><td>Manajemen pekerjaan (kanban/table)</td></tr>
+<tr><td><strong>Wiki / Pages</strong></td><td>Dokumentasi dan situs statis</td></tr>
+<tr><td><strong>Code Review</strong></td><td>Komentar, approval, request changes</td></tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="2-issue">2. Issue</h2>
+<p>Issue digunakan untuk melacak pekerjaan, bug, atau ide.</p>
+<h3 id="praktik-baik-issue">Praktik Baik Issue</h3>
+<ul>
+<li>Judul jelas dan spesifik.</li>
+<li>Deskripsi: konteks, langkah reproduksi (bug), perilaku yang diharapkan, screenshot/log.</li>
+<li>Gunakan <strong>labels</strong> (<code>bug</code>, <code>enhancement</code>, <code>docs</code>).</li>
+<li>Gunakan <strong>assignees</strong> dan <strong>milestone</strong>.</li>
+<li>Tautkan ke PR dengan keyword: <code>Closes #12</code>, <code>Fixes #12</code>.</li>
+</ul>
+<h3 id="contoh-template-issue-bug">Contoh Template Issue (Bug)</h3>
+<pre><code class="lang-markdown">## Deskripsi
+Login gagal saat password mengandung karakter khusus.
+
+## Langkah Reproduksi
+1. Buka halaman login
+2. Masukkan password `P@ss!word`
+3. Klik Login
+
+## Perilaku yang Diharapkan
+Login berhasil.
+
+## Lingkungan
+- OS: Windows 11
+- Browser: Chrome 120</code></pre>
+<hr>
+<h2 id="3-pull-request-pr">3. Pull Request (PR)</h2>
+<p>PR adalah permintaan untuk menggabungkan perubahan dari satu branch ke branch lain.</p>
+<h3 id="alur-pr">Alur PR</h3>
+<ol>
+<li>Buat branch dari <code>main</code>.</li>
+<li>Commit perubahan.</li>
+<li>Push branch ke GitHub.</li>
+<li>Buka PR.</li>
+<li>Diskusi dan code review.</li>
+<li>Perbaiki berdasarkan feedback.</li>
+<li>Merge PR.</li>
+<li>Hapus branch.</li>
+</ol>
+<pre><code class="lang-bash">git switch -c fitur/profil
+# ... edit ...
+git add .
+git commit -m &quot;feat: tambah halaman profil&quot;
+git push -u origin fitur/profil
+# buka PR di GitHub atau: gh pr create</code></pre>
+<h3 id="anatomi-pr-yang-baik">Anatomi PR yang Baik</h3>
+<ul>
+<li><strong>Judul</strong>: ringkas, menjelaskan perubahan.</li>
+<li><strong>Deskripsi</strong>: apa, mengapa, cara uji, screenshot (jika UI).</li>
+<li><strong>Link issue</strong>: <code>Closes #45</code>.</li>
+<li><strong>Ukuran kecil</strong>: lebih mudah direview.</li>
+<li><strong>CI hijau</strong>: semua test/lint lulus.</li>
+</ul>
+<h3 id="contoh-deskripsi-pr">Contoh Deskripsi PR</h3>
+<pre><code class="lang-markdown">## Ringkasan
+Menambahkan halaman profil pengguna.
+
+## Perubahan
+- Menambah komponen ProfilePage
+- Menambah endpoint GET /api/profile
+- Menambah test unit
+
+## Cara Uji
+1. Jalankan `npm test`
+2. Buka /profile setelah login
+
+Closes #45</code></pre>
+<hr>
+<h2 id="4-code-review">4. Code Review</h2>
+<h3 id="sebagai-author">Sebagai Author</h3>
+<ul>
+<li>Jelaskan konteks perubahan.</li>
+<li>Responsif terhadap komentar.</li>
+<li>Jangan defensif; fokus pada kualitas kode.</li>
+</ul>
+<h3 id="sebagai-reviewer">Sebagai Reviewer</h3>
+<ul>
+<li>Periksa kebenaran, kejelasan, keamanan, performa, dan test.</li>
+<li>Beri komentar spesifik dan konstruktif.</li>
+<li>Gunakan: <strong>Comment</strong>, <strong>Approve</strong>, atau <strong>Request changes</strong>.</li>
+</ul>
+<h3 id="status-review">Status Review</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Status</th><th>Arti</th></tr></thead>
+<tbody>
+<tr><td><strong>Comment</strong></td><td>Masukan tanpa blokir merge</td></tr>
+<tr><td><strong>Approve</strong></td><td>Perubahan disetujui</td></tr>
+<tr><td><strong>Request changes</strong></td><td>Harus diperbaiki sebelum merge</td></tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="5-strategi-merge-di-github">5. Strategi Merge di GitHub</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Strategi</th><th>Hasil</th><th>Kapan dipakai</th></tr></thead>
+<tbody>
+<tr><td><strong>Merge commit</strong></td><td>Semua commit + merge commit</td><td>Pertahankan riwayat lengkap</td></tr>
+<tr><td><strong>Squash and merge</strong></td><td>Gabung jadi 1 commit di main</td><td>PR dengan banyak commit kecil/WIP</td></tr>
+<tr><td><strong>Rebase and merge</strong></td><td>Commit diterapkan ulang di atas main</td><td>Riwayat linear tanpa merge commit</td></tr>
+</tbody>
+</table></div>
+<p>Pilih sesuai kebijakan tim. Banyak tim memilih <strong>squash</strong> untuk menjaga riwayat <code>main</code> bersih.</p>
+<hr>
+<h2 id="6-fork-workflow">6. Fork Workflow</h2>
+<p>Digunakan saat Anda tidak punya akses tulis ke repo utama (umum di open source).</p>
+<ol>
+<li><strong>Fork</strong> repo ke akun Anda.</li>
+<li><strong>Clone</strong> fork Anda.</li>
+<li>Tambah remote <code>upstream</code> ke repo asli.</li>
+<li>Buat branch fitur, commit, push ke fork.</li>
+<li>Buka PR dari fork ke repo upstream.</li>
+<li>Sinkronkan fork secara berkala.</li>
+</ol>
+<pre><code class="lang-bash">git remote add upstream https://github.com/original/repo.git
+git fetch upstream
+git switch main
+git merge upstream/main
+git push origin main</code></pre>
+<hr>
+<h2 id="7-branch-protection-best-practice">7. Branch Protection (Best Practice)</h2>
+<p>Atur di <strong>Settings > Branches > Branch protection rules</strong> untuk <code>main</code>:</p>
+<ul>
+<li>Require pull request before merging</li>
+<li>Require approvals (minimal 1-2 reviewer)</li>
+<li>Require status checks to pass (CI)</li>
+<li>Require branch to be up to date</li>
+<li>Restrict who can push</li>
+</ul>
+<hr>
+<h2 id="8-github-actions-sekilas">8. GitHub Actions (Sekilas)</h2>
+<p>GitHub Actions menjalankan workflow otomatis saat event terjadi (push, PR, schedule).</p>
+<p>Contoh <code>.github/workflows/ci.yml</code>:</p>
+<pre><code class="lang-yaml">name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm test</code></pre>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li>Issue melacak pekerjaan; PR mengusulkan dan mereview perubahan kode.</li>
+<li>Tulis PR kecil, jelas, terhubung ke issue, dan pastikan CI lulus.</li>
+<li>Pilih strategi merge sesuai kebijakan tim.</li>
+<li>Fork workflow umum untuk kontribusi open source.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Buat issue dengan deskripsi lengkap dan label.</li>
+<li>Buat branch, commit, push, dan buka PR yang menutup issue tersebut.</li>
+<li>Lakukan review PR teman: beri comment dan approve/request changes.</li>
+</ol>
+<hr>
+<p><strong>Sebelumnya:</strong> <a href="05-remote-repository.html" target="_blank" rel="noopener">Bab 5 - Remote Repository</a> | <strong>Selanjutnya:</strong> <a href="07-github-cli.html" target="_blank" rel="noopener">Bab 7 - GitHub CLI</a></p></article>
+<footer>Materi Day 1 &bull; Git & GitHub CLI &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Remote, clone, fetch, pull, push, tag">
+<title>Bab 5 - Remote Repository - Git & GitHub CLI</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">G</div><div><h1>Git & GitHub CLI</h1><p>Materi Day 1</p></div></div>
+  <nav class="nav">
+    <a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+    <a href="index.html"><strong>Beranda</strong><small>Ringkasan & daftar materi</small></a>
+    <a href="01-pengenalan-git.html"><strong>Bab 1</strong> Pengenalan Git &amp; Version Control<small>Memahami VCS, sejarah Git, dan cara kerjanya</small></a>
+<a href="02-instalasi-konfigurasi.html"><strong>Bab 2</strong> Instalasi &amp; Konfigurasi Awal<small>Install Git/GH CLI dan konfigurasi awal</small></a>
+<a href="03-dasar-git.html"><strong>Bab 3</strong> Dasar-dasar Git<small>Init, add, commit, status, log, diff</small></a>
+<a href="04-branching-merging.html"><strong>Bab 4</strong> Branching &amp; Merging<small>Branch, merge, conflict, rebase, stash</small></a>
+<a href="05-remote-repository.html" class="active"><strong>Bab 5</strong> Remote Repository<small>Remote, clone, fetch, pull, push, tag</small></a>
+<a href="06-github-workflow.html"><strong>Bab 6</strong> GitHub Workflow<small>Issue, Pull Request, review, kolaborasi</small></a>
+<a href="07-github-cli.html"><strong>Bab 7</strong> GitHub CLI (gh)<small>Perintah gh untuk repo, issue, PR, Actions</small></a>
+<a href="08-best-practices-cheatsheet.html"><strong>Bab 8</strong> Best Practices &amp; Cheatsheet<small>Praktik baik dan referensi cepat</small></a>
+
+  </nav>
+</aside>
+<main class="main">
+<article class="chapter"><p>﻿# Bab 5: Remote Repository</p>
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran</h2>
+<ul>
+<li>Memahami konsep remote repository</li>
+<li>Mengelola remote dengan <code>git remote</code></li>
+<li>Menggunakan <code>clone</code>, <code>fetch</code>, <code>pull</code>, <code>push</code></li>
+<li>Bekerja dengan tag dan tracking branch</li>
+</ul>
+<hr>
+<h2 id="1-apa-itu-remote">1. Apa itu Remote?</h2>
+<p><strong>Remote</strong> adalah versi repository Anda yang disimpan di server/jaringan (misalnya GitHub, GitLab, Bitbucket, atau server internal). Kolaborasi Git terjadi dengan mengirim dan mengambil data dari remote.</p>
+<figure class="img-figure"><img src="https://git-scm.com/book/en/v2/images/remote-branches-1.png" alt="Remote" loading="lazy"><figcaption>Remote</figcaption></figure>
+<p>Biasanya remote utama bernama <code>origin</code>.</p>
+<hr>
+<h2 id="2-melihat-dan-mengelola-remote">2. Melihat dan Mengelola Remote</h2>
+<pre><code class="lang-bash"># Lihat daftar remote
+git remote
+
+# Lihat URL remote
+git remote -v
+
+# Tambah remote
+git remote add origin https://github.com/user/repo.git
+
+# Lihat detail remote
+git remote show origin
+
+# Ubah URL remote
+git remote set-url origin https://github.com/user/repo-baru.git
+
+# Rename remote
+git remote rename origin upstream
+
+# Hapus remote
+git remote remove upstream</code></pre>
+<hr>
+<h2 id="3-clone">3. Clone</h2>
+<p><code>git clone</code> menyalin repository remote beserta seluruh riwayat commit.</p>
+<pre><code class="lang-bash">git clone https://github.com/user/repo.git
+git clone git@github.com:user/repo.git
+git clone https://github.com/user/repo.git folder-tujuan
+git clone --depth 1 https://github.com/user/repo.git   # shallow clone (commit terakhir saja)</code></pre>
+<p>Clone otomatis:</p>
+<ul>
+<li>Membuat folder repo</li>
+<li>Menginisialisasi <code>.git</code></li>
+<li>Menambahkan remote bernama <code>origin</code></li>
+<li>Checkout branch default</li>
+</ul>
+<hr>
+<h2 id="4-fetch-pull-push">4. Fetch, Pull, Push</h2>
+<h3 id="fetch-ambil-data-tanpa-merge">Fetch - Ambil Data, Tanpa Merge</h3>
+<pre><code class="lang-bash">git fetch origin
+git fetch origin main
+git fetch --all
+git fetch --prune   # hapus referensi remote-tracking yang sudah tidak ada</code></pre>
+<p><code>fetch</code> mengunduh data baru ke remote-tracking branch (mis. <code>origin/main</code>) tapi <strong>tidak</strong> mengubah working directory Anda.</p>
+<h3 id="pull-fetch-integrasi">Pull - Fetch + Integrasi</h3>
+<pre><code class="lang-bash">git pull                    # fetch + merge dari upstream branch
+git pull origin main
+git pull --rebase           # fetch + rebase (riwayat lebih linear)</code></pre>
+<p><code>git pull</code> = <code>git fetch</code> + <code>git merge</code> (default). Gunakan <code>--rebase</code> jika ingin riwayat linear.</p>
+<h3 id="push-kirim-perubahan">Push - Kirim Perubahan</h3>
+<pre><code class="lang-bash">git push origin main
+git push -u origin fitur-login   # set upstream, selanjutnya cukup git push
+git push                         # setelah upstream diset
+git push --all origin            # push semua branch
+git push --tags                  # push semua tag</code></pre>
+<blockquote>Push akan ditolak jika remote memiliki commit yang belum Anda miliki. Lakukan <code>git pull</code>/<code>fetch+merge</code> dulu, selesaikan konflik jika ada, lalu push lagi.</blockquote>
+<h3 id="perbandingan">Perbandingan</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Perintah</th><th>Arah</th><th>Mengubah Working Dir?</th><th>Keterangan</th></tr></thead>
+<tbody>
+<tr><td><code>fetch</code></td><td>Remote -> Lokal (remote-tracking)</td><td>Tidak</td><td>Aman, hanya update referensi</td></tr>
+<tr><td><code>pull</code></td><td>Remote -> Lokal + Merge/Rebase</td><td>Ya</td><td>Fetch lalu integrasi</td></tr>
+<tr><td><code>push</code></td><td>Lokal -> Remote</td><td>Tidak (lokal)</td><td>Kirim commit ke remote</td></tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="5-remote-tracking-branch">5. Remote Tracking Branch</h2>
+<p>Remote-tracking branch adalah referensi read-only ke state branch di remote, formatnya <code>&lt;remote&gt;/&lt;branch&gt;</code> misalnya <code>origin/main</code>.</p>
+<pre><code class="lang-bash">git branch -r               # remote branches
+git branch -vv              # lokal branch + tracking info
+git log origin/main..main   # commit lokal yang belum dipush
+git log main..origin/main   # commit remote yang belum dipull</code></pre>
+<p>Set upstream:</p>
+<pre><code class="lang-bash">git push -u origin nama-branch
+# atau
+git branch --set-upstream-to=origin/main main</code></pre>
+<hr>
+<h2 id="6-tag">6. Tag</h2>
+<p>Tag menandai titik penting dalam riwayat, biasanya untuk rilis versi.</p>
+<h3 id="jenis-tag">Jenis Tag</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Jenis</th><th>Perintah</th><th>Keterangan</th></tr></thead>
+<tbody>
+<tr><td><strong>Lightweight</strong></td><td><code>git tag v1.0.0</code></td><td>Pointer sederhana ke commit</td></tr>
+<tr><td><strong>Annotated</strong></td><td><code>git tag -a v1.0.0 -m &quot;Rilis 1.0.0&quot;</code></td><td>Objek penuh: tagger, tanggal, pesan, bisa di-sign</td></tr>
+</tbody>
+</table></div>
+<pre><code class="lang-bash"># Lihat tag
+git tag
+git tag -l &quot;v1.*&quot;
+git show v1.0.0
+
+# Tag commit tertentu
+git tag -a v1.0.0 abc123 -m &quot;Rilis 1.0.0&quot;
+
+# Push tag
+git push origin v1.0.0
+git push origin --tags
+
+# Hapus tag
+git tag -d v1.0.0                    # lokal
+git push origin --delete v1.0.0      # remote</code></pre>
+<hr>
+<h2 id="7-alur-kerja-remote-umum">7. Alur Kerja Remote Umum</h2>
+<pre><code class="lang-bash"># 1. Clone
+git clone git@github.com:user/repo.git
+cd repo
+
+# 2. Buat branch fitur
+git switch -c fitur-x
+
+# 3. Kerja, commit
+git add .
+git commit -m &quot;feat: implement fitur X&quot;
+
+# 4. Push branch
+git push -u origin fitur-x
+
+# 5. Buka Pull Request di GitHub / gh pr create
+
+# 6. Setelah merge, update lokal
+git switch main
+git pull
+git branch -d fitur-x</code></pre>
+<hr>
+<h2 id="8-fork-dan-upstream-kolaborasi-open-source">8. Fork dan Upstream (Kolaborasi Open Source)</h2>
+<pre><code class="lang-bash"># Fork via GitHub UI / gh repo fork, lalu clone fork Anda
+git clone git@github.com:anda/repo.git
+cd repo
+
+# Tambah upstream ke repo asli
+git remote add upstream git@github.com:original/repo.git
+
+# Sinkronkan fork
+git fetch upstream
+git switch main
+git merge upstream/main
+git push origin main</code></pre>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<ul>
+<li>Remote adalah repo di lokasi lain; <code>origin</code> biasanya remote utama.</li>
+<li><code>fetch</code> aman untuk melihat update; <code>pull</code> = fetch + integrasi; <code>push</code> mengirim commit.</li>
+<li>Gunakan <code>-u</code> saat push pertama untuk set tracking branch.</li>
+<li>Tag menandai rilis; annotated tag direkomendasikan untuk release.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Tambahkan remote ke repo lokal dan lakukan push.</li>
+<li>Simulasikan perubahan dari remote, lalu <code>fetch</code> dan bandingkan dengan <code>log</code>.</li>
+<li>Buat annotated tag dan push ke remote.</li>
+</ol>
+<hr>
+<p><strong>Sebelumnya:</strong> <a href="04-branching-merging.html" target="_blank" rel="noopener">Bab 4 - Branching & Merging</a> | <strong>Selanjutnya:</strong> <a href="06-github-workflow.html" target="_blank" rel="noopener">Bab 6 - GitHub Workflow</a></p></article>
+<footer>Materi Day 1 &bull; Git & GitHub CLI &bull; Dibuat untuk pembelajaran internal</footer>
+</main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

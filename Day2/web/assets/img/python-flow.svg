@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220">
+<rect width="900" height="220" fill="#0e1731"/>
+<rect x="30" y="70" width="170" height="70" rx="12" fill="#1d3557" stroke="#5cc8ff"/>
+<text x="115" y="100" font-size="18" fill="#e8edf7" text-anchor="middle" font-family="Arial">Kode .py</text>
+<text x="115" y="122" font-size="13" fill="#a9b4cc" text-anchor="middle" font-family="Arial">script sumber</text>
+<polygon points="220,105 250,90 250,100 300,100 300,110 250,110 250,120" fill="#7ee787"/>
+<rect x="320" y="60" width="220" height="90" rx="12" fill="#1f2a44" stroke="#ffd43b"/>
+<text x="430" y="95" font-size="18" fill="#e8edf7" text-anchor="middle" font-family="Arial">Python Interpreter</text>
+<text x="430" y="120" font-size="13" fill="#a9b4cc" text-anchor="middle" font-family="Arial">bytecode + eksekusi</text>
+<polygon points="560,105 590,90 590,100 640,100 640,110 590,110 590,120" fill="#7ee787"/>
+<rect x="660" y="70" width="200" height="70" rx="12" fill="#18324a" stroke="#7ee787"/>
+<text x="760" y="100" font-size="18" fill="#e8edf7" text-anchor="middle" font-family="Arial">Output / Aksi</text>
+<text x="760" y="122" font-size="13" fill="#a9b4cc" text-anchor="middle" font-family="Arial">terminal, file, API, dll</text>
+</svg>
