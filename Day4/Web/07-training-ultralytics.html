@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Transfer learning, parameter, checkpoint"><title>Bab 7 - Training Ultralytics - Day 4 Dataset &amp; YOLO</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="logo">ML</div><div><h1>Dataset &amp; YOLO</h1><p>Materi Day 4</p></div></div><nav class="nav">
+<a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+<a href="index.html"><strong>Beranda</strong><small>Ringkasan dan daftar materi</small></a>
+<a href="01-peta-ml-object-detection.html"><strong>Bab 1</strong> Peta ML &amp; Object Detection<small>Dataset hingga model inference</small></a>
+<a href="02-merancang-dataset.html"><strong>Bab 2</strong> Merancang Dataset<small>Kelas, variasi, balance, dan data leakage</small></a>
+<a href="03-anotasi-bounding-box.html"><strong>Bab 3</strong> Anotasi Bounding Box<small>Label kelas, kotak, dan quality control</small></a>
+<a href="04-workflow-roboflow.html"><strong>Bab 4</strong> Workflow Roboflow<small>Annotate, version, preprocessing, export</small></a>
+<a href="05-split-preprocessing-augmentasi.html"><strong>Bab 5</strong> Split, Preprocessing, &amp; Augmentasi<small>Train/validation/test dan transformasi</small></a>
+<a href="06-format-dataset-yolo.html"><strong>Bab 6</strong> Format Dataset YOLO<small>Struktur folder, label, dan data.yaml</small></a>
+<a href="07-training-ultralytics.html" class="active"><strong>Bab 7</strong> Training Ultralytics<small>Transfer learning, parameter, checkpoint</small></a>
+<a href="08-evaluasi-model.html"><strong>Bab 8</strong> Evaluasi Model<small>Precision, recall, mAP, dan overfitting</small></a>
+<a href="09-pt-inferensi-video.html"><strong>Bab 9</strong> Bobot .pt &amp; Inferensi Video<small>best.pt, inference, dan Practice Day4</small></a>
+<a href="10-akurasi-efisiensi.html"><strong>Bab 10</strong> Akurasi &amp; Efisiensi<small>Kualitas data, waktu, resolusi, perangkat</small></a>
+<a href="11-export-deployment.html"><strong>Bab 11</strong> Export &amp; Deployment<small>ONNX, TensorRT, OpenVINO, quantization</small></a></nav></aside><main class="main"><article class="chapter"><section class="hero"><h2>Bab 7: Training Ultralytics</h2><p>Transfer learning, parameter, checkpoint.</p></section><h2 id="transfer-learning">Transfer learning</h2>
+<p>Untuk dataset khusus, praktik umum adalah memulai dari checkpoint pretrained yang kompatibel dengan task dan versi model, lalu fine-tune pada dataset sendiri. Ini biasanya membutuhkan data/komputasi lebih sedikit dibanding melatih semua bobot dari awal.</p>
+<p>Pilih ukuran model sesuai target:</p>
+<ul>
+<li>varian nano/small biasanya lebih ringan;</li>
+<li>model lebih besar dapat belajar lebih banyak kapasitas dengan biaya memori/waktu lebih tinggi;</li>
+<li>performa aktual tetap harus diuji pada dataset dan hardware sasaran.</li>
+</ul>
+<p>Gunakan base checkpoint yang sesuai arsitektur/task; jangan menganggap sembarang <code>.pt</code> dapat saling menggantikan.</p>
+<h2 id="cli-contoh">CLI contoh</h2>
+<p>Setelah dataset diekspor dan YAML diperiksa:</p>
+<pre><code class="lang-powershell">yolo detect train model=yolo11n.pt data=&quot;C:/datasets/buoys/data.yaml&quot; epochs=100 imgsz=640 batch=16</code></pre>
+<p>Perintah ini contoh untuk instalasi/versi Ultralytics yang mendukung keluarga model tersebut. Jika versi yang dipakai menggunakan nama model lain, pilih checkpoint pretrained yang cocok dengan versi API terpasang.</p>
+<p>Parameter umum:</p>
+<ul>
+<li><code>model</code>: checkpoint awal/pretrained atau bobot model lain yang kompatibel.</li>
+<li><code>data</code>: path dataset YAML.</li>
+<li><code>epochs</code>: jumlah siklus training atas dataset; nilai lebih banyak tidak selalu lebih baik.</li>
+<li><code>imgsz</code>: ukuran input; lebih besar dapat membantu objek kecil, tetapi menambah komputasi.</li>
+<li><code>batch</code>: jumlah gambar per langkah; dibatasi RAM/VRAM.</li>
+<li><code>device</code>: perangkat seperti GPU CUDA tertentu atau CPU; ketersediaan tergantung instalasi.</li>
+<li><code>workers</code>: jumlah proses pemuat data; atur sesuai CPU/OS.</li>
+</ul>
+<h2 id="contoh-python">Contoh Python</h2>
+<pre><code class="lang-python">from ultralytics import YOLO
+
+model = YOLO(&quot;yolo11n.pt&quot;)
+results = model.train(
+    data=&quot;C:/datasets/buoys/data.yaml&quot;,
+    epochs=100,
+    imgsz=640,
+    batch=16,
+    project=&quot;runs/buoy&quot;,
+    name=&quot;baseline&quot;,
+)</code></pre>
+<p>Sesuaikan checkpoint, path YAML, batch, dan device dengan versi library serta komputer. Mulai dari eksperimen kecil untuk memastikan format dan path benar sebelum training panjang.</p>
+<h2 id="hasil-run">Hasil run</h2>
+<p>Ultralytics biasanya menulis hasil eksperimen ke direktori run, termasuk metrik, grafik, konfigurasi, dan checkpoint. <code>best.pt</code> adalah checkpoint terbaik menurut kriteria validasi run, sedangkan <code>last.pt</code> adalah checkpoint dari epoch terakhir. Path persis ditampilkan oleh log output dan bergantung pada <code>project</code>/<code>name</code>.</p>
+<p>File <code>Day4/Practice/exp.pt</code> adalah bobot yang dipakai script inference Practice. Dari file yang saat ini tersedia saja, konfigurasi dataset, epoch, dan log pembuatannya tidak dapat disimpulkan; simpan log training dan dataset version agar asal bobot dapat dilacak.</p>
+<h2 id="referensi">Referensi</h2>
+<ul>
+<li><a href="https://docs.ultralytics.com/modes/train/">Ultralytics: Train Mode</a></li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Jalankan training singkat pada dataset kecil untuk memvalidasi konfigurasi.</li>
+<li>Simpan command, versi Ultralytics, YAML, dan nama dataset version.</li>
+<li>Temukan lokasi <code>best.pt</code> dan <code>last.pt</code> dari log run.</li>
+</ol>
+<p><strong>Sebelumnya:</strong> <a href="06-format-dataset-yolo.html">Bab 6 - Format Dataset YOLO</a> | <strong>Selanjutnya:</strong> <a href="08-evaluasi-model.html">Bab 8 - Evaluasi Model</a></p></article><footer>Day 4 &bull; Dataset, Machine Learning &amp; Ultralytics YOLO</footer></main>
+</div><script src="assets/js/app.js"></script></body></html>

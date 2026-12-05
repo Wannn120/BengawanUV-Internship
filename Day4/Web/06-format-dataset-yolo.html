@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Struktur folder, label, dan data.yaml"><title>Bab 6 - Format Dataset YOLO - Day 4 Dataset &amp; YOLO</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="logo">ML</div><div><h1>Dataset &amp; YOLO</h1><p>Materi Day 4</p></div></div><nav class="nav">
+<a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+<a href="index.html"><strong>Beranda</strong><small>Ringkasan dan daftar materi</small></a>
+<a href="01-peta-ml-object-detection.html"><strong>Bab 1</strong> Peta ML &amp; Object Detection<small>Dataset hingga model inference</small></a>
+<a href="02-merancang-dataset.html"><strong>Bab 2</strong> Merancang Dataset<small>Kelas, variasi, balance, dan data leakage</small></a>
+<a href="03-anotasi-bounding-box.html"><strong>Bab 3</strong> Anotasi Bounding Box<small>Label kelas, kotak, dan quality control</small></a>
+<a href="04-workflow-roboflow.html"><strong>Bab 4</strong> Workflow Roboflow<small>Annotate, version, preprocessing, export</small></a>
+<a href="05-split-preprocessing-augmentasi.html"><strong>Bab 5</strong> Split, Preprocessing, &amp; Augmentasi<small>Train/validation/test dan transformasi</small></a>
+<a href="06-format-dataset-yolo.html" class="active"><strong>Bab 6</strong> Format Dataset YOLO<small>Struktur folder, label, dan data.yaml</small></a>
+<a href="07-training-ultralytics.html"><strong>Bab 7</strong> Training Ultralytics<small>Transfer learning, parameter, checkpoint</small></a>
+<a href="08-evaluasi-model.html"><strong>Bab 8</strong> Evaluasi Model<small>Precision, recall, mAP, dan overfitting</small></a>
+<a href="09-pt-inferensi-video.html"><strong>Bab 9</strong> Bobot .pt &amp; Inferensi Video<small>best.pt, inference, dan Practice Day4</small></a>
+<a href="10-akurasi-efisiensi.html"><strong>Bab 10</strong> Akurasi &amp; Efisiensi<small>Kualitas data, waktu, resolusi, perangkat</small></a>
+<a href="11-export-deployment.html"><strong>Bab 11</strong> Export &amp; Deployment<small>ONNX, TensorRT, OpenVINO, quantization</small></a></nav></aside><main class="main"><article class="chapter"><section class="hero"><h2>Bab 6: Format Dataset YOLO</h2><p>Struktur folder, label, dan data.yaml.</p></section><h2 id="struktur-umum">Struktur umum</h2>
+<p>Satu struktur yang umum untuk dataset detection Ultralytics:</p>
+<pre><code class="lang-text">dataset/
+├── data.yaml
+├── train/
+│   ├── images/
+│   └── labels/
+├── valid/
+│   ├── images/
+│   └── labels/
+└── test/
+    ├── images/
+    └── labels/</code></pre>
+<p>Nama folder dapat berbeda dan <code>test</code> opsional untuk training, tetapi path di YAML harus menunjuk lokasi sebenarnya.</p>
+<h2 id="baris-label">Baris label</h2>
+<p>Satu file <code>.txt</code> berpasangan dengan satu gambar. Setiap baris biasanya berisi:</p>
+<pre><code class="lang-text">class_id x_center y_center width height</code></pre>
+<p>Koordinat dan ukuran kotak dinormalisasi terhadap lebar/tinggi gambar menjadi nilai relatif 0 sampai 1. <code>class_id</code> berupa indeks mulai dari 0. Contoh dua kelas:</p>
+<pre><code class="lang-text">0 0.50 0.42 0.18 0.30
+1 0.74 0.55 0.12 0.22</code></pre>
+<p>Jangan menebak ID kelas dari abjad atau nama file; cocokkan urutan dengan <code>names</code> pada YAML. Salah urutan kelas menyebabkan label ditafsirkan sebagai kategori berbeda.</p>
+<h2 id="contoh-data-yaml">Contoh <code>data.yaml</code></h2>
+<pre><code class="lang-yaml">path: C:/datasets/buoys
+train: train/images
+val: valid/images
+test: test/images
+
+names:
+  0: greenBuoy
+  1: redBuoy</code></pre>
+<p>Jika format export memberi YAML dengan <code>names</code> dalam bentuk list, gunakan urutan tersebut dan pastikan label class ID mengikuti urutan yang sama. Path <code>path</code>, <code>train</code>, <code>val</code>, dan <code>test</code> harus cocok dengan struktur aktual di mesin.</p>
+<h2 id="pemeriksaan-sebelum-training">Pemeriksaan sebelum training</h2>
+<ul>
+<li>Setiap gambar memiliki label yang benar atau file label kosong bila memang tidak ada objek.</li>
+<li>Jumlah kolom per anotasi sesuai format detection.</li>
+<li>Class ID valid dan tidak melebihi daftar nama kelas.</li>
+<li>Nilai koordinat ternormalisasi berada dalam rentang yang semestinya.</li>
+<li>Path train/val/test ditemukan.</li>
+<li>Visualisasikan sampel label untuk memeriksa kotak dan kelas.</li>
+</ul>
+<p>Roboflow export dapat menghasilkan <code>data.yaml</code> dan susunan folder sesuai format yang dipilih. Gunakan berkas export sebagai sumber path aktual; jangan mengganti path secara asal.</p>
+<h2 id="referensi">Referensi</h2>
+<ul>
+<li><a href="https://docs.ultralytics.com/datasets/detect/">Ultralytics: Object Detection Dataset</a></li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Buka <code>data.yaml</code> hasil export Roboflow dan identifikasi path serta nama kelas.</li>
+<li>Cocokkan satu label <code>.txt</code> dengan bounding box yang terlihat pada gambar.</li>
+<li>Temukan kesalahan yang akan terjadi jika urutan <code>names</code> tertukar.</li>
+</ol>
+<p><strong>Sebelumnya:</strong> <a href="05-split-preprocessing-augmentasi.html">Bab 5 - Split dan Augmentasi</a> | <strong>Selanjutnya:</strong> <a href="07-training-ultralytics.html">Bab 7 - Training Ultralytics</a></p></article><footer>Day 4 &bull; Dataset, Machine Learning &amp; Ultralytics YOLO</footer></main>
+</div><script src="assets/js/app.js"></script></body></html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kualitas data, waktu, resolusi, perangkat"><title>Bab 10 - Akurasi &amp; Efisiensi - Day 4 Dataset &amp; YOLO</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="logo">ML</div><div><h1>Dataset &amp; YOLO</h1><p>Materi Day 4</p></div></div><nav class="nav">
+<a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+<a href="index.html"><strong>Beranda</strong><small>Ringkasan dan daftar materi</small></a>
+<a href="01-peta-ml-object-detection.html"><strong>Bab 1</strong> Peta ML &amp; Object Detection<small>Dataset hingga model inference</small></a>
+<a href="02-merancang-dataset.html"><strong>Bab 2</strong> Merancang Dataset<small>Kelas, variasi, balance, dan data leakage</small></a>
+<a href="03-anotasi-bounding-box.html"><strong>Bab 3</strong> Anotasi Bounding Box<small>Label kelas, kotak, dan quality control</small></a>
+<a href="04-workflow-roboflow.html"><strong>Bab 4</strong> Workflow Roboflow<small>Annotate, version, preprocessing, export</small></a>
+<a href="05-split-preprocessing-augmentasi.html"><strong>Bab 5</strong> Split, Preprocessing, &amp; Augmentasi<small>Train/validation/test dan transformasi</small></a>
+<a href="06-format-dataset-yolo.html"><strong>Bab 6</strong> Format Dataset YOLO<small>Struktur folder, label, dan data.yaml</small></a>
+<a href="07-training-ultralytics.html"><strong>Bab 7</strong> Training Ultralytics<small>Transfer learning, parameter, checkpoint</small></a>
+<a href="08-evaluasi-model.html"><strong>Bab 8</strong> Evaluasi Model<small>Precision, recall, mAP, dan overfitting</small></a>
+<a href="09-pt-inferensi-video.html"><strong>Bab 9</strong> Bobot .pt &amp; Inferensi Video<small>best.pt, inference, dan Practice Day4</small></a>
+<a href="10-akurasi-efisiensi.html" class="active"><strong>Bab 10</strong> Akurasi &amp; Efisiensi<small>Kualitas data, waktu, resolusi, perangkat</small></a>
+<a href="11-export-deployment.html"><strong>Bab 11</strong> Export &amp; Deployment<small>ONNX, TensorRT, OpenVINO, quantization</small></a></nav></aside><main class="main"><article class="chapter"><section class="hero"><h2>Bab 10: Akurasi &amp; Efisiensi</h2><p>Kualitas data, waktu, resolusi, perangkat.</p></section><h2 id="faktor-yang-memengaruhi-kualitas-prediksi">Faktor yang memengaruhi kualitas prediksi</h2>
+<ol>
+<li><strong>Kualitas/kuantitas data:</strong> variasi nyata, cakupan tiap kelas, gambar yang jelas.</li>
+<li><strong>Kualitas label:</strong> kotak rapi dan class ID konsisten.</li>
+<li><strong>Split:</strong> validation/test independen dan bebas kebocoran frame serupa.</li>
+<li><strong>Ukuran dan skala objek:</strong> objek kecil pada frame lebih sulit.</li>
+<li><strong>Kamera dan kondisi:</strong> blur, fokus, pencahayaan, kompresi, oklusi, sudut pandang.</li>
+<li><strong>Model dan training:</strong> keluarga/ukuran model, checkpoint awal, epoch, batch, augmentation.</li>
+<li><strong>Inference:</strong> confidence, IoU/NMS, ukuran input, device, preprocessing.</li>
+</ol>
+<p>Parameter berbeda memengaruhi jenis metrik berbeda. Menurunkan confidence dapat menaikkan recall sekaligus false positive; menaikkan <code>imgsz</code> bisa membantu detail kecil tetapi menambah latensi/VRAM.</p>
+<h2 id="faktor-yang-memengaruhi-waktu-proses">Faktor yang memengaruhi waktu proses</h2>
+<ul>
+<li>ukuran/kompleksitas model;</li>
+<li>resolusi inference;</li>
+<li>jumlah frame yang diinferensikan;</li>
+<li>CPU vs GPU dan versi runtime;</li>
+<li>membaca/decode video dan menulis/encode output;</li>
+<li>preview GUI, disk, workers, batch, serta overhead awal memuat model.</li>
+</ul>
+<p>Pada script Practice, <code>--skip-frames</code> menurunkan jumlah inferensi; <code>--imgsz</code> mengubah ukuran inference; <code>--duration</code> dan <code>--max-frames</code> membatasi pekerjaan. Pipeline tetap membaca frame dan menulis video output, jadi pengurangan inferensi tidak menghilangkan seluruh biaya proses.</p>
+<h2 id="strategi-pengukuran">Strategi pengukuran</h2>
+<ul>
+<li>Jalankan benchmark pada klip/frame tetap.</li>
+<li>Catat waktu total, jumlah frame, jumlah inferensi, FPS, perangkat, serta akurasi.</li>
+<li>Pisahkan waktu load model dari waktu inferensi steady-state.</li>
+<li>Ubah satu variabel setiap perbandingan.</li>
+<li>Jangan memilih opsi tercepat jika recall/precision tidak memenuhi kebutuhan.</li>
+</ul>
+<h2 id="praktik-cepat">Praktik cepat</h2>
+<p>Mulai dengan model dan input size kecil, pastikan output benar, lalu naikkan ukuran input atau checkpoint hanya jika metrik menunjukkan perlu. Jika objek hilang di frame yang dilewati, kurangi skip atau gunakan tracking yang dirancang dan dievaluasi terpisah.</p>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Ukur baseline dan variasi <code>--imgsz 416</code>, <code>640</code>.</li>
+<li>Bandingkan <code>--skip-frames 0</code>, <code>1</code>, <code>2</code>.</li>
+<li>Catat tradeoff kecepatan dan jumlah miss/false detection.</li>
+</ol>
+<p><strong>Sebelumnya:</strong> <a href="09-pt-inferensi-video.html">Bab 9 - Bobot <code>.pt</code> dan Inferensi</a> | <strong>Selanjutnya:</strong> <a href="11-export-deployment.html">Bab 11 - Export dan Deployment</a></p></article><footer>Day 4 &bull; Dataset, Machine Learning &amp; Ultralytics YOLO</footer></main>
+</div><script src="assets/js/app.js"></script></body></html>

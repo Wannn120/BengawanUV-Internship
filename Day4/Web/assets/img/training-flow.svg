@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 310" role="img" aria-labelledby="title desc">
+  <title id="title">Alur training object detection</title>
+  <desc id="desc">Data collection, annotation, dataset preparation, YOLO training, evaluation, and deployment.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#111936"/>
+      <stop offset="1" stop-color="#0b1020"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5cc8ff"/>
+    </marker>
+  </defs>
+  <rect width="1060" height="310" rx="20" fill="url(#background)"/>
+  <text x="530" y="42" fill="#e8edf7" font-size="24" font-family="Arial" text-anchor="middle" font-weight="700">Dari data ke model yang siap diuji</text>
+  <g font-family="Arial" text-anchor="middle">
+    <g><rect x="25" y="100" width="145" height="112" rx="15" fill="#16233d" stroke="#5cc8ff" stroke-width="2"/><text x="97" y="141" fill="#fff" font-size="17" font-weight="700">Kumpulkan</text><text x="97" y="169" fill="#a9b4cc" font-size="13">gambar beragam</text></g>
+    <g><rect x="202" y="100" width="145" height="112" rx="15" fill="#16233d" stroke="#7ee787" stroke-width="2"/><text x="274" y="141" fill="#fff" font-size="17" font-weight="700">Annotate</text><text x="274" y="169" fill="#a9b4cc" font-size="13">box + class</text></g>
+    <g><rect x="379" y="100" width="145" height="112" rx="15" fill="#16233d" stroke="#ffd43b" stroke-width="2"/><text x="451" y="141" fill="#fff" font-size="17" font-weight="700">Dataset</text><text x="451" y="169" fill="#a9b4cc" font-size="13">split + version</text></g>
+    <g><rect x="556" y="100" width="145" height="112" rx="15" fill="#16233d" stroke="#ff7b72" stroke-width="2"/><text x="628" y="141" fill="#fff" font-size="17" font-weight="700">Train YOLO</text><text x="628" y="169" fill="#a9b4cc" font-size="13">Ultralytics</text></g>
+    <g><rect x="733" y="100" width="145" height="112" rx="15" fill="#16233d" stroke="#c4a7ff" stroke-width="2"/><text x="805" y="141" fill="#fff" font-size="17" font-weight="700">Evaluasi</text><text x="805" y="169" fill="#a9b4cc" font-size="13">val + test</text></g>
+    <g><rect x="910" y="100" width="125" height="112" rx="15" fill="#16233d" stroke="#5cc8ff" stroke-width="2"/><text x="972" y="141" fill="#fff" font-size="17" font-weight="700">Deploy</text><text x="972" y="169" fill="#a9b4cc" font-size="13">uji runtime</text></g>
+  </g>
+  <g stroke="#5cc8ff" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M173 156h22"/><path d="M350 156h22"/><path d="M527 156h22"/><path d="M704 156h22"/><path d="M881 156h22"/>
+  </g>
+  <text x="530" y="264" fill="#a9b4cc" font-size="14" font-family="Arial" text-anchor="middle">Kualitas label dan split data memengaruhi semua tahap setelahnya.</text>
+</svg>

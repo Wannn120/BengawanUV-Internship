@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="best.pt, inference, dan Practice Day4"><title>Bab 9 - Bobot .pt &amp; Inferensi Video - Day 4 Dataset &amp; YOLO</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="logo">ML</div><div><h1>Dataset &amp; YOLO</h1><p>Materi Day 4</p></div></div><nav class="nav">
+<a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+<a href="index.html"><strong>Beranda</strong><small>Ringkasan dan daftar materi</small></a>
+<a href="01-peta-ml-object-detection.html"><strong>Bab 1</strong> Peta ML &amp; Object Detection<small>Dataset hingga model inference</small></a>
+<a href="02-merancang-dataset.html"><strong>Bab 2</strong> Merancang Dataset<small>Kelas, variasi, balance, dan data leakage</small></a>
+<a href="03-anotasi-bounding-box.html"><strong>Bab 3</strong> Anotasi Bounding Box<small>Label kelas, kotak, dan quality control</small></a>
+<a href="04-workflow-roboflow.html"><strong>Bab 4</strong> Workflow Roboflow<small>Annotate, version, preprocessing, export</small></a>
+<a href="05-split-preprocessing-augmentasi.html"><strong>Bab 5</strong> Split, Preprocessing, &amp; Augmentasi<small>Train/validation/test dan transformasi</small></a>
+<a href="06-format-dataset-yolo.html"><strong>Bab 6</strong> Format Dataset YOLO<small>Struktur folder, label, dan data.yaml</small></a>
+<a href="07-training-ultralytics.html"><strong>Bab 7</strong> Training Ultralytics<small>Transfer learning, parameter, checkpoint</small></a>
+<a href="08-evaluasi-model.html"><strong>Bab 8</strong> Evaluasi Model<small>Precision, recall, mAP, dan overfitting</small></a>
+<a href="09-pt-inferensi-video.html" class="active"><strong>Bab 9</strong> Bobot .pt &amp; Inferensi Video<small>best.pt, inference, dan Practice Day4</small></a>
+<a href="10-akurasi-efisiensi.html"><strong>Bab 10</strong> Akurasi &amp; Efisiensi<small>Kualitas data, waktu, resolusi, perangkat</small></a>
+<a href="11-export-deployment.html"><strong>Bab 11</strong> Export &amp; Deployment<small>ONNX, TensorRT, OpenVINO, quantization</small></a></nav></aside><main class="main"><article class="chapter"><section class="hero"><h2>Bab 9: Bobot .pt &amp; Inferensi Video</h2><p>best.pt, inference, dan Practice Day4.</p></section><h2 id="apa-itu-pt">Apa itu <code>.pt</code>?</h2>
+<p><code>.pt</code> biasanya menyimpan checkpoint PyTorch, termasuk parameter model dan kadang informasi tambahan dari training. Itu bukan dataset dan bukan program lengkap; untuk menjalankannya dibutuhkan model architecture/runtime yang kompatibel serta preprocessing yang sesuai.</p>
+<ul>
+<li><code>best.pt</code>: checkpoint terbaik menurut metrik/kriteria validasi run.</li>
+<li><code>last.pt</code>: checkpoint epoch terakhir, berguna untuk melanjutkan training.</li>
+<li>Nama file dapat diubah, misalnya menjadi <code>exp.pt</code>, tetapi nama saja tidak menjelaskan asal, performa, atau kelasnya.</li>
+</ul>
+<h2 id="gunakan-bobot-khusus-yang-sudah-dilatih">Gunakan bobot khusus yang sudah dilatih</h2>
+<p>Contoh inferensi Ultralytics:</p>
+<pre><code class="lang-python">from ultralytics import YOLO
+
+model = YOLO(&quot;best.pt&quot;)
+results = model.predict(&quot;video.mp4&quot;, conf=0.25, imgsz=640)</code></pre>
+<p>Model yang dilatih khusus buoy akan menggunakan kelas yang dipelajari pada training itu, bukan otomatis semua kelas COCO.</p>
+<h2 id="menggunakan-day4-practice">Menggunakan <code>Day4/Practice</code></h2>
+<p>Script <code>Practice/detect_video.py</code> menggunakan default:</p>
+<ul>
+<li>input <code>dataset.mp4</code>;</li>
+<li>checkpoint <code>exp.pt</code>;</li>
+<li>output <code>output/dataset_detected.mp4</code>;</li>
+<li>durasi default 30 detik;</li>
+<li>inferensi setiap frame kecuali opsi skip dipakai.</li>
+</ul>
+<p>Jalankan dari terminal:</p>
+<pre><code class="lang-powershell">python detect_video.py</code></pre>
+<p>Opsi yang tersedia:</p>
+<pre><code class="lang-powershell"># Uji pada sejumlah kecil frame
+python detect_video.py --max-frames 150
+
+# Proses seluruh video
+python detect_video.py --duration 0
+
+# Inferensi satu dari setiap tiga frame
+python detect_video.py --skip-frames 2
+
+# Resolusi inference lebih kecil untuk mempercepat
+python detect_video.py --imgsz 416</code></pre>
+<p>Dengan frame skipping, semua frame input tetap dibaca/disimpan tetapi frame yang dilewati tidak mendapat bounding box (script saat ini tidak melakukan tracking/interpolasi). Ini dapat membuat hasil anotasi tampak terputus-putus.</p>
+<h2 id="simpan-metadata">Simpan metadata</h2>
+<p>Catat model family/version, kelas dan urutannya, dataset version, YAML, training command, metrik, library version, dan hash/path checkpoint. Ini menghindari kebingungan antara beberapa file bernama <code>best.pt</code> atau <code>exp.pt</code>.</p>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Jalankan <code>--max-frames 30</code> sebagai smoke test.</li>
+<li>Periksa kelas yang dilaporkan dan cocokkan dengan hasil training.</li>
+<li>Bandingkan output tanpa skip dan <code>--skip-frames 2</code>.</li>
+</ol>
+<p><strong>Sebelumnya:</strong> <a href="08-evaluasi-model.html">Bab 8 - Evaluasi Model</a> | <strong>Selanjutnya:</strong> <a href="10-akurasi-efisiensi.html">Bab 10 - Akurasi dan Efisiensi</a></p></article><footer>Day 4 &bull; Dataset, Machine Learning &amp; Ultralytics YOLO</footer></main>
+</div><script src="assets/js/app.js"></script></body></html>

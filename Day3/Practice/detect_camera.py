@@ -10,7 +10,453 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--camera",
-        type=int,
+        type=int,RW
+￼
+RIDWANs Workspace
+Core Plan · 1 Member
+Your role: Admin
+￼
+Upgrade
+￼
+￼
+My Account
+￼
+Expand
+Roboflow Home
+Translation check
+RIDWANS WORKSPACE
+Object Detection
+Roboboat
+￼
+￼
+DATA
+Upload Data
+Annotate
+Dataset
+17
+Versions
+Analytics
+Classes & Tags
+￼
+MODELS
+Train
+Models
+NAS
+Test
+￼
+DEPLOY
+Deployments
+Active Learning
+￼
+Missing project description
+Unassigned
+0
+￼
+￼
+No unassigned media
+￼
+Upload
+Annotating
+1
+￼
+Uploaded on 11/27/26 at 7:41 pm
+1,614
+8
+1,606
+￼
+An hour ago
+￼
+Assigned to You
+￼
+Annotate
+Dataset
+17
+￼
+￼
+￼
+Uploaded on 11/27/26 at 7:41 pm: Job 18
+1
+￼
+A few seconds ago
+￼
+Uploaded on 11/27/26 at 7:41 pm: Job 17
+1
+￼
+A few seconds ago
+￼
+Uploaded on 11/27/26 at 7:41 pm: Job 16
+1
+￼
+A few seconds ago
+￼
+Uploaded on 11/27/26 at 7:41 pm: Job 15
+1
+￼
+A few seconds ago
+￼
+Uploaded on 11/27/26 at 7:41 pm: Job 14
+1
+￼
+A few seconds ago
+￼
+Uploaded on 11/27/26 at 7:41 pm: Job 13
+1
+￼
+A few seconds ago
+￼
+Uploaded on 11/27/26 at 7:41 pm: Job 12
+1
+￼
+A few seconds ago
+￼
+Uploaded on 11/27/26 at 7:41 pm: Job 11
+1
+￼
+A few seconds ago
+￼
+Uploaded on 11/27/26 at 7:41 pm: Job 10
+1
+￼
+A minute ago
+￼
+Uploaded on 11/27/26 at 7:41 pm: Job 9
+1
+￼
+A minute ago
+￼
+Uploaded on 11/27/26 at 7:41 pm: Job 8
+1
+￼
+A minute ago
+￼
+Uploaded on 11/27/26 at 7:41 pm: Job 7
+1
+￼
+A minute ago
+￼
+Uploaded on 11/27/26 at 7:41 pm: Job 6
+1
+￼
+A minute ago
+￼
+Uploaded on 11/27/26 at 7:41 pm: Job 5
+1
+￼
+A minute ago
+￼
+Uploaded on 11/27/26 at 7:41 pm: Job 4
+1
+￼
+A minute ago
+￼
+Uploaded on 11/27/26 at 7:41 pm: Job 3
+1
+￼
+A minute ago
+￼
+Uploaded on 11/27/26 at 7:41 pm: Job 2
+1
+￼
+A minute ago
+￼
+￼
+Annotate
+￼
+Uploaded on 11/27/26 at 7:41 pm
+￼
+Start Annotating
+￼
+Submit for Review
+￼
+Unannotated
+1,631
+￼
+Annotated
+0
+￼
+￼
+Sort By
+Newest
+dataset_mp4-0037.jpg
+
+dataset_mp4-0034.jpg
+
+dataset_mp4-0029.jpg
+
+dataset_mp4-0025.jpg
+
+dataset_mp4-0033.jpg
+
+dataset_mp4-0026.jpg
+
+dataset_mp4-0030.jpg
+
+dataset_mp4-0028.jpg
+
+dataset_mp4-0036.jpg
+
+dataset_mp4-0027.jpg
+
+dataset_mp4-0015.jpg
+
+dataset_mp4-0002.jpg
+
+dataset_mp4-0009.jpg
+
+dataset_mp4-0018.jpg
+
+dataset_mp4-0013.jpg
+
+dataset_mp4-0000.jpg
+
+dataset_mp4-0019.jpg
+
+dataset_mp4-0001.jpg
+
+dataset_mp4-0004.jpg
+
+dataset_mp4-0014.jpg
+
+dataset_mp4-0017.jpg
+
+dataset_mp4-0023.jpg
+
+dataset_mp4-0011.jpg
+
+dataset_mp4-0016.jpg
+
+dataset_mp4-0020.jpg
+
+dataset_mp4-0024.jpg
+
+dataset_mp4-0022.jpg
+
+dataset_mp4-0003.jpg
+
+dataset_mp4-0007.jpg
+
+dataset_mp4-0021.jpg
+
+dataset_mp4-0010.jpg
+
+dataset_mp4-0006.jpg
+
+dataset_mp4-0012.jpg
+
+dataset_mp4-0008.jpg
+
+dataset_mp4-0005.jpg
+
+dataset_mp4-0097.jpg
+
+dataset_mp4-0108.jpg
+
+dataset_mp4-0109.jpg
+
+dataset_mp4-0105.jpg
+
+dataset_mp4-0114.jpg
+
+dataset_mp4-0106.jpg
+
+dataset_mp4-0100.jpg
+
+dataset_mp4-0099.jpg
+
+dataset_mp4-0098.jpg
+
+dataset_mp4-0103.jpg
+
+dataset_mp4-0102.jpg
+
+dataset_mp4-0107.jpg
+
+dataset_mp4-0101.jpg
+
+dataset_mp4-0113.jpg
+
+dataset_mp4-0093.jpg
+
+Per page:
+￼50
+1 - 50
+of 1,631
+￼
+￼1
+￼2
+...
+￼33
+￼
+Details
+￼
+Progress
+1631 items
+0
+1,631
+Instructions
+￼Edit
+No instructions
+Assignment
+￼Reassign
+￼
+ridwansuryapamuji@gmail.com
+Labeler
+Timeline
+￼
+SHVyQZxgNpdLKM0dGhH5f7GzMPq2 added 1 image(s) to the dataset. 1614 image(s) remain in this job.
+A few seconds ago
+￼
+SHVyQZxgNpdLKM0dGhH5f7GzMPq2 added 1 image(s) to the dataset. 1615 image(s) remain in this job.
+A few seconds ago
+￼
+SHVyQZxgNpdLKM0dGhH5f7GzMPq2 added 1 image(s) to the dataset. 1616 image(s) remain in this job.
+A few seconds ago
+￼
+SHVyQZxgNpdLKM0dGhH5f7GzMPq2 added 1 image(s) to the dataset. 1617 image(s) remain in this job.
+A few seconds ago
+￼
+SHVyQZxgNpdLKM0dGhH5f7GzMPq2 added 1 image(s) to the dataset. 1618 image(s) remain in this job.
+A few seconds ago
+￼
+SHVyQZxgNpdLKM0dGhH5f7GzMPq2 added 1 image(s) to the dataset. 1619 image(s) remain in this job.
+A few seconds ago
+￼
+SHVyQZxgNpdLKM0dGhH5f7GzMPq2 added 1 image(s) to the dataset. 1620 image(s) remain in this job.
+A few seconds ago
+￼
+SHVyQZxgNpdLKM0dGhH5f7GzMPq2 added 1 image(s) to the dataset. 1621 image(s) remain in this job.
+A few seconds ago
+￼
+SHVyQZxgNpdLKM0dGhH5f7GzMPq2 added 1 image(s) to the dataset. 1622 image(s) remain in this job.
+A minute ago
+￼
+SHVyQZxgNpdLKM0dGhH5f7GzMPq2 added 1 image(s) to the dataset. 1623 image(s) remain in this job.
+A minute ago
+￼
+SHVyQZxgNpdLKM0dGhH5f7GzMPq2 added 1 image(s) to the dataset. 1624 image(s) remain in this job.
+A minute ago
+￼
+SHVyQZxgNpdLKM0dGhH5f7GzMPq2 added 1 image(s) to the dataset. 1625 image(s) remain in this job.
+A minute ago
+￼
+SHVyQZxgNpdLKM0dGhH5f7GzMPq2 added 1 image(s) to the dataset. 1626 image(s) remain in this job.
+A minute ago
+￼
+SHVyQZxgNpdLKM0dGhH5f7GzMPq2 added 1 image(s) to the dataset. 1627 image(s) remain in this job.
+A minute ago
+￼
+SHVyQZxgNpdLKM0dGhH5f7GzMPq2 added 1 image(s) to the dataset. 1628 image(s) remain in this job.
+A minute ago
+￼
+SHVyQZxgNpdLKM0dGhH5f7GzMPq2 added 1 image(s) to the dataset. 1629 image(s) remain in this job.
+A minute ago
+￼
+SHVyQZxgNpdLKM0dGhH5f7GzMPq2 added 1 image(s) to the dataset. 1630 image(s) remain in this job.
+A minute ago
+￼
+Job created and assigned to ridwansuryapamuji@gmail.com.
+An hour ago
+Image added to dataset
+￼
+Image added to dataset
+￼
+￼
+￼
+Back to Roboboat
+￼
+dataset_mp4-0001.jpg
+Labels
+Attributes
+Comments
+History
+Raw Data
+Job Details
+Annotations
+16
+￼
+Group:
+Roboboat
+Classes
+
+Layers
+
+ 
+greenBuoy
+4
+ 
+redBuoy
+12
+￼
+Find Objects with AI
+Tags
+No Tags Applied
+Type and select tags below to add them to the image.
+￼￼
+Add
+More Actions
+￼
+￼Hide Image List
+ Annotation Editor
+
+￼
+Delete
+Save (Enter)
+
+Approve Prediction
+Convert to Negative
+Convert to Smart Polygon
+Convert to Box
+Convert Individually
+Merge Same Classes
+Convert to Smart Mask
+Convert to Mask
+Convert to Mask
+Convert to Box
+Convert to Polygon
+Bring to Front
+Send to Back
+Bring Forward
+Send Backward
+Duplicate Object
+Delete
+￼
+50%
+￼
+￼
+￼
+RESET
+￼
+￼
+Uploaded on 11/27/26 at 7:41 pm
+￼
+1 / 1614
+￼
+￼
+Add to Dataset
+￼
+Send to Unannotated
+￼
+￼
+dataset_mp4-0001.jpg
+￼
+￼
+dataset_mp4-0004.jpg
+￼
+￼
+dataset_mp4-0014.jpg
+￼
+￼
+dataset_mp4-0017.jpg
+￼
+￼
+dataset_mp4-0023.jpg
+￼
+￼
+dataset_mp4-0011.jpg
+￼
+￼
+dataset_mp4-0016.jpg
+
         default=0,
         help="Indeks kamera yang digunakan (default: 0).",
     )

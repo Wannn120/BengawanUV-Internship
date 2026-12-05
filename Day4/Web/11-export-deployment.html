@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ONNX, TensorRT, OpenVINO, quantization"><title>Bab 11 - Export &amp; Deployment - Day 4 Dataset &amp; YOLO</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="logo">ML</div><div><h1>Dataset &amp; YOLO</h1><p>Materi Day 4</p></div></div><nav class="nav">
+<a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+<a href="index.html"><strong>Beranda</strong><small>Ringkasan dan daftar materi</small></a>
+<a href="01-peta-ml-object-detection.html"><strong>Bab 1</strong> Peta ML &amp; Object Detection<small>Dataset hingga model inference</small></a>
+<a href="02-merancang-dataset.html"><strong>Bab 2</strong> Merancang Dataset<small>Kelas, variasi, balance, dan data leakage</small></a>
+<a href="03-anotasi-bounding-box.html"><strong>Bab 3</strong> Anotasi Bounding Box<small>Label kelas, kotak, dan quality control</small></a>
+<a href="04-workflow-roboflow.html"><strong>Bab 4</strong> Workflow Roboflow<small>Annotate, version, preprocessing, export</small></a>
+<a href="05-split-preprocessing-augmentasi.html"><strong>Bab 5</strong> Split, Preprocessing, &amp; Augmentasi<small>Train/validation/test dan transformasi</small></a>
+<a href="06-format-dataset-yolo.html"><strong>Bab 6</strong> Format Dataset YOLO<small>Struktur folder, label, dan data.yaml</small></a>
+<a href="07-training-ultralytics.html"><strong>Bab 7</strong> Training Ultralytics<small>Transfer learning, parameter, checkpoint</small></a>
+<a href="08-evaluasi-model.html"><strong>Bab 8</strong> Evaluasi Model<small>Precision, recall, mAP, dan overfitting</small></a>
+<a href="09-pt-inferensi-video.html"><strong>Bab 9</strong> Bobot .pt &amp; Inferensi Video<small>best.pt, inference, dan Practice Day4</small></a>
+<a href="10-akurasi-efisiensi.html"><strong>Bab 10</strong> Akurasi &amp; Efisiensi<small>Kualitas data, waktu, resolusi, perangkat</small></a>
+<a href="11-export-deployment.html" class="active"><strong>Bab 11</strong> Export &amp; Deployment<small>ONNX, TensorRT, OpenVINO, quantization</small></a></nav></aside><main class="main"><article class="chapter"><section class="hero"><h2>Bab 11: Export &amp; Deployment</h2><p>ONNX, TensorRT, OpenVINO, quantization.</p></section><h2 id="apakah-ada-yang-lebih-baik-dari-pt">Apakah ada yang lebih baik dari <code>.pt</code>?</h2>
+<p>Tidak ada format terbaik untuk semua hardware. <code>.pt</code> nyaman dalam ekosistem PyTorch/Ultralytics untuk eksperimen dan fine-tuning. Format lain ditujukan untuk runtime atau perangkat deployment tertentu.</p>
+<div class="table-wrap"><table><thead><tr><th>Format</th><th>Pertimbangkan saat</th></tr></thead>
+<tbody>
+<tr><td><code>.pt</code> / PyTorch</td><td>Eksperimen, training lanjutan, atau runtime PyTorch</td></tr>
+<tr><td>ONNX</td><td>Perlu format pertukaran yang didukung banyak runtime/provider</td></tr>
+<tr><td>TensorRT <code>.engine</code></td><td>Target NVIDIA yang cocok; kinerja dapat tinggi tetapi artifact khusus perangkat/versi</td></tr>
+<tr><td>OpenVINO</td><td>Target CPU/iGPU Intel dan runtime Intel</td></tr>
+<tr><td>NCNN</td><td>Target ARM/mobile yang didukung</td></tr>
+</tbody>
+</table></div>
+<p>Kompatibilitas operator, versi Ultralytics, arsitektur model, OS, dan perangkat perlu diuji. File hasil export tidak otomatis lebih akurat atau portable.</p>
+<h2 id="contoh-export-ultralytics">Contoh export Ultralytics</h2>
+<p>API/format yang tersedia bergantung versi model dan library terpasang. Contoh umum:</p>
+<pre><code class="lang-python">from ultralytics import YOLO
+
+model = YOLO(&quot;best.pt&quot;)
+model.export(format=&quot;onnx&quot;, imgsz=640)</code></pre>
+<p>Untuk NVIDIA dengan environment TensorRT yang sesuai, Ultralytics juga mendukung export TensorRT pada kombinasi model/perangkat yang kompatibel. Ikuti dokumentasi versi terpasang; jangan salin command GPU-specific ke mesin CPU saja.</p>
+<h2 id="quantization-dan-ukuran">Quantization dan ukuran</h2>
+<ul>
+<li><strong>FP16</strong> mengurangi presisi numerik dan sering mengurangi ukuran/meningkatkan throughput pada hardware yang mendukung.</li>
+<li><strong>INT8</strong> dapat lebih hemat ukuran/memori dan mempercepat inference pada perangkat yang mendukung, tetapi biasanya memerlukan calibration data dan validasi akurasi.</li>
+<li>Memilih model nano lebih kecil berbeda dari hanya mengganti ekstensi file.</li>
+</ul>
+<p>Ukur ukuran artifact, latency, throughput, konsumsi memori, dan precision/recall setelah export. Jangan mengasumsikan akurasi tetap identik tanpa evaluasi.</p>
+<h2 id="checklist-deployment">Checklist deployment</h2>
+<ol>
+<li>Catat versi model, library, export options, dan perangkat.</li>
+<li>Uji satu gambar dan video yang representatif.</li>
+<li>Bandingkan hasil exported model dengan <code>.pt</code>.</li>
+<li>Ukur latency end-to-end, termasuk decode/preprocessing/postprocessing.</li>
+<li>Pastikan lisensi model/library sesuai cara penggunaan.</li>
+<li>Simpan checkpoint asli dan metadata training yang diperlukan untuk reproduksi.</li>
+</ol>
+<p>Periksa juga lisensi dan ketentuan penggunaan model, Ultralytics, Roboflow, dan dataset untuk konteks penggunaan Anda; aturan dapat berbeda menurut komponen, versi, dan penggunaan komersial/non-komersial.</p>
+<h2 id="referensi">Referensi</h2>
+<ul>
+<li><a href="https://docs.ultralytics.com/modes/export/">Ultralytics: Export Mode</a></li>
+<li><a href="https://docs.ultralytics.com/modes/train/">Ultralytics: Train Mode</a></li>
+</ul>
+<h2 id="ringkasan-day-4">Ringkasan Day 4</h2>
+<p>Kualitas model berawal dari tujuan kelas dan dataset yang representatif, anotasi yang konsisten, split yang bebas leakage, serta konfigurasi training yang tercatat. Roboflow membantu menyusun dan mengekspor dataset; Ultralytics melatih model dan menghasilkan checkpoint. Evaluasi pada data independen menentukan apakah model layak, sedangkan format deployment dipilih sesuai hardware dan selalu diuji ulang.</p>
+<p><strong>Sebelumnya:</strong> <a href="10-akurasi-efisiensi.html">Bab 10 - Akurasi dan Efisiensi</a> | <strong>Kembali ke Index:</strong> <a href="../../README.md">README Day 4</a></p></article><footer>Day 4 &bull; Dataset, Machine Learning &amp; Ultralytics YOLO</footer></main>
+</div><script src="assets/js/app.js"></script></body></html>

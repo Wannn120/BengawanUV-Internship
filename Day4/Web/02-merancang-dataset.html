@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kelas, variasi, balance, dan data leakage"><title>Bab 2 - Merancang Dataset - Day 4 Dataset &amp; YOLO</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="logo">ML</div><div><h1>Dataset &amp; YOLO</h1><p>Materi Day 4</p></div></div><nav class="nav">
+<a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+<a href="index.html"><strong>Beranda</strong><small>Ringkasan dan daftar materi</small></a>
+<a href="01-peta-ml-object-detection.html"><strong>Bab 1</strong> Peta ML &amp; Object Detection<small>Dataset hingga model inference</small></a>
+<a href="02-merancang-dataset.html" class="active"><strong>Bab 2</strong> Merancang Dataset<small>Kelas, variasi, balance, dan data leakage</small></a>
+<a href="03-anotasi-bounding-box.html"><strong>Bab 3</strong> Anotasi Bounding Box<small>Label kelas, kotak, dan quality control</small></a>
+<a href="04-workflow-roboflow.html"><strong>Bab 4</strong> Workflow Roboflow<small>Annotate, version, preprocessing, export</small></a>
+<a href="05-split-preprocessing-augmentasi.html"><strong>Bab 5</strong> Split, Preprocessing, &amp; Augmentasi<small>Train/validation/test dan transformasi</small></a>
+<a href="06-format-dataset-yolo.html"><strong>Bab 6</strong> Format Dataset YOLO<small>Struktur folder, label, dan data.yaml</small></a>
+<a href="07-training-ultralytics.html"><strong>Bab 7</strong> Training Ultralytics<small>Transfer learning, parameter, checkpoint</small></a>
+<a href="08-evaluasi-model.html"><strong>Bab 8</strong> Evaluasi Model<small>Precision, recall, mAP, dan overfitting</small></a>
+<a href="09-pt-inferensi-video.html"><strong>Bab 9</strong> Bobot .pt &amp; Inferensi Video<small>best.pt, inference, dan Practice Day4</small></a>
+<a href="10-akurasi-efisiensi.html"><strong>Bab 10</strong> Akurasi &amp; Efisiensi<small>Kualitas data, waktu, resolusi, perangkat</small></a>
+<a href="11-export-deployment.html"><strong>Bab 11</strong> Export &amp; Deployment<small>ONNX, TensorRT, OpenVINO, quantization</small></a></nav></aside><main class="main"><article class="chapter"><section class="hero"><h2>Bab 2: Merancang Dataset</h2><p>Kelas, variasi, balance, dan data leakage.</p></section><h2 id="mulai-dari-tujuan-bukan-jumlah-gambar">Mulai dari tujuan, bukan jumlah gambar</h2>
+<p>Tentukan dahulu:</p>
+<ul>
+<li>objek apa yang akan dikenali;</li>
+<li>daftar kelas yang jelas dan tidak tumpang tindih;</li>
+<li>objek mana yang harus dideteksi dan mana yang dianggap latar;</li>
+<li>lokasi, pencahayaan, jarak, sudut, dan kamera saat model digunakan;</li>
+<li>kondisi sulit yang mungkin terjadi: blur, occlusion, ukuran kecil, refleksi, dan objek serupa.</li>
+</ul>
+<p>Untuk praktik pelampung, definisi kelas seperti <code>greenBuoy</code> dan <code>redBuoy</code> harus konsisten. Tentukan bagaimana menangani warna ambigu atau objek yang hanya terlihat sebagian.</p>
+<h2 id="variasi-yang-representatif">Variasi yang representatif</h2>
+<p>Dataset harus mencerminkan input yang akan ditemui saat digunakan. Kumpulkan variasi:</p>
+<ul>
+<li>jarak dekat dan jauh;</li>
+<li>sudut pandang dan posisi objek berbeda;</li>
+<li>perubahan cahaya/cuaca dan latar;</li>
+<li>beberapa kamera atau resolusi, bila memang akan dipakai;</li>
+<li>objek tunggal, banyak objek, tertutup sebagian, serta gambar tanpa objek target.</li>
+</ul>
+<p>Lebih banyak gambar tidak otomatis lebih baik bila isinya duplikat atau hanya mencakup kondisi yang sama. Untuk video, mengambil banyak frame berurutan sering menghasilkan gambar hampir identik.</p>
+<h2 id="keseimbangan-kelas-dan-contoh-negatif">Keseimbangan kelas dan contoh negatif</h2>
+<p>Jika satu kelas jauh lebih sering muncul, model bisa lebih jarang belajar kelas minoritas. Tinjau jumlah gambar dan instance per kelas; jangan hanya menghitung jumlah file, karena satu gambar dapat berisi banyak objek.</p>
+<p>Gambar tanpa objek target dapat berguna sebagai contoh background, asalkan label kosong didukung format/tool yang dipakai. Pastikan gambar tersebut tidak berisi target yang lupa dianotasi.</p>
+<h2 id="cegah-data-leakage">Cegah data leakage</h2>
+<p>Jangan membagi frame video yang berdekatan secara acak ke train dan validation/test. Model dapat melihat hampir gambar yang sama di dua split sehingga metrik terlihat tinggi, tetapi generalisasi sebenarnya buruk.</p>
+<p>Pisahkan berdasarkan sumber yang independen, misalnya:</p>
+<ul>
+<li>sesi perekaman yang berbeda;</li>
+<li>video atau lokasi berbeda;</li>
+<li>hari/kondisi cahaya berbeda;</li>
+<li>kamera atau deployment environment berbeda.</li>
+</ul>
+<p>Simpan test set final dan jangan menggunakannya berulang kali untuk tuning.</p>
+<h2 id="privasi-dan-hak-data">Privasi dan hak data</h2>
+<p>Gunakan gambar/video yang boleh dipakai untuk training. Perhatikan wajah, plat nomor, lokasi sensitif, izin pemilik data, serta lisensi gambar. Simpan dataset privat bila berisi data internal. Jangan masukkan API key Roboflow atau kredensial ke repository.</p>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Tulis definisi kelas dan contoh kasus ambigu.</li>
+<li>Buat checklist variasi kondisi yang harus direkam.</li>
+<li>Rancang split berdasarkan video/sesi, bukan frame acak.</li>
+</ol>
+<p><strong>Sebelumnya:</strong> <a href="01-peta-ml-object-detection.html">Bab 1 - Peta ML</a> | <strong>Selanjutnya:</strong> <a href="03-anotasi-bounding-box.html">Bab 3 - Anotasi Bounding Box</a></p></article><footer>Day 4 &bull; Dataset, Machine Learning &amp; Ultralytics YOLO</footer></main>
+</div><script src="assets/js/app.js"></script></body></html>

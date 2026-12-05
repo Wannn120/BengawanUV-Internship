@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Train/validation/test dan transformasi"><title>Bab 5 - Split, Preprocessing, &amp; Augmentasi - Day 4 Dataset &amp; YOLO</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div class="topbar"><button class="menu-btn" onclick="toggleNav()">☰ Menu</button></div><div class="layout">
+<aside class="sidebar"><div class="brand"><div class="logo">ML</div><div><h1>Dataset &amp; YOLO</h1><p>Materi Day 4</p></div></div><nav class="nav">
+<a href="../../index.html"><strong>Portal</strong><small>Kembali ke menu utama</small></a>
+<a href="index.html"><strong>Beranda</strong><small>Ringkasan dan daftar materi</small></a>
+<a href="01-peta-ml-object-detection.html"><strong>Bab 1</strong> Peta ML &amp; Object Detection<small>Dataset hingga model inference</small></a>
+<a href="02-merancang-dataset.html"><strong>Bab 2</strong> Merancang Dataset<small>Kelas, variasi, balance, dan data leakage</small></a>
+<a href="03-anotasi-bounding-box.html"><strong>Bab 3</strong> Anotasi Bounding Box<small>Label kelas, kotak, dan quality control</small></a>
+<a href="04-workflow-roboflow.html"><strong>Bab 4</strong> Workflow Roboflow<small>Annotate, version, preprocessing, export</small></a>
+<a href="05-split-preprocessing-augmentasi.html" class="active"><strong>Bab 5</strong> Split, Preprocessing, &amp; Augmentasi<small>Train/validation/test dan transformasi</small></a>
+<a href="06-format-dataset-yolo.html"><strong>Bab 6</strong> Format Dataset YOLO<small>Struktur folder, label, dan data.yaml</small></a>
+<a href="07-training-ultralytics.html"><strong>Bab 7</strong> Training Ultralytics<small>Transfer learning, parameter, checkpoint</small></a>
+<a href="08-evaluasi-model.html"><strong>Bab 8</strong> Evaluasi Model<small>Precision, recall, mAP, dan overfitting</small></a>
+<a href="09-pt-inferensi-video.html"><strong>Bab 9</strong> Bobot .pt &amp; Inferensi Video<small>best.pt, inference, dan Practice Day4</small></a>
+<a href="10-akurasi-efisiensi.html"><strong>Bab 10</strong> Akurasi &amp; Efisiensi<small>Kualitas data, waktu, resolusi, perangkat</small></a>
+<a href="11-export-deployment.html"><strong>Bab 11</strong> Export &amp; Deployment<small>ONNX, TensorRT, OpenVINO, quantization</small></a></nav></aside><main class="main"><article class="chapter"><section class="hero"><h2>Bab 5: Split, Preprocessing, &amp; Augmentasi</h2><p>Train/validation/test dan transformasi.</p></section><h2 id="train-validation-dan-test">Train, validation, dan test</h2>
+<ul>
+<li><strong>Train:</strong> gambar yang dipakai untuk memperbarui parameter model.</li>
+<li><strong>Validation:</strong> gambar untuk memantau performa selama eksperimen dan membantu memilih konfigurasi/checkpoint.</li>
+<li><strong>Test:</strong> gambar independen yang disimpan untuk penilaian akhir.</li>
+</ul>
+<p>Rasio seperti 70/20/10 atau 80/10/10 hanyalah titik awal, bukan aturan universal. Pilih berdasarkan jumlah data, variasi sumber, dan kebutuhan evaluasi. Pastikan setiap split mencakup kelas/keadaan penting dan pisahkan video/sesi sumber untuk menghindari leakage.</p>
+<h2 id="preprocessing">Preprocessing</h2>
+<p>Preprocessing membuat input memenuhi kebutuhan model, misalnya resize/letterbox dan normalisasi yang dilakukan pipeline model. Perubahan data seperti crop, rotasi, atau perubahan warna perlu dipilih dengan tujuan: representasikan variasi yang mungkin terjadi saat deployment tanpa merusak label atau membuat contoh tidak realistis.</p>
+<p>Catat transformasi yang dipakai; jangan melakukan transformasi berbeda tanpa sadar antara training dan inference.</p>
+<h2 id="augmentasi">Augmentasi</h2>
+<p>Augmentasi membuat variasi buatan dari gambar training, misalnya flip, scale/translate, perubahan brightness/saturation, atau mosaic (bergantung implementasi dan konfigurasi). Augmentasi dapat membantu generalisasi ketika variasinya realistis, tetapi terlalu agresif bisa menghasilkan data yang tidak masuk akal atau mengubah arti kelas.</p>
+<p>Untuk deteksi warna seperti <code>greenBuoy</code>/<code>redBuoy</code>, augmentasi hue yang terlalu kuat berisiko mengubah warna visual sehingga kelas/karakteristiknya jadi tidak konsisten. Periksa contoh hasil augmentasi sebelum menggunakannya secara luas.</p>
+<h2 id="prinsip-eksperimen">Prinsip eksperimen</h2>
+<ul>
+<li>Ubah satu kelompok parameter pada satu waktu.</li>
+<li>Simpan hasil sebagai dataset version/konfigurasi tersendiri.</li>
+<li>Jangan augment validation/test dengan transformasi training secara acak.</li>
+<li>Evaluasi pada sumber video/kondisi yang belum dipakai saat training.</li>
+</ul>
+<h2 id="latihan">Latihan</h2>
+<ol>
+<li>Rancang split berdasarkan sesi perekaman.</li>
+<li>Bandingkan sampel asli dengan hasil augmentasi.</li>
+<li>Jelaskan augmentasi mana yang realistis untuk kamera deployment.</li>
+</ol>
+<p><strong>Sebelumnya:</strong> <a href="04-workflow-roboflow.html">Bab 4 - Workflow Roboflow</a> | <strong>Selanjutnya:</strong> <a href="06-format-dataset-yolo.html">Bab 6 - Format Dataset YOLO</a></p></article><footer>Day 4 &bull; Dataset, Machine Learning &amp; Ultralytics YOLO</footer></main>
+</div><script src="assets/js/app.js"></script></body></html>

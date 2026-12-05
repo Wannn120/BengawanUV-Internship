@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portal pembelajaran BengawanUV - pilih materi Day 1, Day 2, Day 3, dan seterusnya.">
+  <meta name="description" content="Portal pembelajaran BengawanUV - pilih materi Day 1 sampai Day 4 dan seterusnya.">
   <title>BengawanUV Learning Portal</title>
   <style>
     :root {
@@ -111,6 +111,9 @@
     .day3 { color: var(--accent3); }
     .day3 .dot { background: var(--accent3); box-shadow: 0 0 0 4px rgba(255,212,59,.15); }
     .day3-card .topics li::before { background: rgba(255,212,59,.85); }
+    .day4 { color: #c4a7ff; }
+    .day4 .dot { background: #c4a7ff; box-shadow: 0 0 0 4px rgba(196,167,255,.15); }
+    .day4-card .topics li::before { background: rgba(196,167,255,.85); }
     .actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
       display: inline-flex;
@@ -128,6 +131,7 @@
     .btn-primary { background: var(--accent); color: #081220; }
     .day2-card .btn-primary { background: var(--accent2); }
     .day3-card .btn-primary { background: var(--accent3); }
+    .day4-card .btn-primary { background: #c4a7ff; }
     .btn-secondary {
       background: rgba(255,255,255,.04);
       color: var(--text);
@@ -161,7 +165,7 @@
       <h1>Portal Pembelajaran</h1>
       <p>Pilih materi pembelajaran berdasarkan Day. Setiap Day berisi materi Markdown per bab dan versi web statis interaktif yang bisa dibuka langsung di browser.</p>
       <div class="stats">
-        <span class="stat">📚 3 Day tersedia</span>
+        <span class="stat">📚 4 Day tersedia</span>
         <span class="stat">🌿 Rencana: 1 repo, 1 branch per Day</span>
         <span class="stat">⚡ Static web</span>
       </div>
@@ -214,6 +218,22 @@
         <div class="actions">
           <a class="btn btn-primary" href="Day3/web/index.html">Buka Materi Day 3 →</a>
           <a class="btn btn-secondary" href="Day3/README.md">Lihat README</a>
+        </div>
+      </article>
+
+      <article class="card day4-card">
+        <div class="day-tag day4"><span class="dot"></span>DAY 4</div>
+        <h2>Dataset &amp; YOLO Training</h2>
+        <p>Belajar menyiapkan dataset object detection: anotasi bounding box, mengelola dataset version di Roboflow, training Ultralytics YOLO, mengevaluasi hasil, dan memilih format model untuk deployment.</p>
+        <ul class="topics">
+          <li>Merancang dataset, kelas, anotasi, dan split data</li>
+          <li>Export Roboflow ke format Ultralytics YOLO</li>
+          <li>Training, checkpoint .pt, metrik, dan evaluasi</li>
+          <li>Faktor akurasi, efisiensi, dan export deployment</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="Day4/web/index.html">Buka Materi Day 4 →</a>
+          <a class="btn btn-secondary" href="Day4/README.md">Lihat README</a>
         </div>
       </article>
     </section>
